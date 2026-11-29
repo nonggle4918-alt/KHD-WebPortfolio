@@ -900,7 +900,7 @@ document.addEventListener('click',e=>{
  const FC={'이력서':'#4b5563','프로젝트':'#2b4fa8','AI 활용 경험':'#8a3fa8','학습 문서':'#5b6b3a','언리얼프로젝트A':'#0e7490','MoreMustMush':'#7a4a8f','체스 랜덤 디펜스':'#1f4f7a','심비온':'#3f4fc9','SurvivalBreak':'#2f7d63','PoodTool':'#b9792b'};
  const TOP=['이력서','통합 경험 문서','학습 문서','AI 활용 경험'], grp=d=>TOP.includes(d.folder)?d.folder:'프로젝트';
  const tops=['프로젝트','학습 문서','AI 활용 경험'].filter(n=>DOCS.some(d=>grp(d)===n));
- const LOOSE=DOCS.map((rd,ri)=>['이력서','통합 경험 문서'].includes(rd.folder)?`<button type="button" class="dcard loose" data-doc="${ri}"><span class="dtype r">${rd.type}</span><h3>${rd.title}</h3><p>${rd.sum}</p><span class="dmeta"><span>${rd.date}</span><span>읽기 →</span></span></button>`:'').join('');
+ const LOOSE=DOCS.map((rd,ri)=>rd.folder==='이력서'?`<button type="button" class="dcard loose" data-doc="${ri}"><span class="dtype r">${rd.type}</span><h3>${rd.title}</h3><p>${rd.sum}</p><span class="dmeta"><span>${rd.date}</span><span>읽기 →</span></span></button>`:'').join('');
 
  const subs=[...new Set(DOCS.filter(d=>grp(d)==='프로젝트').map(d=>d.folder))];
  const box=document.getElementById('folders');
@@ -908,13 +908,13 @@ document.addEventListener('click',e=>{
    ${sheets.slice(0,3).map((t,k)=>`<span class="sheet" style="--k:${k}" aria-hidden="true"><i>${t}</i></span>`).join('')}
    <span class="front"><b>${n}</b><span class="fmeta"><span>${meta}</span><span>${[...new Set(ds.map(d=>d.type))].join(' · ')}</span></span></span></button>`;
  box.innerHTML=LOOSE+tops.map(n=>{const ds=DOCS.filter(d=>grp(d)===n);
-  return n==='프로젝트'?fold(n,ds,'data-folder',`프로젝트 ${subs.length}개 · 문서 ${ds.length}개`,subs):fold(n,ds,'data-folder',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join('')
+  return n==='프로젝트'?fold(n,ds,'data-folder',`프로젝트 ${subs.length}개 · 문서 ${ds.length+DOCS.filter(d=>d.folder==='통합 경험 문서').length}개`,subs):fold(n,ds,'data-folder',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join('')
   +'<div class="finline" id="folderDocs"><div class="fhead"><button type="button" class="pill" id="folderBack">← 전체 문서철</button></div><div class="fgrid" id="folderGrid"></div></div>';
  const card=(d,i)=>`<button type="button" class="dcard" data-doc="${i}"><span class="dtype ${d.type==='AI 활용'?'a':'r'}">${d.type}</span><h3>${d.title}</h3><p>${d.sum}</p><span class="dmeta"><span>${d.date}</span><span>읽기 →</span></span></button>`;
  const grid=document.getElementById('folderGrid'),back=document.getElementById('folderBack');let sub=null;
  const docsOf=n=>DOCS.map((d,i)=>[d,i]).filter(([d])=>d.folder===n).map(([d,i])=>card(d,i)).join('');
  function showTop(n){sub=null;back.textContent='← 전체 문서철';
-  grid.innerHTML=n==='프로젝트'?subs.map(p=>{const ds=DOCS.filter(d=>d.folder===p);return fold(p,ds,'data-sub',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join(''):DOCS.map((d,i)=>[d,i]).filter(([d])=>grp(d)===n).map(([d,i])=>card(d,i)).join('')}
+  grid.innerHTML=n==='프로젝트'?docsOf('통합 경험 문서')+subs.map(p=>{const ds=DOCS.filter(d=>d.folder===p);return fold(p,ds,'data-sub',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join(''):DOCS.map((d,i)=>[d,i]).filter(([d])=>grp(d)===n).map(([d,i])=>card(d,i)).join('')}
  function closeF(){sub=null;box.classList.remove('open');box.querySelectorAll(':scope>.folder').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')})}
  box.addEventListener('click',e=>{
   const dd=e.target.closest('.dcard.loose');if(dd){openDocIdx(+dd.dataset.doc);return}
@@ -1088,6 +1088,9 @@ footer{margin-top:72px}
 
 /* 문서: 핵심 장면 */
 .dfig{margin:24px 0}.dfig img{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}.dfig figcaption{margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
+/* 문서 섹션: 2×2 */
+.folders{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:480px){.folders{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>Object.assign(ASSET,{"docs/pa-05.jpg": "docs_pa-05.jpg", "docs/pa-06.jpg": "docs_pa-06.jpg", "docs/pa-09.jpg": "docs_pa-09.jpg", "docs/crd-a-4.jpg": "docs_crd-a-4.jpg", "docs/crd-a-5.jpg": "docs_crd-a-5.jpg", "docs/crd-b-06.jpg": "docs_crd-b-06.jpg", "docs/crd-b-09.jpg": "docs_crd-b-09.jpg", "docs/crd-b-14.jpg": "docs_crd-b-14.jpg", "docs/mmm-mobile-06.jpg": "docs_mmm-mobile-06.jpg", "docs/mmm-mobile-09.jpg": "docs_mmm-mobile-09.jpg", "docs/mmm-mobile-17.jpg": "docs_mmm-mobile-17.jpg", "docs/mmm-system-06.jpg": "docs_mmm-system-06.jpg", "docs/mmm-system-13.jpg": "docs_mmm-system-13.jpg", "docs/mmm-system-28.jpg": "docs_mmm-system-28.jpg", "docs/mmm-tutorial-6.jpg": "docs_mmm-tutorial-6.jpg", "docs/mmm-tutorial-8.jpg": "docs_mmm-tutorial-8.jpg", "docs/mmm-upgrade-5.jpg": "docs_mmm-upgrade-5.jpg", "docs/mmm-upgrade-6.jpg": "docs_mmm-upgrade-6.jpg", "docs/pac-04.jpg": "docs_pac-04.jpg", "docs/pac-08.jpg": "docs_pac-08.jpg", "docs/pac-09.jpg": "docs_pac-09.jpg", "docs/sbpt-06.jpg": "docs_sbpt-06.jpg", "docs/sbpt-08.jpg": "docs_sbpt-08.jpg", "docs/sbpt-12.jpg": "docs_sbpt-12.jpg", "docs/sbpt-13.jpg": "docs_sbpt-13.jpg", "docs/upd-06.jpg": "docs_upd-06.jpg", "docs/upd-10.jpg": "docs_upd-10.jpg", "docs/upd-23.jpg": "docs_upd-23.jpg", "docs/resume.png": "docs_resume.png"})</script>
 </body>
