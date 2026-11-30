@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>const ASSET={"hero.mp4": "hero.mp4", "vid/sb.mp4": "vid_sb.mp4", "vid/sb_poster.jpg": "vid_sb_poster.jpg", "vid/mmm_web.mp4": "vid_mmm_web.mp4", "vid/mmm_web.jpg": "vid_mmm_web.jpg", "vid/mmm_mob.mp4": "vid_mmm_mob.mp4", "vid/mmm_mob.jpg": "vid_mmm_mob.jpg", "img/mmm.jpg": "img_mmm.jpg"}</script>
+<script>const ASSET={"pood.mp4": "pood.mp4", "hero.mp4": "hero.mp4", "vid/sb.mp4": "vid_sb.mp4", "vid/sb_poster.jpg": "vid_sb_poster.jpg", "vid/mmm_web.mp4": "vid_mmm_web.mp4", "vid/mmm_web.jpg": "vid_mmm_web.jpg", "vid/mmm_mob.mp4": "vid_mmm_mob.mp4", "vid/mmm_mob.jpg": "vid_mmm_mob.jpg", "img/mmm.jpg": "img_mmm.jpg"}</script>
 </head>
 <body>
 <title>KHD-WebPortfolio · 김현덕 게임 기획자</title>
@@ -942,8 +942,8 @@ const cls={orb:'orb',cube:'cube',cone:'cone'};
  tl.innerHTML=L.map((x,i)=>`<button type="button" role="tab" data-i="${i}"><span class="mono">${x.p.split(' - ')[0]}</span><b>${x.t}</b></button>`).join('');
  let cur=0;
  function go(i){cur=(i+N)%N;const x=L[cur];
-  $('fmedia').parentElement.classList.toggle('vert',!!x.vid);$('fmedia').innerHTML=x.hvid?`<video src="${x.hvid}" poster="${x.hpo}" muted loop playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="${x.t} PV"></video>`:x.vid?`<div class="vbg" style="background-image:url(${x.vpo})"></div><video class="vph" src="${x.vid}" poster="${x.vpo}" muted loop playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="${x.t} 플레이 영상"></video>`:x.t==='심비온'?`<video src="${ASSET['hero.mp4']}" poster="${SYP}" muted playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="심비온 하이라이트 영상" loop></video>`
-   :x.t==='PoodTool'?`<video src="pood.mp4" poster="${x.img}" muted loop playsinline ${reduce?'':'autoplay'} preload="auto" style="object-fit:contain;background:#000" aria-label="PoodTool 플레이 영상"></video>`
+  $('fmedia').parentElement.classList.toggle('vert',!!x.vid||x.t==='PoodTool');$('fmedia').innerHTML=x.hvid?`<video src="${x.hvid}" poster="${x.hpo}" muted loop playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="${x.t} PV"></video>`:x.vid?`<div class="vbg" style="background-image:url(${x.vpo})"></div><video class="vph" src="${x.vid}" poster="${x.vpo}" muted loop playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="${x.t} 플레이 영상"></video>`:x.t==='심비온'?`<video src="${ASSET['hero.mp4']}" poster="${SYP}" muted playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="심비온 하이라이트 영상" loop></video>`
+   :x.t==='PoodTool'?`<div class="vbg" style="background-image:url(${x.img})"></div><video class="vph" src="${ASSET['pood.mp4']||'pood.mp4'}" poster="${x.img}" muted loop playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="PoodTool 플레이 영상"></video>`
    :`<div class="vis" style="background:${bg(x)}">${x.img?'':`<div style="transform:scale(2.4)"><div class="piece ${cls[x.shape]}" style="position:static"></div></div>`}</div>`;
   $('finfo').innerHTML=`<span class="mono">${x.p}</span><b>${x.t}</b><em>${x.key||''}</em>
    <span class="fbtns">${x.yt?`<a class="pill" href="${x.yt}" target="_blank" rel="noopener">▶ 플레이 영상 ↗</a>`:''}${x.cs?`<button type="button" class="pill blue" data-cs="${x.cs}">케이스 스터디</button>`:''}</span>`;
