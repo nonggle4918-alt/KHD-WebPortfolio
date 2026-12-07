@@ -1,0 +1,122 @@
+let lastFocus=null;
+function openCS(k){const p=document.getElementById('panel-'+k);if(!p)return;if(!document.querySelector('.cs-panel:not([hidden])'))lastFocus=document.activeElement;p.hidden=false;p.scrollTop=0;document.body.style.overflow='hidden';p.querySelector('[data-close]').focus()}
+function closeCS(p){(p?[p]:[...document.querySelectorAll('.cs-panel:not([hidden])')].slice(-1)).forEach(x=>x.hidden=true);if(!document.querySelector('.cs-panel:not([hidden])')){document.body.style.overflow='';lastFocus?.focus()}}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-cs]');if(o){openCS(o.dataset.cs);return}
+ if(e.target.closest('[data-close]')){closeCS(e.target.closest('.cs-panel'));return}
+ const a=e.target.closest('[data-anchor]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCS()});
+document.querySelectorAll('.ptabs [role=tab]').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.ptabs [role=tab]').forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  if(t.id!=='tab-video')document.querySelector('#pv-video video')?.pause();
+}));
+const EMAIL='gusejr2845@naver.com', PHONE='010-5594-2845';
+document.getElementById('mail').textContent=EMAIL;
+(()=>{const m=document.getElementById('contactModal');let back=null;
+ const open=()=>{back=document.activeElement;m.hidden=false;m.querySelector('[data-cclose]').focus()};
+ const close=()=>{m.hidden=true;back?.focus()};
+ document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click',open));
+ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-cclose]'))close();const c=e.target.closest('[data-cv]');if(c){const v=c.dataset.cv;navigator.clipboard?.writeText(v).then(()=>toast('복사했습니다'),()=>toast(v))}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+})();
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+document.querySelectorAll('[data-copy],a[href="#contact"].pill:not(.blue)').forEach(b=>b.addEventListener('click',e=>{if(b.getAttribute('href')==='#contact')e.preventDefault();navigator.clipboard?.writeText(EMAIL).then(()=>toast('이메일을 복사했습니다'),()=>toast(EMAIL))}));
+
+// 보드
+
+
+
+
+// 프로젝트는 항상 최신순 (기간 시작일 내림차순)
+P.sort((a,b)=>b.p.localeCompare(a.p));
+P.forEach((x,i)=>{if(x.cs)return;x.cs='g'+i;const d=document.createElement('div');d.className='cs-panel';d.id='panel-'+x.cs;d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',x.t+' 상세');
+ d.innerHTML=`<div class="cs-top"><div class="w"><span class="mono" style="color:var(--muted)">PROJECT · ${x.t}</span><button class="pill" data-close>닫기 ✕</button></div></div>
+<div class="w cs-body"><nav class="toc" aria-label="목차"><a href="#${x.cs}-result" data-anchor>결과</a><a href="#${x.cs}-over" data-anchor>개요</a></nav><article class="cs" id="cs-${x.cs}">
+<span class="mono" style="color:var(--muted)">${x.p} · ${x.team||''}</span><h1>${x.t}</h1><p>${x.d}</p>
+<div class="result" id="${x.cs}-result"><span class="mono">RESULT</span><ul><li><strong>${x.key}</strong></li></ul></div>
+<h2 id="${x.cs}-over">개요</h2><dl class="facts" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"><div><dt>기간</dt><dd>${x.p}</dd></div><div><dt>팀</dt><dd>${x.team||'-'}</dd></div><div><dt>담당</dt><dd>${x.role}</dd></div></dl>
+${x.img?`<img src="${x.img}" alt="${x.t} 화면" style="width:100%;border-radius:12px;border:1px solid var(--line);margin-top:24px">`:''}</article></div>`;
+ document.body.append(d)});
+
+document.querySelectorAll('.tool').forEach(b=>{const fit=()=>{const t=b.querySelector('.tip');if(!t)return;t.style.setProperty('--dx','0px');const r=t.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-12);if(over>0)t.style.setProperty('--dx',-over+'px')};b.addEventListener('mouseenter',fit);b.addEventListener('focus',fit)});
+
+// 문서: 여기 배열에 추가하면 카드와 읽기 화면이 자동으로 생깁니다
+
+function openDocIdx(i){const d=DOCS[i];document.getElementById('docTop').textContent=d.folder+' · '+d.type;
+ document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} · ${d.type} · ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;openCS('doc')}
+// 원본 기획서: 구글 드라이브 링크가 있으면 '원본 보기' 버튼
+DOCS.forEach(d=>{if(d.link)d.body=`<p class="docact"><a class="pill" href="${d.link}" target="_blank" rel="noopener">원본 보기 ↗</a></p>`+d.body});
+document.addEventListener('click',e=>{
+ const l=e.target.closest('[data-doc-link]');
+ if(l){e.preventDefault();const d=DOCS.find(x=>x.title===l.dataset.docLink);if(!d)return;
+  document.getElementById('docTop').textContent=d.folder+' · '+d.type;
+  document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} · ${d.type} · ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;
+  document.getElementById('panel-doc').scrollTop=0}});
+(()=>{
+ // 문서철: 대분류(이력서 · 프로젝트 · AI 활용) → 프로젝트는 프로젝트별 폴더 → 문서
+ const FC={'이력서':'#4b5563','프로젝트':'#2b4fa8','AI 활용 경험':'#8a3fa8','학습 문서':'#5b6b3a','포트폴리오':'#96482f','언리얼프로젝트A':'#0e7490','MoreMustMush':'#7a4a8f','체스 랜덤 디펜스':'#1f4f7a','심비온':'#3f4fc9','SurvivalBreak':'#2f7d63','PoodTool':'#b9792b'};
+ const TOP=['이력서','통합 경험 문서','포트폴리오','학습 문서','AI 활용 경험'], grp=d=>TOP.includes(d.folder)?d.folder:'프로젝트';
+ const tops=['프로젝트','포트폴리오','학습 문서','AI 활용 경험'].filter(n=>DOCS.some(d=>grp(d)===n));
+ const LOOSE=DOCS.map((rd,ri)=>rd.folder==='이력서'?`<button type="button" class="dcard loose" data-doc="${ri}"><span class="dtype r">${rd.type}</span><h3>${rd.title}</h3><p>${rd.sum}</p><span class="dmeta"><span>${rd.date}</span><span>읽기 →</span></span></button>`:'').join('');
+
+ const subs=[...new Set(DOCS.filter(d=>grp(d)==='프로젝트').map(d=>d.folder))];
+ const box=document.getElementById('folders');
+ const fold=(n,ds,attr,meta,sheets)=>`<button type="button" class="folder" ${attr}="${n}" style="--fc:${FC[n]||'#3a3a46'}" aria-label="${n} 문서철, ${meta}">
+   ${sheets.slice(0,3).map((t,k)=>`<span class="sheet" style="--k:${k}" aria-hidden="true"><i>${t}</i></span>`).join('')}
+   <span class="front"><b>${n}</b><span class="fmeta"><span>${meta}</span><span>${[...new Set(ds.map(d=>d.type))].join(' · ')}</span></span></span></button>`;
+ box.innerHTML=LOOSE+tops.map(n=>{const ds=DOCS.filter(d=>grp(d)===n);
+  return n==='프로젝트'?fold(n,ds,'data-folder',`프로젝트 ${subs.length}개 · 문서 ${ds.length+DOCS.filter(d=>d.folder==='통합 경험 문서').length}개`,subs):fold(n,ds,'data-folder',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join('')
+  +'<div class="finline" id="folderDocs"><div class="fhead"><button type="button" class="pill" id="folderBack">← 전체 문서철</button></div><div class="fgrid" id="folderGrid"></div></div>';
+ const card=(d,i)=>`<button type="button" class="dcard" data-doc="${i}"><span class="dtype ${d.type==='AI 활용'?'a':'r'}">${d.type}</span><h3>${d.title}</h3><p>${d.sum}</p><span class="dmeta"><span>${d.date}</span><span>읽기 →</span></span></button>`;
+ const grid=document.getElementById('folderGrid'),back=document.getElementById('folderBack');let sub=null;
+ const docsOf=n=>DOCS.map((d,i)=>[d,i]).filter(([d])=>d.folder===n).map(([d,i])=>card(d,i)).join('');
+ function showTop(n){sub=null;back.textContent='← 전체 문서철';
+  grid.innerHTML=n==='프로젝트'?docsOf('통합 경험 문서')+subs.map(p=>{const ds=DOCS.filter(d=>d.folder===p);return fold(p,ds,'data-sub',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join(''):DOCS.map((d,i)=>[d,i]).filter(([d])=>grp(d)===n).map(([d,i])=>card(d,i)).join('')}
+ function closeF(){sub=null;box.classList.remove('open');box.querySelectorAll(':scope>.folder').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')})}
+ box.addEventListener('click',e=>{
+  const dd=e.target.closest('.dcard.loose');if(dd){openDocIdx(+dd.dataset.doc);return}
+  if(e.target.closest('#folderBack')){if(sub){showTop('프로젝트');return}const on=box.querySelector(':scope>.folder.on');closeF();on?.focus();return}
+  const s2=e.target.closest('[data-sub]');if(s2){sub=s2.dataset.sub;back.textContent='← 프로젝트';grid.innerHTML=docsOf(sub);return}
+  const b=e.target.closest('[data-folder]');if(!b)return;
+  if(b.classList.contains('on')){closeF();return}
+  box.querySelectorAll(':scope>.folder').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});
+  showTop(b.dataset.folder);box.classList.add('open')});
+ grid.addEventListener('click',e=>{const c=e.target.closest('[data-doc]');if(!c)return;const d=DOCS[+c.dataset.doc];
+  document.getElementById('docTop').textContent=d.folder+' · '+d.type;
+  document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} · ${d.type} · ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;
+  openCS('doc')});
+})();
+
+
+const cls={orb:'orb',cube:'cube',cone:'cone'};
+// B안 히어로: 콘텐츠 폭 전체가 영상 영역, 양옆 여백에 이전·다음 프로젝트 미리보기
+(()=>{
+ const L=P.filter(x=>!x.sub&&!['쯔꾸르 공포게임','보드게임 프로젝트'].includes(x.t)).flatMap(x=>x.t!=='MoreMustMush'?[x]:[{...x,t:'MoreMustMush · Web',mob:0,hvid:ASSET['vid/mmm_web.mp4'],hpo:ASSET['vid/mmm_web.jpg'],img:ASSET['vid/mmm_web.jpg'],fit:'cover',pos:'center',bgc:'#000'},{...x,t:'MoreMustMush · Mobile',pc:0,vid:ASSET['vid/mmm_mob.mp4'],vpo:ASSET['vid/mmm_mob.jpg'],p:'2026.10 - 2026.11',team:'4명 팀 · 브랜치별 협업',role:'방치형 전환 기획, 밸런스, 최적화·기능 구현',key:'밸런스 에이전트 팀으로 방치형 밸런스 설계 · 구글 플레이 출시 준비',d:'PC 웹판을 안드로이드 방치형으로 옮긴 버전. 같은 버섯 세계를 다른 관점의 게임으로 다시 설계했습니다.'}]),N=L.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,SYP='assets/img/symbion-hero.jpg';
+ const $=id=>document.getElementById(id),st=$('stage'),tl=$('tl3');
+ const bg=x=>x.t==='심비온'?`#000 center/cover no-repeat url(${SYP})`:x.img?`#000 ${x.pos||'center'}/${x.fit||'cover'} no-repeat url(${x.img})`:x.bg;
+ tl.innerHTML=L.map((x,i)=>`<button type="button" role="tab" data-i="${i}"><span class="mono">${x.p.split(' - ')[0]}</span><b>${x.t}</b></button>`).join('');
+ let cur=0;
+ function go(i){cur=(i+N)%N;const x=L[cur];
+  $('fmedia').parentElement.classList.toggle('vert',!!x.vid||x.t==='PoodTool');$('fmedia').innerHTML=x.hvid?`<video src="${x.hvid}" poster="${x.hpo}" muted loop playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="${x.t} PV"></video>`:x.vid?`<div class="vbg" style="background-image:url(${x.vpo})"></div><video class="vph" src="${x.vid}" poster="${x.vpo}" muted loop playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="${x.t} 플레이 영상"></video>`:x.t==='심비온'?`<video src="${ASSET['hero.mp4']}" poster="${SYP}" muted playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="심비온 하이라이트 영상" loop></video>`
+   :x.t==='PoodTool'?`<div class="vbg" style="background-image:url(${x.img})"></div><video class="vph" src="${ASSET['pood.mp4']||'pood.mp4'}" poster="${x.img}" muted loop playsinline ${reduce?'':'autoplay'} preload="auto" aria-label="PoodTool 플레이 영상"></video>`
+   :`<div class="vis" style="background:${bg(x)}">${x.img?'':`<div style="transform:scale(2.4)"><div class="piece ${cls[x.shape]}" style="position:static"></div></div>`}</div>`;
+  $('finfo').innerHTML=`<span class="mono">${x.p}</span><b>${x.t}</b><em>${x.key||''}</em>
+   <span class="fbtns">${x.yt?`<a class="pill" href="${x.yt}" target="_blank" rel="noopener">▶ 플레이 영상 ↗</a>`:''}${x.cs?`<button type="button" class="pill blue" data-cs="${x.cs}">케이스 스터디</button>`:''}</span>`;
+  $('hchips').innerHTML=(x.role||'').replace(/\s*\(([^)]*)\)/,', $1').split(/,\s*/).map(r=>`<span>${r}</span>`).join('');
+  $('fmedia').classList.remove('in');void $('fmedia').offsetWidth;$('fmedia').classList.add('in');
+  st.querySelector('.prev .pimg').style.background=bg(L[(cur-1+N)%N]);st.querySelector('.next .pimg').style.background=bg(L[(cur+1)%N]);st.querySelector('.prev').dataset.t=L[(cur-1+N)%N].t;st.querySelector('.next').dataset.t=L[(cur+1)%N].t;
+  [...tl.children].forEach((d,k)=>d.setAttribute('aria-selected',k===cur));
+  const v=$('fmedia').querySelector('video[data-hl]');if(v){const[a,b2]=v.dataset.hl.split(',').map(Number);v.addEventListener('timeupdate',()=>{if(v.currentTime>=b2||v.currentTime<a-0.5)v.currentTime=a})}}
+ st.querySelector('.prev').onclick=()=>go(cur-1);st.querySelector('.next').onclick=()=>go(cur+1);
+ tl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ st.addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+ go(cur);
+})();
+
+const ICO={unity:['Unity',`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg>`],unreal:['Unreal',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 7.5v6.2a3 3 0 0 0 6 0V7.5"/><path d="M15 16.5l1.8 1.2"/></svg>`],pc:['PC',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>`],android:['Android(모바일)',`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 17.5a8 8 0 0 1 16 0z"/><path d="M7.2 9.6 5.6 7.2M16.8 9.6l1.6-2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="14.2" r="1" fill="#18181d"/><circle cx="15" cy="14.2" r="1" fill="#18181d"/></svg>`]};
+const badge=x=>`<span class="tbadge">${[x.eng,x.pc&&'pc',x.mob&&'android'].filter(Boolean).map(k=>`<i title="${ICO[k][0]}" aria-label="${ICO[k][0]}">${ICO[k][1]}</i>`).join('')}</span>`;
+(()=>{const card=(x,i)=>`<${x.cs?'button':'div'} class="thumb${i?'':' big'}${x.sub?' subp':''}" ${x.cs?`data-cs="${x.cs}" type="button" aria-label="${x.t} 케이스 스터디 열기"`:'tabindex="0"'}>
+ <div class="img" style="background:${x.img?`${x.bgc||'#000'} ${x.pos||'center'}/${x.fit||'cover'} no-repeat url(${x.img})`:x.bg}"></div>${badge(x)}
+
+ <div class="ttxt"><span class="mono">${x.p}</span><h3>${x.t}</h3>${i?'':`<p>${x.d}</p>`}<span class="trole">${x.role}</span><em class="tkey">${x.key}</em></div></${x.cs?'button':'div'}>`,M=P.filter(x=>!x.sub),S=P.filter(x=>x.sub),g=document.getElementById('latestGrid');
+g.innerHTML=M.map(card).join('')+(S.length?`<button type="button" class="thumb pfold" aria-expanded="false"><span class="ptab" aria-hidden="true"></span><b class="pplus" aria-hidden="true">+</b><span class="ttxt"><span class="mono">세부 프로젝트 ${S.length}</span><h3>${S.map(x=>x.t).join(' · ')}</h3></span></button>`:'')+S.map((x,k)=>card(x,k+1)).join('');
+g.querySelector('.pfold')?.addEventListener('click',e=>{const b=e.currentTarget,o=g.classList.toggle('showsub');b.setAttribute('aria-expanded',o);b.querySelector('.pplus').textContent=o?'−':'+';if(o)g.querySelector('.subp')?.scrollIntoView({behavior:'smooth',block:'nearest'})});})();
