@@ -41,8 +41,8 @@ document.querySelectorAll('.tool').forEach(b=>{const fit=()=>{const t=b.querySel
 
 // 문서: 여기 배열에 추가하면 카드와 읽기 화면이 자동으로 생깁니다
 
-function openDocIdx(i){const d=DOCS[i];document.getElementById('docTop').textContent=d.folder+' · '+d.type;
- document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} · ${d.type} · ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;openCS('doc')}
+function openDocIdx(i){const d=DOCS[i];document.getElementById('docTop').textContent=d.folder+' / '+d.type;
+ document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} / ${d.type} / ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;openCS('doc')}
 // 원본 기획서: 구글 드라이브 링크가 있으면 '원본 보기' 버튼
 DOCS.forEach(d=>{if(d.link)d.body=`<p class="docact"><a class="pill" href="${d.link}" target="_blank" rel="noopener">원본 보기 ↗</a></p>`+d.body});
 // 묶음 문서: 원본 기획서 목록. link가 있으면 '열기' 버튼
@@ -50,8 +50,8 @@ DOCS.forEach(d=>{if(d.sources)d.body+=`<h2>원본 기획서</h2><ul class="srcs"
 document.addEventListener('click',e=>{
  const l=e.target.closest('[data-doc-link]');
  if(l){e.preventDefault();const d=DOCS.find(x=>x.title===l.dataset.docLink);if(!d)return;
-  document.getElementById('docTop').textContent=d.folder+' · '+d.type;
-  document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} · ${d.type} · ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;
+  document.getElementById('docTop').textContent=d.folder+' / '+d.type;
+  document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} / ${d.type} / ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;
   document.getElementById('panel-doc').scrollTop=0}});
 (()=>{
  // 문서철: 대분류(이력서 · 프로젝트 · AI 활용) → 프로젝트는 프로젝트별 폴더 → 문서
@@ -83,8 +83,8 @@ document.addEventListener('click',e=>{
   box.querySelectorAll(':scope>.folder').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});
   showTop(b.dataset.folder);box.classList.add('open')});
  grid.addEventListener('click',e=>{const c=e.target.closest('[data-doc]');if(!c)return;const d=DOCS[+c.dataset.doc];
-  document.getElementById('docTop').textContent=d.folder+' · '+d.type;
-  document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} · ${d.type} · ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;
+  document.getElementById('docTop').textContent=d.folder+' / '+d.type;
+  document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} / ${d.type} / ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;
   openCS('doc')});
 })();
 
