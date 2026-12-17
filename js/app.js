@@ -43,14 +43,10 @@ document.querySelectorAll('.tool').forEach(b=>{const fit=()=>{const t=b.querySel
 
 function openDocIdx(i){const d=DOCS[i];document.getElementById('docTop').textContent=d.folder+' · '+d.type;
  document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} · ${d.type} · ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;openCS('doc')}
-// 요약본(brief): 한두 문장 소개 → 핵심 → 대표 이미지 → 원본 문서 링크(구글 드라이브)
-const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-DOCS.forEach(d=>{
- if(d.brief){const b=d.brief;
-  d.body=`<p class="lead">${esc(b.lead)}</p><h2>핵심</h2><ul class="brief-pts">${b.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`
-   +(b.fig?`<figure class="dfig"><img src="${b.fig}" alt="${esc(b.cap||d.title)}" loading="lazy">${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:'')
-   +(d.link?`<p class="docact"><a class="pill" href="${d.link}" target="_blank" rel="noopener">원본 문서 보기 ↗</a></p>`:'');
- }else if(d.link)d.body=`<p class="docact"><a class="pill" href="${d.link}" target="_blank" rel="noopener">원본 보기 ↗</a></p>`+d.body});
+// 원본 기획서: 구글 드라이브 링크가 있으면 '원본 보기' 버튼
+DOCS.forEach(d=>{if(d.link)d.body=`<p class="docact"><a class="pill" href="${d.link}" target="_blank" rel="noopener">원본 보기 ↗</a></p>`+d.body});
+// 묶음 문서: 원본 기획서 목록. link가 있으면 '열기' 버튼
+DOCS.forEach(d=>{if(d.sources)d.body+=`<h2>원본 기획서</h2><ul class="srcs">${d.sources.map(x=>`<li><span>${x.title}</span> <span class="mono" style="color:var(--muted)">${x.date}</span>${x.link?` <a class="pill" href="${x.link}" target="_blank" rel="noopener">열기 ↗</a>`:''}</li>`).join('')}</ul>`});
 document.addEventListener('click',e=>{
  const l=e.target.closest('[data-doc-link]');
  if(l){e.preventDefault();const d=DOCS.find(x=>x.title===l.dataset.docLink);if(!d)return;
@@ -76,7 +72,7 @@ document.addEventListener('click',e=>{
  const grid=document.getElementById('folderGrid'),back=document.getElementById('folderBack');let sub=null;
  const docsOf=n=>DOCS.map((d,i)=>[d,i]).filter(([d])=>d.folder===n).map(([d,i])=>card(d,i)).join('');
  function showTop(n){sub=null;back.textContent='← 전체 문서철';
-  grid.innerHTML=n==='프로젝트'?docsOf('통합 경험 문서')+subs.map(p=>{const ds=DOCS.filter(d=>d.folder===p);return fold(p,ds,'data-sub',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join(''):DOCS.map((d,i)=>[d,i]).filter(([d])=>grp(d)===n).map(([d,i])=>card(d,i)).join('')}
+  grid.innerHTML=n==='프로젝트'?docsOf('통합 경험 문서')+subs.map(p=>{const ds=DOCS.filter(d=>d.folder===p);return ds.length===1?docsOf(p):fold(p,ds,'data-sub',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join(''):DOCS.map((d,i)=>[d,i]).filter(([d])=>grp(d)===n).map(([d,i])=>card(d,i)).join('')}
  function closeF(){sub=null;box.classList.remove('open');box.querySelectorAll(':scope>.folder').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')})}
  box.addEventListener('click',e=>{
   const dd=e.target.closest('.dcard.loose');if(dd){openDocIdx(+dd.dataset.doc);return}
