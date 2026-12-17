@@ -674,3 +674,6 @@ footer{margin-top:72px}
 @media (max-width:480px){.folders{grid-template-columns:minmax(0,1fr)}}
 /* 헤더 얼굴 사진 */
 .logo .avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line);background:#fff}
+/* 프로젝트 정리: 기획서 구분 제목 */
+.cs h3.docsec{font-size:20px;font-weight:800;color:var(--text);margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.cs h4{font-size:16px;font-weight:800;margin:6px 0 0;color:var(--text)}
