@@ -587,3 +587,23 @@ footer{margin-top:72px}
 .cs .decide>.mono{color:var(--accent);font-weight:700}.cs .decide ul{margin-top:8px}
 /* 밝은 테마: 영상, 이미지 위 영역은 어두운 오버레이 위라 글자색을 밝게 유지 */
 .feat,.htxt,.thumb:not(.pfold),.peek{--text:#f2f2f5;--muted:#b4b4c0;color:var(--text)}
+/* 혼합 테마: 히어로, 머리글, 게임 경험, 연락처, 바닥글은 딥 네이비 / 프로젝트, 이력서, 문서는 밝은 면 */
+header,.herobg2,#games,#contact,footer{
+  --bg:#12151c; --bg-2:#161a22; --tile:#1c212b; --tile-2:#232935; --line:#2c3341;
+  --text:#eef0f4; --muted:#9ba3b3; --accent:#6b8cff; color:var(--text);color-scheme:dark}
+header{background:rgba(18,21,28,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.links{background:rgba(255,255,255,.06)}
+.herobg2{background:radial-gradient(60% 80% at 75% 40%,rgba(79,124,255,.22),transparent 70%),radial-gradient(40% 60% at 15% 60%,rgba(163,92,255,.14),transparent 70%),var(--bg);padding-bottom:56px}
+#games,#contact{background:none;box-shadow:none;clip-path:none}
+#games::before,#contact::before{background:var(--bg)!important}
+#games{padding-bottom:72px}#contact{padding-bottom:112px}
+#games::before,#contact::before{border-top:0}
+#games>.head::after,#contact>.head::after{color:rgba(255,255,255,.04)}
+#games .pbar .d,#games .plegend .d{background:#2c3341}
+footer{margin-top:0;background:#0e1016;border-top:1px solid rgba(255,255,255,.06)}
+#tools{border-top:0}
+/* 레이아웃: 문서 섹션은 이력서를 가로 배너로, 문서철은 2x2 / 프로젝트 카드는 역할 문구 2줄 */
+@media (min-width:481px){.folders:not(.open)>.dcard.loose{grid-column:1/-1;height:auto;min-height:0;align-self:stretch;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t h m" "t p m";column-gap:20px;row-gap:4px;align-items:center;padding:22px 48px 22px 24px}
+.folders>.dcard.loose .dtype{grid-area:t}.folders>.dcard.loose h3{grid-area:h}.folders>.dcard.loose p{grid-area:p;-webkit-line-clamp:1}.folders>.dcard.loose .dmeta{grid-area:m;margin:0;flex-direction:column;align-items:flex-end;gap:4px}}
+@media (min-width:861px){.latest{grid-auto-rows:184px}}
+.trole{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
