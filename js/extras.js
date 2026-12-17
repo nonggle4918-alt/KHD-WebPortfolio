@@ -1,5 +1,7 @@
 // 편집 모드: 페이지 글자를 바로 고치고 edits.json(원문 → 수정본)에 저장. 소유자에게만 버튼이 보임
 (()=>{
+ // Claude 아티팩트 호스팅에서만 동작 (GitHub Pages에서는 저장 수단이 없어 전체 DOM 감시를 끔)
+ if(!window.claude?.use)return;
  let E={},on=false,q=0;
  const IN=new Set(['STRONG','EM','B','I','BR','SPAN','CODE','MARK','U','S']);
  const SKIP='script,style,svg,video,iframe,textarea,input,select,#guide button,#editbar,#editbar *';
@@ -28,8 +30,6 @@
   catch(err){msg(err.code==='conflict'?'다른 곳에서 먼저 저장돼 새로고침돼요':'저장 실패 ('+err.code+')')}};
  (async()=>{const u=await window.claude?.use?.('user');if(await u?.canEdit())$('editbar').hidden=false})();
 })();
-
-(()=>{const g=document.getElementById('guide'),h=document.getElementById('top-hero');if(g&&h)new IntersectionObserver(([e])=>{g.style.display=e.intersectionRatio>.3?'none':''},{threshold:[0,.3,1]}).observe(h)})();
 
 (()=>{const hd=document.querySelector('header'),secs=[...document.querySelectorAll('[data-guide]')];let busy=0;
  const tops=()=>secs.map((s,i)=>i?Math.round(s.getBoundingClientRect().top+scrollY-hd.offsetHeight):0);
