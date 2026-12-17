@@ -43,8 +43,14 @@ document.querySelectorAll('.tool').forEach(b=>{const fit=()=>{const t=b.querySel
 
 function openDocIdx(i){const d=DOCS[i];document.getElementById('docTop').textContent=d.folder+' · '+d.type;
  document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} · ${d.type} · ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;openCS('doc')}
-// 원본 기획서: 구글 드라이브 링크가 있으면 '원본 보기' 버튼
-DOCS.forEach(d=>{if(d.link)d.body=`<p class="docact"><a class="pill" href="${d.link}" target="_blank" rel="noopener">원본 보기 ↗</a></p>`+d.body});
+// 요약본(brief): 한두 문장 소개 → 핵심 → 대표 이미지 → 원본 문서 링크(구글 드라이브)
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+DOCS.forEach(d=>{
+ if(d.brief){const b=d.brief;
+  d.body=`<p class="lead">${esc(b.lead)}</p><h2>핵심</h2><ul class="brief-pts">${b.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`
+   +(b.fig?`<figure class="dfig"><img src="${b.fig}" alt="${esc(b.cap||d.title)}" loading="lazy">${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:'')
+   +(d.link?`<p class="docact"><a class="pill" href="${d.link}" target="_blank" rel="noopener">원본 문서 보기 ↗</a></p>`:'');
+ }else if(d.link)d.body=`<p class="docact"><a class="pill" href="${d.link}" target="_blank" rel="noopener">원본 보기 ↗</a></p>`+d.body});
 document.addEventListener('click',e=>{
  const l=e.target.closest('[data-doc-link]');
  if(l){e.preventDefault();const d=DOCS.find(x=>x.title===l.dataset.docLink);if(!d)return;
