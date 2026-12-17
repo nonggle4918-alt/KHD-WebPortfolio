@@ -745,7 +745,7 @@ UpdateSensors (0.2초): 사거리 안 여부, 거리별 비용만 갱신</code><
 {
   folder: 'AI 활용 경험', type: 'AI 활용', date: '2026.11',
   title: '내 스킬 활용 가이드',
-  sum: '직접 만든 Claude 개인 스킬 11종(기본 지침, 작업 관리, 게임 기획, 언리얼 구현)의 용도와 동작 조건, 상황별 조합 정리',
+  sum: '직접 만든 Claude 개인 스킬 11종의 용도와 동작 조건, AI별 역할 분담과 서브에이전트 분업 오케스트레이션, 상황별 조합 정리',
   body: `
 <p>2026-11-27, 현덕</p>
 <h2>한눈에 보기</h2>
@@ -917,6 +917,25 @@ UpdateSensors (0.2초): 사거리 안 여부, 거리별 비용만 갱신</code><
 <li><strong>담긴 것</strong><br>경험 목표 3개, 코어 루프, 세션 종료 조건 2안, 자원 → 재화, 가시적 성장과 톤, 성장 곡선 계산 코드, 레퍼런스 5종(영감용)</li>
 <li><strong>사용법</strong><br>MoreMush 같은 인크리멘탈 기획에서 방향이 없을 때 기본값, 사용자 요청이 항상 우선, FPS 등에는 미적용</li>
 </ul>
+<h2>AI 오케스트레이션</h2>
+<p>작업 하나를 여러 AI와 에이전트에 역할별로 나눠 맡기고, 메인이 결과를 모아 검수하는 방식</p>
+<h3>AI별 역할 분담</h3>
+<div class="tw"><table><thead><tr><th>AI</th><th>역할</th><th>사용처</th></tr></thead><tbody>
+<tr><td>Claude</td><td>규칙 문서 기반 제작, 구현, 자동 검수, 렌더 검수, 완료 보고</td><td>기획서, 웹 포트폴리오, Unity, 언리얼 구현, 로그 서버</td></tr>
+<tr><td>Gemini</td><td>윤문, 단어 정리, 자료 검색</td><td>기획서 문장 다듬기, 레퍼런스 조사</td></tr>
+<tr><td>ChatGPT</td><td>예시 이미지, 키 비주얼, 스프라이트 생성</td><td>기획서 예시 컷 (해당 이미지에 표기)</td></tr>
+<tr><td>ComfyUI</td><td>캐릭터 아트 생성, 하이도트 LoRA로 화풍 통일</td><td>다크판타지 프로젝트</td></tr>
+</tbody></table></div>
+<ul><li><strong>원칙</strong><br>레퍼런스 확인, 자료 조사, 내용 설정은 직접 진행, AI는 제작과 다듬기 담당</li><li><strong>규칙 문서</strong><br>문체, 색, 레이아웃, 검수 항목을 md 규칙 문서로 고정해 어떤 AI가 작업해도 같은 기준 적용</li></ul>
+<h3>서브에이전트 분업</h3>
+<div class="tw"><table><thead><tr><th>역할</th><th>모델</th><th>하는 일</th></tr></thead><tbody>
+<tr><td>관리자 (메인)</td><td>Opus</td><td>작업 분배, 결과 취합, 코드와 표 수정 권한 단독 보유</td></tr>
+<tr><td>조사</td><td>Sonnet</td><td>코드, 데이터 현황 파악</td></tr>
+<tr><td>이론</td><td>Opus</td><td>수치 설계, 코드 수정 없음</td></tr>
+<tr><td>검증</td><td>Opus, Sonnet</td><td>별도 스크립트로 독립 재계산, 코드 대조</td></tr>
+<tr><td>실측</td><td>Sonnet</td><td>실제 게임 DLL을 호출하는 시뮬레이터로 도달 시간 측정</td></tr>
+</tbody></table></div>
+<ul><li><strong>충돌 방지</strong><br>공유 폴더에서 한 파일 = 한 작성자, 요청은 #번호로 교환</li><li><strong>병렬 판정</strong><br>산출물 겹침을 보고 병렬 / 한 에이전트로 묶기 / 웨이브 / 순차 중 선택, 겹치면 대상을 닫아서 전달</li><li><strong>승인 지점</strong><br>구조 변경, 목표, 기준은 사용자 승인 후 구현, 에이전트는 설계안과 권장 기본값만 제시</li><li><strong>적용 사례</strong><br>MoreMustMush 모바일 방치형 밸런스, 세계수 밸런스 v3~v7 (「MoreMustMush 모바일 AI 활용 경험」)</li></ul>
 <h2>상황별 조합</h2>
 <p>실제 요청에서는 여러 스킬이 함께 동작, 대표 상황별 기대 흐름</p>
 <div class="tw">
