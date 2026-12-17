@@ -677,3 +677,9 @@ footer{margin-top:72px}
 /* 프로젝트 정리: 기획서 구분 제목 */
 .cs h3.docsec{font-size:20px;font-weight:800;color:var(--text);margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .cs h4{font-size:16px;font-weight:800;margin:6px 0 0;color:var(--text)}
+.cs .dtoc{margin:0;padding:14px 0;list-style:none;display:flex;flex-direction:column;gap:2px;border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
+.cs .dtoc li{color:var(--text);font-weight:600}.cs .dtoc .mono{color:var(--accent);margin-right:8px}
+.cs h2 .mono{color:var(--accent);font-size:16px;margin-right:6px}
+.cs .dmeta2{color:var(--muted);margin-top:-12px}
+.cs .decide{border-top:2px solid var(--accent);padding-top:12px}
+.cs .decide>.mono{color:var(--accent);font-weight:700}.cs .decide ul{margin-top:8px}
