@@ -43,4 +43,11 @@
  // ponytail: 휠만 단계 스냅, 화면보다 긴 섹션은 내부 자유 스크롤 후 다음 단계로
 })();
 
-document.querySelectorAll("[data-asset]").forEach(e=>{e.src=ASSET[e.dataset.asset]})
+document.querySelectorAll("[data-asset]").forEach(e=>{e.src=ASSET[e.dataset.asset]});
+
+// 스크롤 등장: 섹션 머리, 카드, 이력서 줄, 문서철을 화면에 들어올 때 순차 표시
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ const tag=()=>document.querySelectorAll('.sec .head,#latestGrid>.thumb,.cvrow,#tools .tools2,.folders>.folder,.folders>.dcard,.contact2,#games .head~*').forEach((el,i,all)=>{if(el.classList.contains('rv'))return;el.classList.add('rv');const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,6));io.observe(el)});
+ tag();setTimeout(tag,800);
+})();
