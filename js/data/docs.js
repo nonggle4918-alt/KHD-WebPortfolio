@@ -22,692 +22,209 @@ const DOCS=[
 {
   folder: '언리얼프로젝트A', type: '경험 문서', date: '2026.11',
   title: '언리얼프로젝트A 프로젝트 정리',
-  sum: '사이버펑크 FPS 로그라이크 학습 프로젝트. 컨셉 기획서로 게임 범위를 정하고, GOAP 적 AI로 카드 22종·적 7종을 만든 과정을 한 문서로 정리했습니다.',
+  sum: '행동 카드 22종 조합으로 적 7종을 만든 GOAP 적 AI 중심의 사이버펑크 FPS 로그라이크 학습 프로젝트. 컨셉 기획서와 GOAP 적 AI 정리를 한 문서로 묶음',
   link: '',
   sources: [
     { title: '컨셉 기획서', date: '2026.11.27', link: '' },
     { title: 'GOAP 적 AI 정리', date: '2026.11.27', link: '' }
   ],
   body: `
-<p class="lead">기계가 주적인 사이버펑크 PC FPS 로그라이크 「Project A」입니다. 언리얼 엔진과 블루프린트 사용법을 익히고, 개인 목표였던 GOAP 적 AI를 구현하려고 시작한 학습 프로젝트입니다. 진행 중에 GAS 시스템 공부가 목표에 더해졌습니다.</p>
-<p>이 문서는 프로젝트에서 쓴 기획서 두 편을 순서대로 묶었습니다. 컨셉 기획서로 "어떤 게임을 만들지"를 정했고, GOAP 적 AI 정리로 "적이 어떻게 생각하고 움직이는지"를 설계·구현·검증했습니다.</p>
-<h2>한눈에 보기</h2>
+<p class="lead">기계가 주적인 사이버펑크 PC FPS 로그라이크 「Project A」, 행동 카드만 갈아 끼우면 새 적이 되는 GOAP 적 AI로 카드 22종, 적 7종 구현</p>
+<ol class="dtoc"><li><span class="mono">01</span> 핵심 요약</li><li><span class="mono">02</span> 컨셉 기획서</li><li><span class="mono">03</span> GOAP 적 AI</li><li><span class="mono">04</span> 회고</li></ol>
+<h2><span class="mono">01</span> 핵심 요약</h2>
+
 <div class="tw">
 <table>
 <tbody>
 <tr><th>기간</th><td>2026.11 (약 19일)</td></tr>
-<tr><th>팀</th><td>2명 · 학습 프로젝트</td></tr>
-<tr><th>담당</th><td>기획, GOAP 적 AI 설계·구현</td></tr>
+<tr><th>팀</th><td>2명, 학습 프로젝트</td></tr>
+<tr><th>담당</th><td>기획, GOAP 적 AI 설계와 구현</td></tr>
 <tr><th>도구</th><td>UE 5.8 블루프린트, Claude Code + unreal-mcp</td></tr>
-<tr><th>결과</th><td>카드 22종으로 적 7종(사람형 2, 로봇 3+엘리트, 보스 1) 구현, PIE 로그로 동작 측정</td></tr>
+<tr><th>목적</th><td>언리얼 엔진과 블루프린트 연습, GOAP AI 구현 (진행 중 GAS 공부 추가)</td></tr>
 </tbody></table></div>
-<h2>문서 흐름</h2>
+<h4>기여와 결과</h4>
+<div class="tw">
+<table>
+<thead><tr><th>Before</th><th>Action</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>적마다 행동 순서를 직접 짜야 하는 구조 (FSM, 비헤이비어 트리)</td><td>조건, 결과, 비용만 정하는 행동 카드 기반 GOAP 설계</td><td>카드 22종 조합으로 적 7종 구현, 새 적은 BP 하나 + 카드 선택으로 제작</td></tr>
+<tr><td>보스 돌진이 0.3초마다 처음부터 다시 시작</td><td>PIE 로그로 재계획 반복 원인 추적</td><td>끊기지 않는 카드 속성(bUninterruptible) + 시간 초과 종료 규칙 확정</td></tr>
+<tr><td>강한 공격이 겹치면 플레이어가 읽을 수 없음</td><td>강한 행동 동시 제한 토큰, 로봇 눈 LED 색 예고</td><td>강한 예고 공격 동시 1개, 돌진 동시 2개로 제한</td></tr>
+</tbody></table></div>
+<h4>문서 흐름</h4>
 <div class="tw">
 <table>
 <thead><tr><th>시기</th><th>문서</th><th>역할</th></tr></thead>
 <tbody>
-<tr><td><span class="mono">11.17 - 11.25</span></td><td>GOAP 적 AI 설계·구현</td><td>적 AI 구조를 먼저 만들고, 보스·로봇 설계 문서를 쓴 날 바로 구현</td></tr>
+<tr><td><span class="mono">11.17 - 11.25</span></td><td>GOAP 적 AI 설계와 구현</td><td>적 AI 구조 선행 구현, 보스와 로봇 설계 문서는 작성 당일 구현</td></tr>
 <tr><td><span class="mono">11.19</span></td><td>컨셉 기획서 Ver.00</td><td>원페이지, 순환 구조, 성장 체계 초안</td></tr>
-<tr><td><span class="mono">11.27</span></td><td>컨셉 기획서 Ver.01 · GOAP 정리</td><td>컨셉을 재배치·보강하고, 적 AI 전체를 한 문서로 정리</td></tr>
+<tr><td><span class="mono">11.27</span></td><td>컨셉 기획서 Ver.01, GOAP 정리</td><td>컨셉 재배치와 보강, 적 AI 전체 정리</td></tr>
 </tbody></table></div>
-<h2>작성한 기획서</h2>
-<h3 class="docsec">1. 컨셉 기획서 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">Ver.00 2026.11.19 초안 → Ver.01 11.27 재배치·내용 추가</span></h3>
-<p><strong>왜 썼나</strong> 학습 프로젝트라도 무엇을 만들지 범위가 없으면 연습이 흩어집니다. 프로젝트 목적(언리얼 연습, GOAP 구현)에 맞춰, 적과 싸우는 이유와 성장 구조가 분명한 최소 게임을 정하려고 썼습니다.</p>
-<h4>프로젝트 목적</h4>
-<ul>
-<li><strong>프로젝트 목적</strong>: 언리얼 엔진 사용법 연습. 유니티와 사용 방식이 어떻게 다른지 배우고, 블루프린트를 다룬다.</li>
-<li><strong>개인 목적</strong>: GOAP AI 구현</li>
-<li><strong>진행 중 추가된 목적</strong>: GAS 시스템 공부</li></ul>
-<h4>원페이지</h4>
-<p>기계가 주적인 사이버펑크 세계관의 PC FPS 로그라이크로, 스테이지 하나에 7~8분을 목표로 합니다. 코어 루프는 <strong>전투 → 성장 → 선택</strong>입니다.</p>
-<ul>
-<li>기계와 전투: FPS 총기 전투, 패턴 위주 보스전, 랜덤 미션</li>
-<li>성장: 인게임은 총기 강화, 아웃게임은 신체 개조</li>
-<li>리스크 관리: 세션 시작 재화는 0, 강화에 투자할지 귀속할지 선택, 종료 시 재화 귀속</li></ul>
+<h2><span class="mono">02</span> 컨셉 기획서</h2>
+<p class="dmeta2 mono">Ver.00 2026.11.19 초안 → Ver.01 11.27 재배치, 내용 추가</p>
+<h3 class="docsec">연습 목적에 맞춰 7~8분 스테이지 FPS 로그라이크로 범위 고정</h3>
+
+<h4>코어 루프는 전투 → 성장 → 선택</h4>
+<ul><li><strong>기계와 전투</strong><br>FPS 총기 전투, 패턴 위주 보스전, 랜덤 미션</li><li><strong>성장</strong><br>인게임은 총기 강화, 아웃게임은 신체 개조</li><li><strong>리스크 관리</strong><br>세션 시작 재화 0, 강화에 쓸지 귀속할지 선택, 종료 시 재화 귀속</li></ul>
 <figure class="dfig"><img src="docs/pa-05.jpg" alt="원페이지 기획서" loading="lazy"><figcaption>원페이지 기획서</figcaption></figure>
-<h4>순환 구조</h4>
-<p><strong>개조 → 전투 → 총기 성장 → 보스 전투</strong>를 돌고, 세션이 끝나면 얻은 재화가 아웃게임으로 귀속됩니다. 스테이지는 평균 7~8분, 보스전은 2~3분입니다. 방은 시작 → 일반 스테이지 → 휴식 → 보스 스테이지 → 다음 층으로 이어집니다.</p>
+<h4>세션은 개조 → 전투 → 총기 성장 → 보스 전투 순환</h4>
+<ul><li>스테이지 평균 7~8분, 보스전 2~3분</li><li>방 구성: 시작 → 일반 스테이지 → 휴식 → 보스 스테이지 → 다음 층</li><li>세션 종료 시 얻은 재화를 아웃게임으로 귀속</li></ul>
 <figure class="dfig"><img src="docs/pa-06.jpg" alt="순환 구조" loading="lazy"><figcaption>순환 구조</figcaption></figure>
-<h4>총기 성장 (인게임)</h4>
-<p>조건을 달성할 때마다 주 무기가 성장해, 선택에 따라 나만의 빌드를 만듭니다. 예) Lv.1 기본 소총 → (킬 30) Lv.2 조준경 → (방 클리어 ×3) Lv.3 확장 탄창·소염기 → (스테이지 클리어) Lv.4 에너지 충열·코어. 총기는 AR, 샷건, 레버 액션 등으로 구성합니다.</p>
+<h4>총기는 조건 달성마다 성장해 빌드가 갈림</h4>
+<ul><li>Lv.1 기본 소총 → (킬 30) Lv.2 조준경 → (방 클리어 3회) Lv.3 확장 탄창, 소염기 → (스테이지 클리어) Lv.4 에너지 충열, 코어</li><li>총기 구성: AR, 샷건, 레버 액션 등</li></ul>
 <figure class="dfig"><img src="docs/pa-09.jpg" alt="총기 성장 시스템" loading="lazy"><figcaption>총기 성장 시스템</figcaption></figure>
-<h4>신체 개조 (아웃게임)</h4>
-<ul>
-<li>연산력: 장착 제한. 모듈 비용 합이 연산력을 넘으면 장착할 수 없음</li>
-<li>스킬 칩: Q·E 두 칸에 공격·유틸·상태이상 스킬 조합</li>
-<li>부위 패시브: 재장전·이동 속도·실드·약점 피해 같은 상시 강화</li></ul>
-<div class="result"><span class="mono">이 문서로 정해진 것</span><ul><li>한 스테이지 7~8분, 보스전 2~3분 단위의 FPS 로그라이크로 범위 확정</li><li>성장을 인게임(총기)과 아웃게임(신체 개조)으로 나누고, 재화 귀속 선택으로 리스크를 만듦</li><li>기계가 주적인 세계관 → GOAP 적 AI에서 로봇 적 3종과 눈 LED 의도 전달로 구체화</li></ul></div>
-<h3 class="docsec">2. GOAP 적 AI 정리 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">2026.11.17 - 11.25 설계·구현 → 11.27 정리</span></h3>
-<p><strong>왜 썼나</strong> 로그라이크는 적 종류를 계속 늘려야 합니다. 적마다 행동 순서를 직접 짜는 방식(FSM, 비헤이비어 트리)은 적이 늘수록 수정할 곳이 폭발합니다. 그래서 "행동 카드"의 조건·결과·비용만 정하면 적이 상황에 맞는 순서를 스스로 고르는 GOAP 구조를 택했고, 설계 기준부터 구현, 검증 결과까지 이 문서에 기록했습니다.</p>
+<h4>신체 개조는 연산력 한도 안에서 조합</h4>
+<ul><li><strong>연산력</strong><br>장착 제한, 모듈 비용 합이 연산력을 넘으면 장착 불가</li><li><strong>스킬 칩</strong><br>Q, E 두 칸에 공격, 유틸, 상태이상 스킬 조합</li><li><strong>부위 패시브</strong><br>재장전, 이동 속도, 실드, 약점 피해 같은 상시 강화</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>성장을 인게임(총기)과 아웃게임(신체 개조)으로 분리</li><li>재화 귀속 선택으로 세션마다 리스크 발생</li><li>기계가 주적인 세계관 → GOAP 적 AI의 로봇 적 3종과 눈 LED 연출로 구체화</li></ul></div>
+<h2><span class="mono">03</span> GOAP 적 AI</h2>
+<p class="dmeta2 mono">2026.11.17 - 11.25 설계, 구현 → 11.27 정리</p>
+<h3 class="docsec">적 종류를 계속 늘리기 위해 행동 순서 대신 행동 카드를 설계</h3>
+
 <div class="tw">
 <table>
-<thead><tr><th>항목</th><th>내용</th></tr></thead>
 <tbody>
-<tr><td>방식</td><td>GOAP(목표 지향 행동 계획). 기준 사례는 F.E.A.R.(2005, Jeff Orkin)</td></tr>
-<tr><td>구현</td><td>블루프린트 중심. 로봇 연출·토큰·방어층 연결만 C++</td></tr>
-<tr><td>적</td><td>원거리 · 근거리 · 안드로이드 · 엘리트 안드로이드 · 메크 · 크롤러 · 황소 보스</td></tr>
-<tr><td>카드</td><td>기본 11종 + 로봇 7종 + 보스 4종 = 22종</td></tr>
-<tr><td>제작</td><td>Claude Code + unreal-mcp로 BP를 텍스트(DSL)로 작성, PIE 로그로 동작 측정</td></tr>
+<tr><th>방식</th><td>GOAP(목표 지향 행동 계획), 기준 사례는 F.E.A.R.(2005, Jeff Orkin)</td></tr>
+<tr><th>구현</th><td>블루프린트 중심, 로봇 연출과 토큰, 방어층 연결만 C++</td></tr>
+<tr><th>적 7종</th><td>원거리, 근거리, 안드로이드, 엘리트 안드로이드, 메크, 크롤러, 황소 보스</td></tr>
+<tr><th>카드 22종</th><td>기본 11 + 로봇 7 + 보스 4</td></tr>
+<tr><th>제작</th><td>Claude Code + unreal-mcp로 BP를 텍스트(DSL)로 작성, PIE 로그로 동작 측정</td></tr>
 </tbody></table></div>
-<h4>1. GOAP가 뭔가</h4>
+<h4>순서를 직접 짜지 않고 카드를 적어 두는 방식</h4>
 <div class="tw">
 <table>
-<thead>
-<tr>
-<th>일반적인 방식</th>
-<th>GOAP</th>
-</tr>
-</thead>
+<thead><tr><th>일반적인 방식 (FSM, BT)</th><th>GOAP</th></tr></thead>
 <tbody>
-<tr>
-<td>"보이면 쫓아라 → 가까우면 때려라"를 <strong>직접</strong> 짠다 (FSM, Behavior Tree)</td>
-<td>"때리려면 가까워야 한다", "쫓으면 가까워진다"를 <strong>카드로</strong> 적어 둔다</td>
-</tr>
-<tr>
-<td>상황이 늘면 상태·전이가 폭발한다</td>
-<td>플래너가 목표에서 거꾸로 카드를 이어 붙여 <strong>가장 싼 순서</strong>를 찾는다</td>
-</tr>
-<tr>
-<td>새 행동 = 기존 흐름 여러 곳 수정</td>
-<td>새 행동 = 카드 하나 추가</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>월드 상태</strong>: 참/거짓 사실만. 예) <code>seesPlayer</code>, <code>weaponLoaded</code>, <code>inAttackRange</code>.</li>
-<li><strong>목표</strong>: 만들고 싶은 사실. 예) <code>playerHurt</code>(플레이어에게 피해).</li>
-<li><strong>카드(행동)</strong>: 조건 → 결과 + 비용. 예) Reload: (없음) → <code>weaponLoaded</code>, 비용 1.</li>
-<li>예) 탄이 없고 멀리 있는 원거리 적의 목표가 <code>playerHurt</code> → 플래너가 <code>Reload → Chase → ShootStanding</code>을 고른다.</li>
-<li>거리·시야 같은 연속값은 사실로 넣지 않고, 카드 안에서 확인만 한다(<strong>컨텍스트 조건</strong>). 플래너가 만들 수 없는 사실이다.</li>
-</ul>
-<h4>왜 GOAP를 골랐나</h4>
-<ul>
-<li>로그라이크라 <strong>적 종류를 계속 늘려야</strong> 한다 → 카드 조합으로 새 적을 만드는 구조가 맞았다.</li>
-<li>기획자가 "이 적은 엄폐를 싫어한다"를 <strong>비용 숫자</strong>로 표현할 수 있다.</li>
-<li>패턴이 고정이어야 하는 적(보스 패턴, 자폭)은 GOAP의 단점(예측이 어렵다)이 드러나서 따로 장치를 뒀다(5-3, 6절).</li>
-</ul>
-<h4>2. 구조</h4>
-<h4>2-2. 흐름</h4>
-<pre><code>감각(AIPerception) → HandlePerception → WorldState(Map&lt;Name,bool&gt;) 갱신 → EvaluateReplan
-  → UpdateBestGoal: 목표 목록 앞에서부터 첫 번째로 유효한 목표
-  → Planner: 카드 조합 탐색 → StartNextStep → 카드.StartAction
-  → 카드가 OnActionFinished(성공/실패) 보고
-       성공: 카드 결과를 WorldState에 반영 → 다음 단계
-       실패: 2초 뒤 재계획
-UpdateSensors (0.2초 타이머): 사거리 안 여부, 거리별 비용만 갱신
-</code></pre>
-<ul>
-<li><strong>재계획은 이벤트로만</strong>: 새 감각, 카드 실패, 조건 붕괴, 방어층 파괴. Tick마다 계획하지 않는다.</li>
-<li>카드는 AIC 자식 BP에 <strong>컴포넌트로 붙이면</strong> <code>InitBrain</code>이 자동으로 모은다.</li>
-</ul>
-<h4>3. 월드 상태 · 목표</h4>
-<h4>3-1. 목표 (우선순위 순)</h4>
-<p>적마다 쓰는 목표만 골라 쓴다. 메크는 <code>vented</code>가 1순위, 엘리트 안드로이드는 <code>shieldRestored</code>가 2순위, 보스는 <code>enraged &gt; playerHurt</code>.</p>
+<tr><td>"보이면 쫓아라 → 가까우면 때려라"를 직접 작성</td><td>"때리려면 가까워야 함", "쫓으면 가까워짐"을 카드로 기록</td></tr>
+<tr><td>상황이 늘면 상태와 전이가 폭발</td><td>플래너가 목표에서 거꾸로 카드를 이어 가장 싼 순서 탐색</td></tr>
+<tr><td>새 행동 = 기존 흐름 여러 곳 수정</td><td>새 행동 = 카드 하나 추가</td></tr>
+</tbody></table></div>
+<ul><li><strong>월드 상태</strong><br>참/거짓 사실만 (seesPlayer, weaponLoaded, inAttackRange)</li><li><strong>카드</strong><br>조건 → 결과 + 비용 (예: Reload, 조건 없음 → weaponLoaded, 비용 1)</li><li><strong>예시</strong><br>탄이 없고 멀리 있는 원거리 적, 목표 playerHurt → Reload → Chase → ShootStanding 선택</li><li><strong>컨텍스트 조건</strong><br>거리, 시야 같은 연속값은 사실로 넣지 않고 카드 안에서 확인만</li></ul>
+<h4>GOAP를 고른 이유</h4>
+<ul><li>로그라이크 특성상 적 종류를 계속 추가 → 카드 조합으로 새 적을 만드는 구조가 적합</li><li>"이 적은 엄폐를 싫어함" 같은 성격을 비용 숫자로 조절 가능</li><li>고정 패턴이 필요한 적(보스 패턴, 자폭)은 예측이 어려운 GOAP 단점을 별도 장치로 보완</li></ul>
+<h4>재계획은 이벤트가 있을 때만 실행</h4>
+<pre><code>감각(AIPerception) → WorldState 갱신 → 목표 선택(우선순위 순 첫 유효 목표)
+  → Planner 카드 조합 탐색 → 카드 실행 → 성공: 결과 반영 후 다음 단계 / 실패: 2초 뒤 재계획
+UpdateSensors (0.2초): 사거리 안 여부, 거리별 비용만 갱신</code></pre>
+<ul><li>재계획 계기: 새 감각, 카드 실패, 조건 붕괴, 방어층 파괴 (Tick마다 계획하지 않음)</li><li>카드는 AIC 자식 BP에 컴포넌트로 붙이면 자동 수집</li></ul>
+<h4>목표 7종, 적마다 필요한 목표만 사용</h4>
 <div class="tw">
 <table>
-<thead>
-<tr>
-<th>목표</th>
-<th>유효 조건</th>
-<th>쓰는 적</th>
-</tr>
-</thead>
+<thead><tr><th>목표</th><th>유효 조건</th><th>사용 적</th></tr></thead>
 <tbody>
-<tr>
-<td><code>vented</code></td>
-<td><code>armorBroken</code> 이고 <code>ventDone</code> 아님 (한 번만)</td>
-<td>메크</td>
-</tr>
-<tr>
-<td><code>safe</code></td>
-<td><code>safe</code> = false</td>
-<td>공통</td>
-</tr>
-<tr>
-<td><code>shieldRestored</code></td>
-<td><code>shieldDown</code></td>
-<td>엘리트 안드로이드</td>
-</tr>
-<tr>
-<td><code>enraged</code></td>
-<td><code>lowHealth</code> 이고 <code>rageDone</code> 아님</td>
-<td>보스</td>
-</tr>
-<tr>
-<td><code>playerHurt</code></td>
-<td><code>seesPlayer</code></td>
-<td>공통</td>
-</tr>
-<tr>
-<td><code>areaChecked</code></td>
-<td><code>hasLastKnownPos</code> 이고 <code>seesPlayer</code> 아님</td>
-<td>공통</td>
-</tr>
-<tr>
-<td><code>patrolled</code></td>
-<td>항상 (기본값)</td>
-<td>공통</td>
-</tr>
-</tbody>
-</table></div>
-<h4>3-2. 월드 상태 키를 늘린 원칙</h4>
-<ul>
-<li>로봇용으로 늘린 키는 <code>shieldDown</code>, <code>armorBroken</code> 정도. <strong>키는 최소로</strong>(F.E.A.R. 원칙).</li>
-<li>방어층 상태는 C++(<code>PACombatProfileComponent</code>)가 실드·갑옷이 깨질 때 AIC의 <code>SetWorldFact</code>로 <strong>직접</strong> 보낸다 → BP 바인딩 불필요, Tick에서 실드 값을 보지 않음.</li>
-<li>목표를 달성하면 그 사실이 false로 돌아가는 구조라, 한 번만 일어나야 하는 일(분노, 코어 노출)은 <code>rageDone</code>·<code>ventDone</code> 같은 별도 사실로 막는다.</li>
-</ul>
-<h4>4. 카드 목록 (22종)</h4>
-<p>비용 = <code>CostLow</code>~<code>CostHigh</code> 사이에서 적의 <strong>지능(1~3)</strong>으로 보간. 숫자가 작을수록 잘 고른다.</p>
-<h4>4-1. 기본 카드 11종</h4>
+<tr><td>vented</td><td>armorBroken이고 ventDone 아님 (1회)</td><td>메크</td></tr>
+<tr><td>safe</td><td>safe = false</td><td>공통</td></tr>
+<tr><td>shieldRestored</td><td>shieldDown</td><td>엘리트 안드로이드</td></tr>
+<tr><td>enraged</td><td>lowHealth이고 rageDone 아님</td><td>보스</td></tr>
+<tr><td>playerHurt</td><td>seesPlayer</td><td>공통</td></tr>
+<tr><td>areaChecked</td><td>hasLastKnownPos이고 seesPlayer 아님</td><td>공통</td></tr>
+<tr><td>patrolled</td><td>항상 (기본값)</td><td>공통</td></tr>
+</tbody></table></div>
+<ul><li>월드 상태 키는 최소로 유지 (로봇용 추가는 shieldDown, armorBroken 정도)</li><li>방어층 상태는 C++가 실드, 갑옷 파괴 시 직접 전달 → Tick에서 실드 값 확인 불필요</li><li>1회만 일어나야 하는 일(분노, 코어 노출)은 rageDone, ventDone 같은 별도 사실로 차단</li></ul>
+<h4>기본 카드 11종, 비용은 지능(1~3)으로 보간</h4>
 <div class="tw">
 <table>
-<thead>
-<tr>
-<th>카드</th>
-<th>조건 → 결과</th>
-<th>비용 L/H</th>
-<th>동작</th>
-</tr>
-</thead>
+<thead><tr><th>카드</th><th>조건 → 결과</th><th>비용 L/H</th><th>동작</th></tr></thead>
 <tbody>
-<tr>
-<td>Patrol</td>
-<td>- → patrolled</td>
-<td>1/1</td>
-<td>반경 10m 안 랜덤 지점 이동</td>
-</tr>
-<tr>
-<td>Idle</td>
-<td>- → patrolled</td>
-<td>2/2</td>
-<td>2.5초 대기</td>
-</tr>
-<tr>
-<td>Investigate</td>
-<td>hasLastKnownPos → areaChecked</td>
-<td>2/2</td>
-<td>마지막 위치로 이동 → 1.5초 둘러봄. 6초 시간 초과</td>
-</tr>
-<tr>
-<td>Chase</td>
-<td>seesPlayer → inAttackRange</td>
-<td>거리별 6m 미만 1 / 이상 3</td>
-<td>추적</td>
-</tr>
-<tr>
-<td>Charge</td>
-<td>seesPlayer → inAttackRange</td>
-<td>거리별 6m 미만 4 / 이상 1</td>
-<td>속도 900 돌진</td>
-</tr>
-<tr>
-<td>Dodge</td>
-<td>- → safe</td>
-<td>1/1</td>
-<td>좌우로 튕겨 회피</td>
-</tr>
-<tr>
-<td>TakeCover</td>
-<td>- → atCover</td>
-<td>5/1</td>
-<td>플레이어 반대쪽 7m 근처로 이동 (지능이 높을수록 엄폐를 잘 씀)</td>
-</tr>
-<tr>
-<td>ShootStanding</td>
-<td>weaponLoaded, inAttackRange → playerHurt</td>
-<td>1/4</td>
-<td><strong>몸이 가장 많이 보이는 자리로 옆걸음</strong> → 0.4초 조준 → 사격</td>
-</tr>
-<tr>
-<td>ShootFromCover</td>
-<td>atCover, weaponLoaded, inAttackRange → playerHurt</td>
-<td>1/1</td>
-<td>엄폐 상태에서 사격</td>
-</tr>
-<tr>
-<td>Reload</td>
-<td>- → weaponLoaded</td>
-<td>1/1</td>
-<td>1.5초 재장전</td>
-</tr>
-<tr>
-<td>MeleeAttack</td>
-<td>inAttackRange → playerHurt</td>
-<td>1/1</td>
-<td>벽에 가려 있으면 돌아서 접근 → 0.35초 → 시야가 뚫려 있으면 피해 20</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>ShootStanding 노출 사격</strong>: 플레이어 눈에서 적 몸 9점으로 라인 트레이스해 "몇 점이 보이는지"(0~9)를 세고, 좌우 ±1~3m 후보 중 가장 잘 보이는 자리로 옮겨 쏜다. 반만 보인 채 쏘면 엄폐 사격처럼 보여서 만든 장치. PIE: 벽 모서리에서 <code>expose 6/9 -&gt; best 9</code> → 옆걸음 후 0.7초 만에 명중.</p>
-<h4>4-2. 로봇 카드 7종</h4>
+<tr><td>Patrol</td><td>- → patrolled</td><td>1/1</td><td>반경 10m 안 랜덤 지점 이동</td></tr>
+<tr><td>Idle</td><td>- → patrolled</td><td>2/2</td><td>2.5초 대기</td></tr>
+<tr><td>Investigate</td><td>hasLastKnownPos → areaChecked</td><td>2/2</td><td>마지막 위치 이동 후 1.5초 둘러봄, 6초 시간 초과</td></tr>
+<tr><td>Chase</td><td>seesPlayer → inAttackRange</td><td>6m 미만 1 / 이상 3</td><td>추적</td></tr>
+<tr><td>Charge</td><td>seesPlayer → inAttackRange</td><td>6m 미만 4 / 이상 1</td><td>속도 900 돌진</td></tr>
+<tr><td>Dodge</td><td>- → safe</td><td>1/1</td><td>좌우로 튕겨 회피</td></tr>
+<tr><td>TakeCover</td><td>- → atCover</td><td>5/1</td><td>플레이어 반대쪽 7m 근처 이동 (지능이 높을수록 엄폐 선호)</td></tr>
+<tr><td>ShootStanding</td><td>weaponLoaded, inAttackRange → playerHurt</td><td>1/4</td><td>몸이 가장 많이 보이는 자리로 옆걸음 → 0.4초 조준 → 사격</td></tr>
+<tr><td>ShootFromCover</td><td>atCover, weaponLoaded, inAttackRange → playerHurt</td><td>1/1</td><td>엄폐 상태 사격</td></tr>
+<tr><td>Reload</td><td>- → weaponLoaded</td><td>1/1</td><td>1.5초 재장전</td></tr>
+<tr><td>MeleeAttack</td><td>inAttackRange → playerHurt</td><td>1/1</td><td>벽에 가리면 돌아서 접근 → 0.35초 → 시야 확보 시 피해 20</td></tr>
+</tbody></table></div>
+<ul><li><strong>노출 사격</strong><br>플레이어 눈에서 적 몸 9점으로 라인 트레이스, 좌우 1~3m 후보 중 가장 잘 보이는 자리로 이동 후 사격</li><li><strong>측정</strong><br>벽 모서리에서 expose 6/9 → best 9, 옆걸음 후 0.7초 만에 명중</li></ul>
+<h4>로봇 카드 7종은 방어층과 예고 공격 담당</h4>
 <div class="tw">
 <table>
-<thead>
-<tr>
-<th>카드</th>
-<th>조건 → 결과</th>
-<th>동작</th>
-<th>토큰</th>
-<th>눈</th>
-</tr>
-</thead>
+<thead><tr><th>카드</th><th>조건 → 결과</th><th>동작</th><th>토큰</th><th>눈</th></tr></thead>
 <tbody>
-<tr>
-<td>RechargeShield</td>
-<td>shieldDown → shieldRestored</td>
-<td>플레이어 반대쪽 7m로 물러나 3초 충전</td>
-<td>-</td>
-<td>시안</td>
-</tr>
-<tr>
-<td>Overdrive</td>
-<td>armorBroken → playerHurt</td>
-<td>갑옷이 깨지면 속도 ×1.4, 다가가며 사격 5회</td>
-<td>Rush(2)</td>
-<td>주황</td>
-</tr>
-<tr>
-<td>Advance</td>
-<td>seesPlayer → inAttackRange</td>
-<td>1.5초마다 다가가며 1발 (메크 전진)</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>Suppress</td>
-<td>weaponLoaded, inAttackRange → playerHurt</td>
-<td><strong>0.8초 예고</strong> → 12발 연사</td>
-<td>HeavyAttack(1)</td>
-<td>빨강</td>
-</tr>
-<tr>
-<td>Stomp</td>
-<td>(거리 ≤ 3.5m, 쿨 6초) → playerHurt</td>
-<td><strong>1초 예고</strong> → 피해 30 + 밀쳐내기</td>
-<td>HeavyAttack(1)</td>
-<td>빨강</td>
-</tr>
-<tr>
-<td>VentCore</td>
-<td>armorBroken → vented</td>
-<td>2.5초 정지, 받는 피해 2배, 가슴에 주황 발광 구체</td>
-<td>-</td>
-<td>주황</td>
-</tr>
-<tr>
-<td>SelfDestruct</td>
-<td>seesPlayer → playerHurt</td>
-<td>돌진 → 0.8초 예고 → 폭발(45~15). 죽어도 0.5초 뒤 폭발(연쇄)</td>
-<td>-</td>
-<td>주황→빨강</td>
-</tr>
-</tbody>
-</table></div>
-<h4>4-3. 보스 카드 4종 (황소 괴물)</h4>
+<tr><td>RechargeShield</td><td>shieldDown → shieldRestored</td><td>플레이어 반대쪽 7m로 물러나 3초 충전</td><td>-</td><td>시안</td></tr>
+<tr><td>Overdrive</td><td>armorBroken → playerHurt</td><td>갑옷 파괴 시 속도 1.4배, 다가가며 사격 5회</td><td>Rush(2)</td><td>주황</td></tr>
+<tr><td>Advance</td><td>seesPlayer → inAttackRange</td><td>1.5초마다 다가가며 1발 (메크 전진)</td><td>-</td><td>-</td></tr>
+<tr><td>Suppress</td><td>weaponLoaded, inAttackRange → playerHurt</td><td>0.8초 예고 → 12발 연사</td><td>HeavyAttack(1)</td><td>빨강</td></tr>
+<tr><td>Stomp</td><td>거리 3.5m 이하, 쿨 6초 → playerHurt</td><td>1초 예고 → 피해 30 + 밀쳐내기</td><td>HeavyAttack(1)</td><td>빨강</td></tr>
+<tr><td>VentCore</td><td>armorBroken → vented</td><td>2.5초 정지, 받는 피해 2배, 가슴 주황 발광</td><td>-</td><td>주황</td></tr>
+<tr><td>SelfDestruct</td><td>seesPlayer → playerHurt</td><td>돌진 → 0.8초 예고 → 폭발(45~15), 사망 0.5초 뒤 연쇄 폭발</td><td>-</td><td>주황 → 빨강</td></tr>
+</tbody></table></div>
+<h4>보스는 비용과 조건만으로 거리별 패턴이 나옴</h4>
 <div class="tw">
 <table>
-<thead>
-<tr>
-<th>카드</th>
-<th>조건 → 결과</th>
-<th>동작</th>
-</tr>
-</thead>
+<thead><tr><th>카드</th><th>조건 → 결과</th><th>동작</th></tr></thead>
 <tbody>
-<tr>
-<td>Boss_MeleeCombo</td>
-<td>inAttackRange → playerHurt</td>
-<td>2연타(분노 후 3연타)</td>
-</tr>
-<tr>
-<td>Boss_Charge</td>
-<td>seesPlayer, <strong>chargeReady</strong> → playerHurt</td>
-<td>바닥 빨간 장판이 1초 차오름 → 그 경로로 20m 질주. <strong>빗나가면 뒤돌기 1.2초 동안 약점(피해 1.5배)</strong></td>
-</tr>
-<tr>
-<td>Boss_JumpSlam</td>
-<td>seesPlayer, <strong>jumpReady</strong> → playerHurt</td>
-<td>착지점 빨간 원 → 포물선 점프 → 범위 피해</td>
-</tr>
-<tr>
-<td>Boss_Rage</td>
-<td>lowHealth → enraged</td>
-<td>HP 50%에서 하던 행동을 끊고 포효(무적 2초) → 빨라짐. 한 번만</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><code>chargeReady</code>(8~25m + 시야 + 쿨), <code>jumpReady</code>(6~16m + 쿨)는 카드가 직접 계산해 알리는 <strong>컨텍스트 조건</strong>.</li>
-<li>결과: "멀면 돌진, 중간이면 점프, 가까우면 연타"를 순서로 짜지 않았는데 비용과 조건만으로 나왔다.</li>
-</ul>
-<h4>5. GOAP 위에 얹은 장치</h4>
-<h4>5-1. 거리별 비용</h4>
-<p>같은 카드라도 거리에 따라 비용이 바뀐다. Chase는 가까우면 싸고, Charge는 멀면 싸다 → <strong>멀면 돌진, 가까우면 추적</strong>. AIC가 0.2초마다 거리를 보고 카드 비용을 덮어쓴다.</p>
-<h4>5-2. 토큰 (강한 행동 동시 제한)</h4>
+<tr><td>Boss_MeleeCombo</td><td>inAttackRange → playerHurt</td><td>2연타 (분노 후 3연타)</td></tr>
+<tr><td>Boss_Charge</td><td>seesPlayer, chargeReady → playerHurt</td><td>빨간 장판 1초 → 20m 질주, 빗나가면 뒤돌기 1.2초 동안 약점(피해 1.5배)</td></tr>
+<tr><td>Boss_JumpSlam</td><td>seesPlayer, jumpReady → playerHurt</td><td>착지점 빨간 원 → 포물선 점프 → 범위 피해</td></tr>
+<tr><td>Boss_Rage</td><td>lowHealth → enraged</td><td>HP 50%에서 행동 중단 후 포효(무적 2초) → 가속, 1회</td></tr>
+</tbody></table></div>
+<ul><li>chargeReady(8~25m + 시야 + 쿨), jumpReady(6~16m + 쿨)는 카드가 직접 계산하는 컨텍스트 조건</li><li>멀면 돌진, 중간이면 점프, 가까우면 연타 → 순서를 짜지 않고 비용과 조건만으로 구현</li></ul>
+<h4>GOAP 위에 얹은 장치 4종</h4>
+<ul><li><strong>거리별 비용</strong><br>Chase는 가까우면 싸고 Charge는 멀면 쌈 → 멀면 돌진, 가까우면 추적 (0.2초마다 갱신)</li><li><strong>토큰</strong><br>HeavyAttack 동시 1, Rush 동시 2, 자리가 없으면 플래너가 즉시 다른 카드 선택, 보유자 사망 시 자동 반납</li><li><strong>끊기지 않는 패턴</strong><br>돌진 중 시야각 이탈로 재계획 반복 → bUninterruptible 카드는 스스로 끝날 때까지 유지, 시간 초과 종료 조건 필수</li><li><strong>의도 전달</strong><br>로봇 눈 LED 색(파랑 순찰, 노랑 발견, 빨강 강공격 예고, 시안 충전 중, 주황 갑옷 파괴, 꺼짐 기절) + 기계음</li></ul>
+<h4>감각 4종으로 전투 진입</h4>
 <div class="tw">
 <table>
-<thead>
-<tr>
-<th>토큰</th>
-<th>동시</th>
-<th>카드</th>
-<th>이유</th>
-</tr>
-</thead>
+<thead><tr><th>감각</th><th>처리</th></tr></thead>
 <tbody>
-<tr>
-<td><code>HeavyAttack</code></td>
-<td>1</td>
-<td>Suppress, Stomp</td>
-<td>강한 예고 공격이 겹치면 읽을 수 없다</td>
-</tr>
-<tr>
-<td><code>Rush</code></td>
-<td>2</td>
-<td>Charge, Overdrive</td>
-<td>돌진이 몰리면 엄폐가 무의미해진다</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li>자리가 없으면 카드의 <code>IsContextValid</code>가 false → <strong>플래너가 바로 다른 카드를 고른다</strong>(메크는 일반 사격 등). 보유자가 죽으면 자동 반납.</li>
-<li>C++ 월드 서브시스템(<code>UPAAITokenSubsystem</code>)으로 구현. 설계는 방 단위였지만 한 번에 한 방에서 싸우므로 월드 단위로 단순화.</li>
-</ul>
-<h3>5-3. 끊기지 않는 패턴 (<code>bUninterruptible</code>)</h3>
-<ul>
-<li><strong>문제</strong>: 보스가 돌진하며 몸을 돌리면 플레이어가 시야각 밖으로 나가 <code>seesPlayer</code>가 잠깐 false → 카드 조건이 깨져 재계획 → 장판부터 다시 시작하는 반복.</li>
-<li><strong>해결</strong>: 카드에 <code>bUninterruptible</code>을 두고, 켜진 카드는 조건이 깨져도 스스로 끝날 때까지 재계획하지 않는다.</li>
-<li><strong>규칙(기획 지시)</strong>: 보스 패턴은 따로 말하지 않으면 켠다. 대신 <strong>자체 종료 조건(시간 초과)을 꼭 넣는다</strong>(안 끝나면 AI가 멈춤). 안드로이드 Overdrive도 0.1초마다 재시작하던 문제로 켰다.</li>
-</ul>
-<h4>5-4. 의도 전달 (로봇 눈 LED + 기계음)</h4>
-<p>F.E.A.R.의 "행동 시작 시 대사로 의도를 알린다"를 로봇 버전으로.</p>
+<tr><td>시야</td><td>seesPlayer = true, 15m 안 동료에게 알림</td></tr>
+<tr><td>시야 놓침</td><td>마지막 위치 저장 → 조사</td></tr>
+<tr><td>피격</td><td>즉시 전투, 5초 안에 못 보면 마지막 위치 조사</td></tr>
+<tr><td>소리, 접촉</td><td>그쪽으로 고개 돌림 + 조사 (총소리 25m)</td></tr>
+</tbody></table></div>
+<ul><li>측정: 18m 뒤 피격 → 돌진 → 약 2초 만에 근접 명중 / 4m 뒤 → 추적 → 약 1.3초 만에 명중</li><li>NavMesh 밖 대응: 원거리는 제자리 반격, 근거리는 시야가 보이면 직선 접근, 높은 곳에 갇히면 포물선 점프</li></ul>
+<h4>적의 성격은 카드 구성과 비용으로 구분</h4>
 <div class="tw">
 <table>
-<thead>
-<tr>
-<th>눈 색</th>
-<th>뜻</th>
-</tr>
-</thead>
+<thead><tr><th>적</th><th>카드</th><th>성격</th></tr></thead>
 <tbody>
-<tr>
-<td>파랑</td>
-<td>순찰·조사</td>
-</tr>
-<tr>
-<td>노랑(1초)</td>
-<td>플레이어 발견</td>
-</tr>
-<tr>
-<td>빨강</td>
-<td>강한 공격 예고 (Suppress·Stomp)</td>
-</tr>
-<tr>
-<td>시안</td>
-<td>실드 충전 중 → "지금 밀어붙여라"</td>
-</tr>
-<tr>
-<td>주황</td>
-<td>갑옷 파괴·폭주·코어 노출</td>
-</tr>
-<tr>
-<td>꺼짐</td>
-<td>기절</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li>같은 소리는 1.5초 안에 반복하지 않는다. 카드가 끝나면 토큰 반납과 함께 눈이 파랑으로 돌아간다(<code>ReleaseCardFx</code>).</li>
-</ul>
-<h4>5-5. 감각</h4>
+<tr><td>원거리</td><td>Patrol, Idle, Investigate, Chase, Dodge, TakeCover, ShootStanding, ShootFromCover, Reload</td><td>엄폐하며 사격</td></tr>
+<tr><td>근거리</td><td>Patrol, Idle, Investigate, Chase, Charge, Dodge, MeleeAttack</td><td>멀면 돌진, 가까우면 추적</td></tr>
+<tr><td>안드로이드</td><td>원거리 9종 + RechargeShield, Overdrive</td><td>방어층 반응만 추가해 적은 비용으로 다른 적</td></tr>
+<tr><td>엘리트 안드로이드</td><td>안드로이드 + 실드</td><td>실드 파괴 시 물러나 충전 → 밀어붙이기 보상</td></tr>
+<tr><td>메크</td><td>Patrol, Idle, Investigate, Advance, ShootStanding, Suppress, Stomp, VentCore, Reload</td><td>지능 1, 엄폐와 회피 없이 전진, 갑옷 파괴 시 코어 노출</td></tr>
+<tr><td>크롤러</td><td>Patrol, Idle, Investigate, SelfDestruct</td><td>엄폐 플레이를 깨는 페이싱 도구</td></tr>
+<tr><td>보스</td><td>Chase + 보스 카드 4종</td><td>돌진, 점프, 연타, 분노</td></tr>
+</tbody></table></div>
+<h4>방 구성으로 적 조합의 역할을 검증</h4>
 <div class="tw">
 <table>
-<thead>
-<tr>
-<th>감각</th>
-<th>처리</th>
-</tr>
-</thead>
+<thead><tr><th>방</th><th>1웨이브</th><th>2웨이브</th><th>의도</th></tr></thead>
 <tbody>
-<tr>
-<td>시야</td>
-<td><code>seesPlayer</code> = true, 15m 안 동료에게 알림</td>
-</tr>
-<tr>
-<td>시야 놓침</td>
-<td>마지막 위치 저장 → 조사</td>
-</tr>
-<tr>
-<td>피격</td>
-<td>즉시 전투, 5초 안에 못 보면 마지막 위치 조사</td>
-</tr>
-<tr>
-<td>소리·접촉</td>
-<td>그쪽으로 고개 돌림 + 조사 (총소리는 25m까지 들림)</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li>PIE: 18m 뒤에서 피격 → 돌진 → 약 2초 만에 근접 명중 / 4m 뒤 → 추적 → 약 1.3초 만에 명중.</li>
-<li>NavMesh(이동 가능 영역) 밖 대응: 플레이어가 밖에 있으면 원거리는 제자리 반격, 근거리는 시야가 보이면 직선 접근. 적이 높은 곳에 갇히면 포물선 점프로 내려온다.</li>
-</ul>
-<h4>6. 적 구성</h4>
+<tr><td>첫 로봇</td><td>안드로이드 2</td><td>원거리 1, 안드로이드 1</td><td>탄종 차이 체감</td></tr>
+<tr><td>압박</td><td>안드로이드 2</td><td>메크 1, 크롤러 2</td><td>메크가 밀고 크롤러가 엄폐를 깸</td></tr>
+<tr><td>엘리트</td><td>엘리트 안드로이드 1, 안드로이드 2</td><td>크롤러 3</td><td>실드 충전 → 밀어붙이기</td></tr>
+<tr><td>크롤러 미로</td><td>크롤러 2, 안드로이드 1</td><td>메크 1, 크롤러 1</td><td>좁은 길에서 위치 강요</td></tr>
+</tbody></table></div>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>새 적 = AIC 자식 BP 하나 + 카드 선택, 새 행동 = 카드 하나 추가</li><li>적의 성격은 비용과 지능으로 조절 (TakeCover 5/1 → 지능 높은 적만 엄폐 선호)</li><li>보스 패턴은 기본 bUninterruptible + 시간 초과 종료 조건 필수</li><li>강한 예고 공격은 토큰으로 동시 제한, 로봇의 의도는 눈 LED 색으로 전달</li></ul></div>
+<h2><span class="mono">04</span> 회고</h2>
+
 <div class="tw">
 <table>
-<thead>
-<tr>
-<th>적</th>
-<th>카드</th>
-<th>성격</th>
-</tr>
-</thead>
+<thead><tr><th>구분</th><th>내용</th></tr></thead>
 <tbody>
-<tr>
-<td>원거리</td>
-<td>Patrol, Idle, Investigate, Chase, Dodge, TakeCover, ShootStanding, ShootFromCover, Reload</td>
-<td>엄폐하며 사격</td>
-</tr>
-<tr>
-<td>근거리</td>
-<td>Patrol, Idle, Investigate, Chase, Charge, Dodge, MeleeAttack</td>
-<td>멀면 돌진, 가까우면 추적</td>
-</tr>
-<tr>
-<td>안드로이드</td>
-<td>원거리 9종 + RechargeShield, Overdrive</td>
-<td>같은 카드에 <strong>방어층 반응만</strong> 추가 → 적은 비용으로 "다른 적"</td>
-</tr>
-<tr>
-<td>엘리트 안드로이드</td>
-<td>안드로이드와 같음 + 실드</td>
-<td>실드가 깨지면 물러나 충전 → 밀어붙이기 보상</td>
-</tr>
-<tr>
-<td>메크</td>
-<td>Patrol, Idle, Investigate, Advance, ShootStanding, Suppress, Stomp, VentCore, Reload</td>
-<td>지능 1(고집), 엄폐·회피 없음. 느리게 밀고 들어옴. 갑옷이 깨지면 코어 노출</td>
-</tr>
-<tr>
-<td>크롤러</td>
-<td>Patrol, Idle, Investigate, SelfDestruct</td>
-<td>엄폐 플레이를 깨는 페이싱 도구</td>
-</tr>
-<tr>
-<td>보스</td>
-<td>Chase + 보스 카드 4종</td>
-<td>돌진·점프·연타·분노</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong>새 적</strong> = AIC 자식 BP 하나 + 카드 컴포넌트 골라 붙이기.</li>
-<li><strong>새 행동</strong> = <code>BPC_GoapAction</code> 자식 카드 하나.</li>
-<li><strong>성격</strong> = 비용과 지능. 예) TakeCover 비용 5/1 → 지능 높은 적만 엄폐를 즐긴다.</li>
-</ul>
-<h4>방 구성 (레벨 디자인 도구로서)</h4>
-<div class="tw">
-<table>
-<thead>
-<tr>
-<th>방</th>
-<th>1웨이브</th>
-<th>2웨이브</th>
-<th>의도</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>첫 로봇</td>
-<td>안드로이드 2</td>
-<td>원거리 1, 안드로이드 1</td>
-<td>탄종 차이 체감</td>
-</tr>
-<tr>
-<td>압박</td>
-<td>안드로이드 2</td>
-<td>메크 1, 크롤러 2</td>
-<td>메크가 밀고 크롤러가 엄폐를 깸</td>
-</tr>
-<tr>
-<td>엘리트</td>
-<td>엘리트 안드로이드 1, 안드로이드 2</td>
-<td>크롤러 3</td>
-<td>실드 충전 → 밀어붙이기</td>
-</tr>
-<tr>
-<td>크롤러 미로</td>
-<td>크롤러 2, 안드로이드 1</td>
-<td>메크 1, 크롤러 1</td>
-<td>좁은 길에서 위치 강요</td>
-</tr>
-</tbody>
-</table></div>
-<h4>7. 설계와 다르게 된 것</h4>
-<div class="tw">
-<table>
-<thead>
-<tr>
-<th>설계</th>
-<th>실제</th>
-<th>이유</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>크롤러는 GOAP 없이 단순 상태 기계</td>
-<td>카드 1장짜리 GOAP</td>
-<td>기존 구조 재사용. 효과는 같음</td>
-</tr>
-<tr>
-<td>메크 코어 = 등 소켓 약점 ×3</td>
-<td>받는 피해 2배 + 가슴 발광 구체</td>
-<td>메시에 <code>core</code> 소켓이 없고, 헤드샷 배율은 무기 쪽이 우선</td>
-</tr>
-<tr>
-<td>토큰은 방 단위</td>
-<td>월드 단위</td>
-<td>한 번에 한 방에서 싸우므로 같은 효과</td>
-</tr>
-<tr>
-<td>눈 LED 머티리얼 색</td>
-<td>머리에 붙인 포인트 라이트 색</td>
-<td>메시에 눈 머티리얼 파라미터가 없음</td>
-</tr>
-<tr>
-<td>적 종류를 클래스로 선택</td>
-<td>이름(Name) 분기</td>
-<td>MCP로 클래스 참조 변수를 만들 수 없음</td>
-</tr>
-</tbody>
-</table></div>
-<h4>8. 검증 상태</h4>
-<div class="tw">
-<table>
-<thead>
-<tr>
-<th>항목</th>
-<th>상태</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>기본 GOAP(순찰→발견→추적→공격), 피격 반응, 감각</td>
-<td>✅ PIE 로그로 측정</td>
-</tr>
-<tr>
-<td>노출 사격(옆걸음 후 사격)</td>
-<td>✅ PIE</td>
-</tr>
-<tr>
-<td>보스 돌진·점프·연타·분노, 처치→방 클리어</td>
-<td>✅ PIE + 직접 플레이</td>
-</tr>
-<tr>
-<td>보스 돌진 빗나감 → 약점</td>
-<td>⬜ 직접 플레이 필요</td>
-</tr>
-<tr>
-<td>로봇 3종 스폰·사격, 엘리트 태그</td>
-<td>✅ PIE</td>
-</tr>
-<tr>
-<td>실드 충전·폭주·코어 노출·제압 사격 예고·자폭 연쇄</td>
-<td>⬜ 직접 플레이 필요 (MCP로는 조준·사격 입력을 못 넣음)</td>
-</tr>
-<tr>
-<td>메크 2마리 제압 사격 동시 금지(토큰)</td>
-<td>⬜ 직접 플레이 필요</td>
-</tr>
-<tr>
-<td>엄폐물 주변에서 메크가 끼지 않는지</td>
-<td>⬜ 직접 플레이 필요</td>
-</tr>
-</tbody>
-</table></div>
-<h4>9. 알려진 한계</h4>
-<ul>
-<li>원거리 적은 벽 너머에서 쏘는 시늉은 하지만, 시야가 없으면 피해는 없다.</li>
-<li>노출 사격은 좌우로만 자리를 찾는다(앞뒤·대각선 없음).</li>
-<li>적에게 점프 기능이 없다 → 2층은 경사로(44° 미만)로.</li>
-<li>눈 LED·기계음은 서버(호스트)에서만 보인다 → 협동 클라이언트용 멀티캐스트 필요.</li>
-<li>기계음은 전용 에셋이 없어 드론 팩 소리를 임시로 쓴다.</li>
-<li>크롤러는 정적 메시(드론 모양)라 애니메이션이 없다.</li>
-<li>분대 시스템(측면 공격 지시 등)은 아직 없다. 토큰이 간이판.</li>
-</ul>
-<h4>10. AI(Claude + MCP)로 GOAP를 만들며 배운 점</h4>
-<h4>잘 된 것</h4>
-<ul>
-<li><strong>설계 문서 → 같은 날 구현</strong>: 보스 패턴 초안(애니메이션 29개 배정, 월드 상태·카드 설계)을 쓰고 그날 BP로 구현까지 했다. 로봇 설계 문서도 다음 날 구현.</li>
-<li><strong>수치로 검증</strong>: "18m 뒤 피격 → 약 2초 만에 명중", "expose 6/9 → 9" 같은 동작을 PIE 로그로 측정해 문서에 남겼다.</li>
-<li><strong>설계 근거를 태그로 구분</strong>: <code>[F.E.A.R.]</code>(원전), <code>[일반]</code>(업계 통용), <code>[제안]</code>(이번 안), <code>[현재]</code>(이미 구현). 어디까지가 검증된 이론이고 어디부터가 가안인지 보인다.</li>
-<li><strong>GOAP 설계 기준을 스킬로</strong>: F.E.A.R. 기준·검토 질문을 AI 스킬로 만들어, 새 카드를 설계할 때마다 같은 기준(심볼릭/컨텍스트 분리, 키 최소화, 이벤트 재계획, 의도 전달)으로 검토했다.</li>
-</ul>
-<h4>잘 안 된 것</h4>
-<ul>
-<li><strong>보스 작업 소실</strong>: BP 부모를 바꾸는 MCP 명령이 에디터를 크래시시켜 저장 안 한 보스 작업 전체가 사라졌다 → 부모는 처음 만들 때 지정, 단계마다 저장.</li>
-<li><strong>재계획 반복 버그</strong>: 보스 돌진·안드로이드 폭주가 조건이 잠깐 깨질 때마다 처음부터 다시 시작. AI가 만든 구조의 허점을 로그(<code>Action: Boss_Charge</code>가 0.3초 간격 반복)로 찾아 <code>bUninterruptible</code>로 해결.</li>
-<li><strong>기절이 AI를 못 멈춤</strong>: 두뇌 정지 함수를 폰에서만 찾았는데 실제로는 컨트롤러에 있었다. 사람이 "Q가 데미지만 들어간다"고 알려서 발견.</li>
-<li><strong>블루프린트 DSL 함정</strong>: 함수 인자를 위치로 넘기면 <code>FinishAction(true)</code>가 false로 들어가는 등. 키워드 인자(<code>:bSuccess true</code>)로 통일.</li>
-<li><strong>검증 한계</strong>: MCP로는 PIE 안에서 조준·사격을 못 해서, 전투 결과가 필요한 항목은 전부 "미검증"으로 남기고 사람이 플레이해야 했다.</li>
-</ul>
-<h4>12. 다음 단계 후보</h4>
-<ol>
-<li>직접 플레이로 미검증 항목(8절) 확인 → 수치 조정(크롤러 폭발 피해, 제압 사격 발수, 방당 전투 30~60초).</li>
-<li>분대 행동: 근처 적을 묶어 "측면으로", "전진" 같은 분대 목표를 넣고 멤버 플래너가 방법을 찾게(F.E.A.R. 방식).</li>
-<li>행동 시작 대사·말풍선(사람형) → "협동하지 않아도 협동처럼 보이게".</li>
-<li>메크 메시에 <code>core</code> 소켓 → 약점 배율 방식으로.</li>
-<li>눈 LED·기계음 멀티캐스트(협동), 로봇 전용 사운드.</li>
-<li>드론(비행 적): NavMesh로 안 되니 별도 이동 체계 필요.</li>
-</ol>
-<div class="result"><span class="mono">이 문서로 정해진 것</span><ul><li>새 적 = AIC 자식 BP 하나 + 카드 골라 붙이기, 새 행동 = 카드 하나 추가라는 제작 규칙</li><li>적의 성격은 비용과 지능(1~3)으로 조절 (예: TakeCover 5/1 → 지능 높은 적만 엄폐 선호)</li><li>보스 패턴은 기본으로 끊기지 않게(bUninterruptible) 하되 반드시 시간 초과 종료 조건을 넣는 규칙</li><li>강한 예고 공격은 토큰으로 동시 1개만, 로봇의 의도는 눈 LED 색으로 전달</li></ul></div>
-<h2>관련 문서</h2>
-<p>AI와 MCP로 열흘 동안 적 AI, 보스, 랜덤 맵, GAS까지 만든 작업 방식과 사고 기록은 AI 활용 경험 폴더의 「언리얼프로젝트A AI 활용 경험」에 있습니다.</p>
+<tr><td>Keep</td><td>보스, 로봇 설계 문서 작성 당일 BP 구현까지 완료</td></tr>
+<tr><td>Keep</td><td>PIE 로그로 "18m 뒤 피격 → 약 2초 만에 명중" 같은 동작을 수치로 기록</td></tr>
+<tr><td>Keep</td><td>설계 근거를 [F.E.A.R.] [일반] [제안] [현재] 태그로 구분해 검증된 이론과 가안을 분리</td></tr>
+<tr><td>Keep</td><td>GOAP 설계 기준을 AI 스킬로 만들어 새 카드마다 같은 기준으로 검토</td></tr>
+<tr><td>Problem</td><td>BP 부모 변경 MCP 명령이 에디터를 크래시시켜 저장 안 한 보스 작업 소실</td></tr>
+<tr><td>Problem</td><td>조건이 잠깐 깨질 때마다 보스 돌진, 안드로이드 폭주가 재시작되는 재계획 반복</td></tr>
+<tr><td>Problem</td><td>MCP로는 PIE 안 조준, 사격 입력이 불가해 전투 결과 항목은 직접 플레이로만 확인 가능</td></tr>
+<tr><td>Problem</td><td>눈 LED와 기계음이 호스트에서만 보여 협동 클라이언트 미지원</td></tr>
+<tr><td>Next Rule</td><td>BP 부모는 생성 시 지정, 단계마다 저장</td></tr>
+<tr><td>Next Rule</td><td>패턴형 카드는 처음부터 bUninterruptible + 시간 초과 조건으로 설계</td></tr>
+<tr><td>Next Rule</td><td>BP DSL 함수 인자는 키워드 인자로 통일</td></tr>
+<tr><td>Next Rule</td><td>전투 결과가 필요한 검증은 직접 플레이 항목으로 처음부터 분리</td></tr>
+</tbody></table></div>
+<p>AI와 MCP로 열흘 동안 적 AI, 보스, 랜덤 맵, GAS까지 만든 작업 방식은 AI 활용 경험 폴더의 「언리얼프로젝트A AI 활용 경험」에 정리</p>
 `
 },
 {
   folder: 'MoreMustMush', type: '경험 문서', date: '2026.09 - 11',
   title: 'MoreMustMush 프로젝트 정리',
-  sum: '버섯 핀볼 인크리멘탈을 itch.io에 출시하고 모바일 방치형으로 전환하기까지 쓴 기획서 4종을, 왜 썼고 무엇을 정했는지와 함께 한 문서로 정리했습니다.',
+  sum: '버섯 핀볼 인크리멘탈을 itch.io에 출시하고 안드로이드 방치형으로 전환하기까지의 기획서 4종(업그레이드, 시스템, 튜토리얼, 모바일 컨셉)을 한 문서로 묶음',
   link: '',
   sources: [
     { title: '업그레이드 기획서', date: '2026.10.02', link: '' },
@@ -716,338 +233,333 @@ UpdateSensors (0.2초 타이머): 사거리 안 여부, 거리별 비용만 갱�
     { title: '모바일 컨셉 기획서', date: '2026.11.12', link: '' }
   ],
   body: `
-<p class="lead">핀볼로 버섯을 부숴 수확하는 반자동 인크리멘탈 게임입니다. PC 웹판을 itch.io에 출시한 뒤, 같은 버섯 세계를 안드로이드 방치형으로 다시 설계했습니다.</p>
-<p>기획서는 만든 순서대로 4편입니다. 성장 곡선의 뼈대인 업그레이드를 먼저 정하고, 그 위에 전체 시스템을 정의하고, 신규 플레이어가 루프를 익히게 튜토리얼을 붙인 뒤, 출시 후 모바일 방치형으로 전환하는 컨셉을 썼습니다.</p>
-<h2>한눈에 보기</h2>
+<p class="lead">핀볼로 버섯을 부숴 수확하는 반자동 인크리멘탈, PC 웹판 itch.io 출시 후 같은 IP를 안드로이드 방치형으로 재설계</p>
+<ol class="dtoc"><li><span class="mono">01</span> 핵심 요약</li><li><span class="mono">02</span> 업그레이드 기획서</li><li><span class="mono">03</span> 시스템 기획서</li><li><span class="mono">04</span> 튜토리얼 기획서</li><li><span class="mono">05</span> 모바일 컨셉 기획서</li><li><span class="mono">06</span> 회고</li></ol>
+<h2><span class="mono">01</span> 핵심 요약</h2>
+
 <div class="tw">
 <table>
 <tbody>
 <tr><th>기간</th><td>2026.09 - 2026.11 (모바일 전환 2026.10 - 11)</td></tr>
-<tr><th>팀</th><td>숨쉬었음청년 · 기획 5인 (모바일 전환은 4인, 브랜치별 협업)</td></tr>
+<tr><th>팀</th><td>숨쉬었음청년, 기획 5인 (모바일 전환 4인, 브랜치별 협업)</td></tr>
 <tr><th>장르</th><td>캐주얼 인크리멘탈 (PC 웹) → 방치형 RPG (Android)</td></tr>
-<tr><th>담당</th><td>시스템·데이터 기획, Unity 구현, 로그 수집 / 모바일: 방치형 전환 기획, 밸런스, 최적화·기능 구현</td></tr>
+<tr><th>담당</th><td>시스템, 데이터 기획, Unity 구현, 로그 수집 / 모바일: 방치형 전환 기획, 밸런스, 최적화, 기능 구현</td></tr>
 <tr><th>출시</th><td>itch.io 웹 + exe, 구글 플레이 출시 준비</td></tr>
 </tbody></table></div>
-<h2>핵심 루프</h2>
-<p><strong>게임 플레이 → 재화 정산 → 도감 기록 → 업그레이드</strong>. 한 스테이지는 15초이고, 수확기(핀볼)를 튕겨 시작한 뒤 슬라이드바로 받아치며 버섯 군락을 부숩니다. 모은 재화로 영구 강화를 하고, 도감을 전부 모으면 엔딩입니다.</p>
-<ul>
-<li>방향: 아기자기한 톤, 자원 → 재화 변환, 눈에 보이는 업그레이드 성장. 유료 가챠와 장시간 방치 수익화는 넣지 않았습니다.</li>
-<li>밸런스 목표: 한 세션은 10분 안에 끝나고, 엔딩까지 약 2시간(초안), 엔딩 후에는 무한 플레이. 허들이 있는 단계적 성장으로 잡았습니다.</li>
-<li>보스는 10스테이지마다 등장하고, 실패하면 그 스테이지 골드 -20%. 보스 실패가 일반 스테이지보다 효율이 좋아지지 않게 했습니다.</li></ul>
-<h2>문서 흐름</h2>
+<h4>기여와 결과</h4>
 <div class="tw">
 <table>
-<thead><tr><th>날짜</th><th>문서</th><th>이 시점에 필요했던 것</th></tr></thead>
+<thead><tr><th>Before</th><th>Action</th><th>After</th></tr></thead>
 <tbody>
-<tr><td><span class="mono">09.29 - 10.02</span></td><td>업그레이드 기획서</td><td>MVP에서 무엇을 강화할 수 있는지 = 성장 곡선의 뼈대</td></tr>
-<tr><td><span class="mono">10.06 - 10.08</span></td><td>시스템 기획서</td><td>인게임 규칙부터 아웃게임, DB와 예외 처리까지 구현 기준</td></tr>
-<tr><td><span class="mono">10.15</span></td><td>튜토리얼 기획서</td><td>처음 온 플레이어가 루프를 한 바퀴 돌게 하는 장치</td></tr>
-<tr><td><span class="mono">11.11 - 11.12</span></td><td>모바일 컨셉 기획서</td><td>출시한 웹판을 2주 안에 안드로이드 방치형으로 옮기는 방향</td></tr>
+<tr><td>업그레이드 3개 트리, 수확기 4종 데이터</td><td>Excel 게임 DB(MMM_DB.xlsx) 설계, ID 앞자리 규칙(1nnn 공격, 2nnn 스킬, 3nnn 재화)</td><td>직접 편집하는 Excel DB로 관리하고 Unity에 연동</td></tr>
+<tr><td>itch.io Web 빌드 출시</td><td>Web 빌드에 Cloudflare Workers + D1 로그 수집 연결</td><td>분석용 로그를 밸런스 판단에 활용</td></tr>
+<tr><td>장기 목표가 없어 접속 동기 저하</td><td>세계수, 꼬마버섯 호감도, 오프라인 정산 추가</td><td>꾸미기와 농장 요소로 장기 목표 보완</td></tr>
+<tr><td>웹판 출시 후 플랫폼 확장 필요</td><td>리소스 재활용 범위를 정한 모바일 컨셉 기획서 작성</td><td>2주 안 방치형 전환 목표와 콘텐츠 범위 확정</td></tr>
 </tbody></table></div>
-<h2>작성한 기획서</h2>
-<h3 class="docsec">1. 업그레이드 기획서 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">Ver.01 2026.09.29 → Ver.02 10.02 수확기 종류 추가</span></h3>
-<p><strong>왜 썼나</strong> 인크리멘탈 게임은 업그레이드가 곧 성장 곡선입니다. 시스템 세부보다 먼저 "무엇을, 어떤 갈래로 강화하는지"를 MVP 범위에서 정해야 스테이지와 재화 설계가 그 위에 올라갈 수 있어서 가장 먼저 썼습니다.</p>
-<h4>강화 트리 3종</h4>
-<ul>
-<li><strong>재화 강화 트리</strong>: 재화 증가량, 버섯 수, 스테이지 크기. 버섯 수와 스테이지 크기도 결국 재화 수급을 늘리므로 이 트리에 넣었습니다.</li>
-<li><strong>스킬 강화 트리</strong>: 수확기가 버섯이나 슬라이드바를 칠 때 n% 확률로 발동하는 패시브. 스킬마다 발동 대상(버섯, 슬라이드바, 둘 다)이 다릅니다.</li>
-<li><strong>수치 강화 트리</strong>: 수확기의 공격력·속도·개수, 스테이지 시간·구조물·슬라이드 길이</li></ul>
-<figure class="dfig"><img src="docs/mmm-upgrade-5.jpg" alt="업그레이드 분류: 수치·재화·확률 스킬·스테이지" loading="lazy"><figcaption>업그레이드 분류: 수치·재화·확률 스킬·스테이지</figcaption></figure>
-<h4>수확기 4종</h4>
-<ul>
-<li>기본: 평균적인 스탯</li>
-<li>골드: 재화 획득량↑, 공격력↓</li>
-<li>데미지: 공격력·크기↑, 속도·치명타 확률↓</li>
-<li>치명타: 치명타 확률·피해량↑, 공격력·크기↓</li></ul>
+<h4>핵심 루프</h4>
+<ul><li>게임 플레이 → 재화 정산 → 도감 기록 → 업그레이드</li><li>스테이지 15초, 수확기(핀볼)를 튕겨 시작 후 슬라이드바로 받아쳐 버섯 군락 파괴</li><li>세션 10분 이내, 엔딩까지 약 2시간(초안), 엔딩 후 무한 플레이</li><li>유료 가챠, 장시간 방치 수익화 미포함</li></ul>
+<h4>문서 흐름</h4>
+<div class="tw">
+<table>
+<thead><tr><th>날짜</th><th>문서</th><th>해결한 문제</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">09.29 - 10.02</span></td><td>업그레이드 기획서</td><td>MVP에서 무엇을 강화하는지, 성장 곡선의 뼈대</td></tr>
+<tr><td><span class="mono">10.06 - 10.08</span></td><td>시스템 기획서</td><td>인게임 규칙부터 아웃게임, DB, 예외 처리까지 구현 기준</td></tr>
+<tr><td><span class="mono">10.15</span></td><td>튜토리얼 기획서</td><td>신규 플레이어가 루프를 한 바퀴 도는 흐름</td></tr>
+<tr><td><span class="mono">11.11 - 11.12</span></td><td>모바일 컨셉 기획서</td><td>웹판을 2주 안에 방치형으로 옮기는 범위</td></tr>
+</tbody></table></div>
+<h2><span class="mono">02</span> 업그레이드 기획서</h2>
+<p class="dmeta2 mono">Ver.01 2026.09.29 → Ver.02 10.02 수확기 종류 추가</p>
+<h3 class="docsec">인크리멘탈의 성장 곡선이 되는 강화 구조를 시스템보다 먼저 확정</h3>
+
+<h4>강화를 3개 트리로 분류</h4>
+<ul><li><strong>재화 강화 트리</strong><br>재화 증가량, 버섯 수, 스테이지 크기 (버섯 수와 스테이지 크기도 결국 재화 수급 증가로 이어져 이 트리에 포함)</li><li><strong>스킬 강화 트리</strong><br>수확기가 버섯이나 슬라이드바를 칠 때 n% 확률로 발동하는 패시브, 스킬마다 발동 대상 상이</li><li><strong>수치 강화 트리</strong><br>수확기 공격력, 속도, 개수 / 스테이지 시간, 구조물, 슬라이드 길이</li></ul>
+<figure class="dfig"><img src="docs/mmm-upgrade-5.jpg" alt="업그레이드 분류: 수치, 재화, 확률 스킬, 스테이지" loading="lazy"><figcaption>업그레이드 분류: 수치, 재화, 확률 스킬, 스테이지</figcaption></figure>
+<h4>수확기 4종으로 빌드 방향 분리</h4>
+<div class="tw">
+<table>
+<thead><tr><th>수확기</th><th>특성</th></tr></thead>
+<tbody>
+<tr><td>기본</td><td>평균적인 스탯</td></tr>
+<tr><td>골드</td><td>재화 획득량 증가, 공격력 감소</td></tr>
+<tr><td>데미지</td><td>공격력, 크기 증가 / 속도, 치명타 확률 감소</td></tr>
+<tr><td>치명타</td><td>치명타 확률, 피해량 증가 / 공격력, 크기 감소</td></tr>
+</tbody></table></div>
 <figure class="dfig"><img src="docs/mmm-upgrade-6.jpg" alt="수확기 종류" loading="lazy"><figcaption>수확기 종류</figcaption></figure>
-<div class="result"><span class="mono">이 문서로 정해진 것</span><ul><li>강화를 재화·스킬·수치 3개 트리로 분류</li><li>업그레이드 ID를 종류별 앞자리로 구분(1nnn 공격, 2nnn 스킬, 3nnn 재화)해 Excel DB(MMM_DB.xlsx)에 반영</li><li>수확기 4종으로 빌드 방향을 나눔</li></ul></div>
-<h3 class="docsec">2. 시스템 기획서 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">Ver.01 2026.10.06 초안 → 인게임 플로우차트·예외 처리 추가 → 버섯 농장·의뢰 반영</span></h3>
-<p><strong>왜 썼나</strong> 업그레이드가 정해진 뒤, 팀원 5명이 같은 기준으로 구현할 수 있도록 인게임 규칙, 아웃게임, 데이터 구조, 예외 처리까지 전체 시스템을 한 문서에 정의했습니다. 개발 중 "장기 목표가 없다"는 문제가 보여 세계수와 의뢰를 추가하며 계속 갱신했습니다.</p>
-<figure class="dfig"><img src="docs/mmm-system-06.jpg" alt="시스템 개요: 게임·업그레이드·도감과 코어 루프" loading="lazy"><figcaption>시스템 개요: 게임·업그레이드·도감과 코어 루프</figcaption></figure>
-<h4>인게임</h4>
-<ul>
-<li><strong>스테이지 규칙</strong>: 화면을 드래그&드롭해 시작하기 전엔 타이머가 멈춰 있습니다. 기본 15초이고 스킬·업그레이드로 늘어납니다. 시작 후엔 슬라이드바 조작으로 바뀌고, 시간이 0이 되면 어떤 상태든 정산 화면으로 갑니다.</li>
-<li><strong>스테이지 요소</strong>: 수확기(공격 주체), 슬라이드바(받아치면 버프), 버섯 군락(HP가 0이 되면 수확, 레어도가 높을수록 HP가 높고 방해 요소를 가진 군락도 있음). 수확기는 떨어져 죽지 않습니다.</li>
-<li><strong>보스</strong>: 10스테이지마다 등장하고, 실패하면 시작 전 버튼으로 재도전합니다. 실패 시 스테이지 골드 -20%로, 보스 실패가 일반 스테이지보다 효율이 좋아지지 않게 했습니다.</li>
-<li><strong>수확기</strong>: 공방에서 사서 여러 종류를 함께 장착합니다(같은 종류 중복 불가). 비는 칸은 기본 수확기로 채웁니다.</li></ul>
-<h4>숲 장치</h4>
-<ul>
-<li>그루터기: 반사되며 공격력 증가, 부딪히면 점수</li>
-<li>도토리 스위치(3개 세트): 모두 점등하면 5초 동안 점수 2배</li>
-<li>이끼길: 지나가면 2초 동안 1.4배 가속</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>재화, 스킬, 수치 3개 트리 구조</li><li>업그레이드 ID 앞자리 규칙 → MMM_DB.xlsx Upgrade 시트에 반영</li><li>수확기 4종의 스탯 트레이드오프</li></ul></div>
+<h2><span class="mono">03</span> 시스템 기획서</h2>
+<p class="dmeta2 mono">Ver.01 2026.10.06 초안 → 인게임 플로우차트, 예외 처리 추가 → 버섯 농장, 의뢰 반영</p>
+<h3 class="docsec">5인 팀이 같은 기준으로 구현하도록 인게임부터 DB까지 한 문서로 정의</h3>
+
+<figure class="dfig"><img src="docs/mmm-system-06.jpg" alt="시스템 개요: 게임, 업그레이드, 도감과 코어 루프" loading="lazy"><figcaption>시스템 개요: 게임, 업그레이드, 도감과 코어 루프</figcaption></figure>
+<h4>스테이지는 15초, 시간이 끝나면 무조건 정산</h4>
+<ul><li><strong>시작 전</strong><br>드래그 앤 드롭으로 시작하기 전까지 타이머 정지</li><li><strong>진행</strong><br>기본 15초, 스킬과 업그레이드로 증가, 시작 후 슬라이드바 조작으로 전환</li><li><strong>종료</strong><br>0초가 되면 어떤 상태든 정산 화면</li></ul>
+<h4>스테이지 요소와 보스</h4>
+<ul><li><strong>수확기</strong><br>공격 주체, 떨어져도 사망 없음, 공방에서 구매해 여러 종류 장착 (같은 종류 중복 불가)</li><li><strong>슬라이드바</strong><br>받아치면 버프</li><li><strong>버섯 군락</strong><br>HP 0이면 수확, 레어도가 높을수록 HP 증가, 방해 요소를 가진 군락 존재</li><li><strong>보스</strong><br>10스테이지마다 등장, 실패 시 스테이지 골드 -20% → 보스 실패가 일반 스테이지보다 효율이 좋아지지 않게 조정</li></ul>
+<h4>숲 장치 3종으로 경로 변화</h4>
+<div class="tw">
+<table>
+<thead><tr><th>장치</th><th>효과</th></tr></thead>
+<tbody>
+<tr><td>그루터기</td><td>반사되며 공격력 증가, 부딪히면 점수</td></tr>
+<tr><td>도토리 스위치 (3개 세트)</td><td>모두 점등하면 5초 동안 점수 2배</td></tr>
+<tr><td>이끼길</td><td>지나가면 2초 동안 1.4배 가속</td></tr>
+</tbody></table></div>
 <figure class="dfig"><img src="docs/mmm-system-13.jpg" alt="숲 장치 종류와 효과" loading="lazy"><figcaption>숲 장치 종류와 효과</figcaption></figure>
-<h4>아웃게임</h4>
-<ul>
-<li><strong>재화</strong>: 골드(주 재화: 노드 강화, 수확기 구매·강화, 세계수), 균사석(중간 허들: 노드 강화, 세계수), 다이아(스킨)</li>
-<li><strong>도감</strong>: 해금 조건을 채우면 새 버섯이 다음 스테이지부터 나오고, 부순 버섯은 도감에 기록돼 수집률에 따라 버프를 줍니다.</li>
-<li><strong>의뢰</strong>: 하루 3개의 꼬마 부탁, 7회 달성 시 주간 보상 "꼬마의 상자"</li></ul>
-<h4>세계수 나무</h4>
-<ul>
-<li><strong>기획 의도</strong>: 장기 목표가 없어 접속 동기를 잃는 문제를 꾸미기·농장 요소로 보완</li>
-<li>꼬마버섯 8종이 세계수 단계마다 하나씩 열리고, 좋아하는 버섯을 선물하면 호감도가 오릅니다(Lv당 수확 대성공 확률 +1%).</li>
-<li>접속하지 않은 동안에도 시간 비례로 정산하고 최대 8시간까지 보관합니다.</li></ul>
-<h4>부록</h4>
-<p>DB 스키마, 클래스 다이어그램, 오류 코드별 예외 처리(E101 방치 보상, E201 구매 실패, E301 로딩 초과, S101 초당 10건 이상 로그 시 UID 격리 등)를 정리했습니다.</p>
+<h4>재화 3종의 역할 분리</h4>
+<div class="tw">
+<table>
+<thead><tr><th>재화</th><th>역할</th><th>소모처</th></tr></thead>
+<tbody>
+<tr><td>골드</td><td>주 재화</td><td>노드 강화, 수확기 구매와 강화, 세계수</td></tr>
+<tr><td>균사석</td><td>중간 허들</td><td>노드 강화, 세계수</td></tr>
+<tr><td>다이아</td><td>꾸미기</td><td>스킨</td></tr>
+</tbody></table></div>
+<ul><li><strong>도감</strong><br>해금 조건 달성 시 새 버섯이 다음 스테이지부터 등장, 수집률에 따라 버프</li><li><strong>의뢰</strong><br>하루 3개 꼬마 부탁, 7회 달성 시 주간 보상 "꼬마의 상자"</li></ul>
+<h4>세계수로 장기 목표 보완</h4>
+<ul><li>장기 목표가 없어 접속 동기를 잃는 문제 → 꾸미기, 농장 요소로 보완</li><li>꼬마버섯 8종이 세계수 단계마다 하나씩 해금, 좋아하는 버섯 선물 시 호감도 상승 (Lv당 수확 대성공 확률 +1%)</li><li>미접속 중에도 시간 비례 정산, 최대 8시간 보관</li></ul>
+<h4>부록: DB 스키마와 예외 처리</h4>
+<ul><li>DB 스키마, 클래스 다이어그램</li><li>오류 코드별 예외 처리: E101 방치 보상, E201 구매 실패, E301 로딩 초과, S101 초당 10건 이상 로그 시 UID 격리</li></ul>
 <figure class="dfig"><img src="docs/mmm-system-28.jpg" alt="DB 스키마" loading="lazy"><figcaption>DB 스키마</figcaption></figure>
-<div class="result"><span class="mono">이 문서로 정해진 것</span><ul><li>15초 스테이지, 10스테이지마다 보스(실패 시 골드 -20%)라는 기본 규칙</li><li>재화 3종의 역할 분리: 골드(주 재화), 균사석(중간 허들), 다이아(스킨)</li><li>세계수·꼬마버섯 호감도·오프라인 정산(최대 8시간)으로 장기 목표 보완</li><li>DB 스키마와 오류 코드별 예외 처리 → 구현과 로그 수집의 기준</li></ul></div>
-<h3 class="docsec">3. 튜토리얼 기획서 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">Ver.01 2026.10.15</span></h3>
-<p><strong>왜 썼나</strong> 버튼이 처음부터 다 보이면 신규 플레이어가 무엇부터 할지 모릅니다. 게임 → 정산 → 업그레이드 루프를 한 바퀴 직접 돌게 하고, 기능은 필요해지는 순간에 하나씩 열리도록 진행 흐름과 연출을 정했습니다.</p>
-<h4>진행 흐름</h4>
-<p>처음엔 공방·옵션·게임 시작만 보이고, 진행에 맞춰 버튼이 하나씩 열립니다.</p>
-<ul>
-<li>첫 시작 → 업그레이드 → 3스테이지 클리어 시 도감 → 5스테이지 클리어 시 날씨 → 도감 일정 수 해금 시 세계수 → 첫 실패 시 보스 버튼 → 첫 보스 클리어 시 의뢰, 그리고 스킨</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>15초 스테이지, 10스테이지마다 보스, 실패 시 골드 -20%</li><li>골드, 균사석, 다이아 3종 재화 체계</li><li>세계수와 오프라인 정산(최대 8시간)으로 재접속 동기 확보</li><li>DB 스키마와 오류 코드 → 구현과 로그 수집 기준</li></ul></div>
+<h2><span class="mono">04</span> 튜토리얼 기획서</h2>
+<p class="dmeta2 mono">Ver.01 2026.10.15</p>
+<h3 class="docsec">버튼을 필요한 순간에 하나씩 열어 첫 루프를 직접 돌게 유도</h3>
+
+<h4>처음엔 공방, 옵션, 게임 시작만 노출</h4>
+<ul><li>첫 시작 → 업그레이드 → 3스테이지 클리어 시 도감 → 5스테이지 클리어 시 날씨</li><li>도감 일정 수 해금 시 세계수 → 첫 실패 시 보스 버튼 → 첫 보스 클리어 시 의뢰, 스킨</li></ul>
 <figure class="dfig"><img src="docs/mmm-tutorial-6.jpg" alt="진행 흐름도와 처음 열려 있는 버튼" loading="lazy"><figcaption>진행 흐름도와 처음 열려 있는 버튼</figcaption></figure>
-<h4>스테이지 흐름</h4>
-<p>1~2스테이지는 버섯 1개, 3~4스테이지는 버섯 2개로 시작해 기본 스테이지(랜덤 버섯)로 넘어가고, 14스테이지쯤 거대 버섯이 나옵니다.</p>
-<h4>첫 게임과 첫 업그레이드</h4>
-<ul>
-<li><strong>첫 게임</strong>: 수확기를 위로 스와이프하라는 방향을 점멸로 보여 주고, 스와이프하면 게임 화면만 남깁니다.</li>
-<li><strong>첫 클리어 후</strong>: 슬라이드바 노드만 빼고 블러 처리해 깜박임으로 강조하고, 카메라를 줌아웃해 해금할 노드를 보여 줍니다. 아직 못 찍는 이어진 노드는 숨깁니다.</li>
-<li><strong>첫 업그레이드 후</strong>: "수확하러 가기" 버튼을 점멸시켜 다시 게임으로 이끕니다.</li></ul>
+<h4>스테이지 구성으로 조작부터 익힘</h4>
+<ul><li>1~2스테이지 버섯 1개, 3~4스테이지 버섯 2개로 시작</li><li>이후 기본 스테이지(랜덤 버섯), 14스테이지 전후 거대 버섯 등장</li></ul>
+<h4>다음 행동 하나만 보이게 하는 연출</h4>
+<ul><li><strong>첫 게임</strong><br>수확기를 위로 스와이프하는 방향을 점멸로 안내, 스와이프 후 게임 화면만 남김</li><li><strong>첫 클리어 후</strong><br>슬라이드바 노드만 남기고 블러, 카메라 줌아웃으로 해금할 노드 노출, 아직 못 찍는 노드는 숨김</li><li><strong>첫 업그레이드 후</strong><br>"수확하러 가기" 버튼 점멸로 게임 복귀 유도</li></ul>
 <figure class="dfig"><img src="docs/mmm-tutorial-8.jpg" alt="첫 스테이지 클리어 후 업그레이드 유도" loading="lazy"><figcaption>첫 스테이지 클리어 후 업그레이드 유도</figcaption></figure>
-<div class="result"><span class="mono">이 문서로 정해진 것</span><ul><li>버튼 단계 해금 순서(업그레이드 → 도감 → 날씨 → 세계수 → 보스 → 의뢰)</li><li>1~4스테이지는 버섯 수를 고정해 조작을 익히게 하는 스테이지 흐름</li><li>점멸·블러·줌아웃으로 다음 행동 하나만 보이게 하는 연출 규칙</li></ul></div>
-<h3 class="docsec">4. 모바일 컨셉 기획서 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">V0.1 2026.11.11 초안 → V0.2 11.12 윤문·시각화</span></h3>
-<p><strong>왜 썼나</strong> 웹판 출시 후, 기업 제안 방향과 시장 상황에 맞춰 같은 IP를 안드로이드 방치형 RPG로 옮기기로 했습니다. 기존 리소스와 시스템을 최대한 재활용해 2주 안에 전환할 수 있는 범위를 팀과 맞추려고 썼습니다.</p>
-<h4>왜 방치형인가</h4>
-<ul>
-<li>2026.11.04 구글 플레이 기준 캐주얼·방치형이 순위권(30위 안)에 있고, 기업 제안 방향과 장르가 맞았습니다.</li>
-<li>꼬마버섯·버섯·수확기 리소스와 인게임·세계수 시스템을 재활용해, 기능 구현과 추가 기획만으로 2주 안에 전환할 수 있다고 판단했습니다.</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>버튼 단계 해금 순서</li><li>1~4스테이지 버섯 수 고정</li><li>점멸, 블러, 줌아웃 연출 규칙</li></ul></div>
+<h2><span class="mono">05</span> 모바일 컨셉 기획서</h2>
+<p class="dmeta2 mono">V0.1 2026.11.11 초안 → V0.2 11.12 윤문, 시각화</p>
+<h3 class="docsec">기존 리소스를 재활용해 2주 안에 방치형 RPG로 전환</h3>
+
+<h4>방치형을 고른 근거</h4>
+<ul><li>2026.11.04 구글 플레이 기준 캐주얼, 방치형이 순위권(30위 안), 기업 제안 방향과 장르 일치</li><li>꼬마버섯, 버섯, 수확기 리소스와 인게임, 세계수 시스템 재활용 → 기능 구현과 추가 기획만으로 2주 전환 가능</li></ul>
 <figure class="dfig"><img src="docs/mmm-mobile-06.jpg" alt="원페이지 기획서: 코어 메카닉과 순환 구조" loading="lazy"><figcaption>원페이지 기획서: 코어 메카닉과 순환 구조</figcaption></figure>
-<h4>순환 구조</h4>
-<p>방치 전투로 골드를 모아 꼬마버섯을 성장시키고, 더 많은 버섯과 보스를 잡습니다. 큰 흐름은 <strong>전투 → 성장 → 세계수</strong>, 보조 흐름은 <strong>던전 → 뽑기 → 세계수</strong>입니다.</p>
-<h4>게임 콘텐츠</h4>
-<ul>
-<li><strong>방치 전투</strong>: 왼쪽의 꼬마버섯이 오른쪽 적을 쉬지 않고 공격합니다. 적을 잡으면 골드, 보스를 잡으면 뽑기용 균사석을 얻습니다. 골드로 공격력·체력·공격 속도·치명타를 강화합니다.</li>
-<li><strong>꼬마버섯</strong>: 뽑기로 조각을 모아 레벨업하고, Lv.5·10에 외형이 성장하며 공격 배율이 오르고 패시브가 열립니다. 종류마다 서포터·범위 딜러·보스 데미지·치명타·공격 속도처럼 역할을 나눠 조합을 고르게 했습니다.</li>
-<li><strong>장비·도감</strong>: 무기(공격력)와 방어구(체력)는 장착 효과와 보유 효과를 따로 가집니다. 잡은 버섯은 도감에 남아 식용(공격력)·약용(체력)·독성(공격 속도) 영구 버프를 줍니다.</li>
-<li><strong>뽑기</strong>: 균사석으로 뽑고, 이미 가진 것은 조각으로 바뀝니다. 뽑기 레벨이 오를수록 일반 → 희귀 → 영웅 → 전설 등급이 열립니다.</li>
-<li><strong>세계수</strong>: 골드와 균사석의 소모처입니다. 가구를 설치해 영구 버프를 얻고, 세계수 레벨이 올라가며 성장이 눈에 보입니다.</li></ul>
+<h4>큰 흐름 전투 → 성장 → 세계수, 보조 흐름 던전 → 뽑기 → 세계수</h4>
+<ul><li><strong>방치 전투</strong><br>꼬마버섯이 적을 쉬지 않고 공격, 적 처치 시 골드, 보스 처치 시 균사석, 골드로 공격력, 체력, 공격 속도, 치명타 강화</li><li><strong>꼬마버섯</strong><br>뽑기 조각으로 레벨업, Lv.5, 10에 외형 성장과 공격 배율 상승, 패시브 해금 / 서포터, 범위 딜러, 보스 데미지, 치명타, 공격 속도로 역할 분담</li><li><strong>장비, 도감</strong><br>무기(공격력), 방어구(체력)의 장착 효과와 보유 효과 분리 / 도감 영구 버프: 식용(공격력), 약용(체력), 독성(공격 속도)</li></ul>
+<ul><li><strong>뽑기</strong><br>균사석 사용, 중복은 조각 변환, 뽑기 레벨에 따라 일반 → 희귀 → 영웅 → 전설 해금</li><li><strong>세계수</strong><br>골드와 균사석 소모처, 가구 설치로 영구 버프, 세계수 레벨로 성장 가시화</li></ul>
 <figure class="dfig"><img src="docs/mmm-mobile-09.jpg" alt="방치형 전투와 업그레이드 시스템" loading="lazy"><figcaption>방치형 전투와 업그레이드 시스템</figcaption></figure>
-<h4>보상형 광고</h4>
-<ul>
-<li>D-1 리텐션을 위한 일일 광고로, 한국 시간 00시에 초기화됩니다.</li>
-<li>룰렛 하루 3회(1회 후 5분 쿨타임), 1시간마다 1분간 나타나는 광고 상자, 방치 정산 2배, 뽑기별 무료 뽑기 1회, 던전별 추가 입장 2회.</li></ul>
+<h4>보상형 광고는 D-1 리텐션용 일일 보상</h4>
+<ul><li>한국 시간 00시 초기화</li><li>룰렛 하루 3회 (1회 후 5분 쿨타임), 1시간마다 1분간 광고 상자</li><li>방치 정산 2배, 뽑기별 무료 1회, 던전별 추가 입장 2회</li></ul>
 <figure class="dfig"><img src="docs/mmm-mobile-17.jpg" alt="보상형 광고 구조" loading="lazy"><figcaption>보상형 광고 구조</figcaption></figure>
-<div class="result"><span class="mono">이 문서로 정해진 것</span><ul><li>큰 흐름 전투 → 성장 → 세계수, 보조 흐름 던전 → 뽑기 → 세계수</li><li>꼬마버섯 역할 분담과 뽑기·조각 성장, 장비의 장착·보유 효과 분리</li><li>D-1 리텐션용 일일 보상형 광고 구성(00시 초기화)</li></ul></div>
-<h2>데이터와 구현</h2>
-<ul>
-<li>업그레이드 데이터는 직접 편집하는 Excel 게임 DB(<code>MMM_DB.xlsx</code>)로 관리하고 Unity에 연동했습니다. 시트는 Upgrade · Upgrade_Efx · Ball · Ball_Efx · String입니다.</li>
-<li>업그레이드 ID는 종류별 앞자리로 나눴습니다: <code>1nnn</code> 공격, <code>2nnn</code> 스킬, <code>3nnn</code> 재화.</li>
-<li>Web 빌드에 Cloudflare Workers + D1로 분석용 로그 수집을 붙여 밸런스 판단에 썼습니다. 자세한 과정은 AI 활용 경험 폴더의 「Cloudflare 로그 서버 연결」에 있습니다.</li></ul>
-<h2>모바일 방치형 전환</h2>
-<ul>
-<li>2026.11.04 구글 플레이 기준 캐주얼·방치형이 순위권(30위 안)에 있었고, 기업 제안 방향과 장르가 맞았습니다.</li>
-<li>꼬마버섯·버섯·수확기 리소스와 인게임·세계수 시스템을 재활용해, 기능 구현과 추가 기획만으로 2주 안에 전환하는 것을 목표로 했습니다.</li>
-<li>밸런스 에이전트 팀으로 방치형 밸런스를 설계했습니다. 과정은 「MoreMustMush 모바일 AI 활용 경험」에 있습니다.</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>리소스 재활용 기반 2주 전환 범위</li><li>꼬마버섯 역할 분담과 조각 성장</li><li>일일 보상형 광고 구성</li><li>방치형 밸런스는 밸런스 에이전트 팀으로 설계 (「MoreMustMush 모바일 AI 활용 경험」)</li></ul></div>
+<h2><span class="mono">06</span> 회고</h2>
+
+<div class="tw">
+<table>
+<thead><tr><th>구분</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>Keep</td><td>업그레이드 데이터를 Excel DB로 분리하고 ID 앞자리로 종류 구분</td></tr>
+<tr><td>Keep</td><td>로그 수집 서버를 붙여 밸런스 판단에 활용 (「Cloudflare 로그 서버 연결」)</td></tr>
+<tr><td>Keep</td><td>기존 리소스와 시스템을 재활용해 플랫폼 전환 범위를 2주로 한정</td></tr>
+<tr><td>Problem</td><td>초기 시스템에 장기 목표가 없어 접속 동기 저하 → 세계수, 의뢰를 개발 중 추가</td></tr>
+<tr><td>Problem</td><td>보스 실패가 일반 스테이지보다 효율이 좋아질 수 있는 구조 → 실패 시 골드 -20%로 보정</td></tr>
+<tr><td>Next Rule</td><td>장기 목표와 재화 소모처는 첫 시스템 설계 단계에서 함께 정의</td></tr>
+<tr><td>Next Rule</td><td>실패 보상이 성공 보상보다 효율이 높아지지 않는지 보상 설계 시 먼저 점검</td></tr>
+</tbody></table></div>
 `
 },
 {
   folder: '심비온', type: '경험 문서', date: '2026.07 - 09',
   title: '심비온 프로젝트 정리',
-  sum: '5인 기획 팀이 46일 만에 itch.io에 출시한 2D 액션 로그라이크. 시스템 기획서와 절차적 생성, 맵 툴, 출시 후 관리까지 한 문서로 정리했습니다.',
+  sum: '5인 기획 팀이 46일 만에 itch.io에 출시한 2D 액션 로그라이크. 시스템 기획서와 절차적 생성, 맵 툴, 출시 후 관리를 한 문서로 묶음',
   link: '',
   sources: [
     { title: '시스템 기획서', date: '2026.09.02', link: '' }
   ],
   body: `
-<p class="lead">2D 횡스크롤 액션 로그라이크입니다. 5인 기획 팀이 46일 동안 바이브 코딩으로 구현해 itch.io에 1.00 버전을 출시했습니다.</p>
-<p>이 문서는 구현 기준이 된 시스템 기획서와, 그 기획을 실제로 만들면서 방향을 바꾼 세 가지 경험(절차적 생성 → 프리팹, 맵 툴, 출시 후 보스러시 업데이트)을 시간 순서로 묶었습니다.</p>
-<h2>한눈에 보기</h2>
+<p class="lead">2D 횡스크롤 액션 로그라이크, 5인 기획 팀이 46일 동안 바이브 코딩으로 구현해 itch.io 1.00 출시</p>
+<ol class="dtoc"><li><span class="mono">01</span> 핵심 요약</li><li><span class="mono">02</span> 시스템 기획서</li><li><span class="mono">03</span> 절차적 생성 구현</li><li><span class="mono">04</span> 맵 툴 개발</li><li><span class="mono">05</span> 출시 후 사후 관리</li><li><span class="mono">06</span> 회고</li></ol>
+<h2><span class="mono">01</span> 핵심 요약</h2>
+
 <div class="tw">
 <table>
 <tbody>
 <tr><th>기간</th><td>2026.07 - 2026.09</td></tr>
-<tr><th>팀</th><td>5명 · 기획 5 (바이브 코딩 구현)</td></tr>
-<tr><th>담당</th><td>메인 시스템 기획·구현, 절차적 생성 R&amp;D, 맵 툴, 빌드·사후 관리</td></tr>
+<tr><th>팀</th><td>5명, 기획 5 (바이브 코딩 구현)</td></tr>
+<tr><th>담당</th><td>메인 시스템 기획과 구현, 절차적 생성 R&amp;D, 맵 툴, 빌드와 사후 관리</td></tr>
 <tr><th>출시</th><td>itch.io 1.00 (46일)</td></tr>
 <tr><th>구조</th><td>일반 스테이지 → 보스 러시, 총 9스테이지, 캐릭터 2종</td></tr>
 </tbody></table></div>
-<h2>문서 흐름</h2>
+<h4>기여와 결과</h4>
 <div class="tw">
 <table>
-<thead><tr><th>시기</th><th>문서·작업</th><th>내용</th></tr></thead>
+<thead><tr><th>Before</th><th>Action</th><th>After</th></tr></thead>
 <tbody>
-<tr><td><span class="mono">07.29</span></td><td>시스템 기획서 Ver.01</td><td>팀원이 쓴 데모 초안</td></tr>
-<tr><td><span class="mono">07 - 09</span></td><td>절차적 생성 R&amp;D, 맵 툴</td><td>버퍼 5일로 랜덤 맵 시도 → 프리팹 방식으로 전환, 맵 툴을 프리팹 제작 도구로</td></tr>
-<tr><td><span class="mono">08.12</span></td><td>시스템 기획서 Ver.02</td><td>초안을 이어받아 수정·확장</td></tr>
-<tr><td><span class="mono">08.27 - 09.03</span></td><td>출시 후 사후 관리</td><td>피드백 반영해 2~8스테이지를 보스러시로</td></tr>
-<tr><td><span class="mono">09.02</span></td><td>시스템 기획서 Ver.03</td><td>업데이트 내용과 데이터 스키마 반영</td></tr>
+<tr><td>팀원 데모 초안이 구현 기준으로 쓰기엔 빈 곳이 많음</td><td>흐름도, 캐릭터 속성, 몬스터 FSM, 예외 처리까지 시스템 기획서 확장</td><td>5인 각자 구현 시 같은 기준 문서 사용</td></tr>
+<tr><td>기본 시스템을 일정보다 먼저 끝내 버퍼 5일 발생</td><td>절차적 생성 R&amp;D 선행, 오류의 약 70%가 맵 꼬임임을 확인</td><td>절차적 생성 폐기, 레벨 디자이너가 만든 프리팹 방식으로 전환</td></tr>
+<tr><td>레벨 디자이너가 맵을 만들 도구 없음</td><td>브러시 칠하기, 규칙 검사, 폴더 인식 방식 맵 툴 개발</td><td>맵 툴을 프리팹 제작 도구로 재편</td></tr>
+<tr><td>"반복되는 일반 스테이지가 늘어짐" 피드백</td><td>1스테이지는 학습 구간 유지, 2~8스테이지 보스러시로 변경</td><td>재밌다는 평가를 받은 보스 비중 확대</td></tr>
 </tbody></table></div>
-<h2>작성한 기획서</h2>
-<h3 class="docsec">1. 시스템 기획서 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">Ver.01 2026.07.29 팀원 초안 → Ver.02 08.12 수정·확장 → Ver.03 09.02</span></h3>
-<p><strong>왜 썼나</strong> 팀원이 쓴 데모 초안은 방향은 있었지만 구현 기준으로 쓰기엔 빈 곳이 많았습니다. 다섯 명이 바이브 코딩으로 각자 구현하는 구조라, 흐름도·캐릭터 속성·몬스터 FSM·예외 처리까지 한 문서에 정의해 모두가 같은 기준을 보게 하려고 이어받아 확장했습니다.</p>
-<h4>개요와 흐름</h4>
-<p>유저 행동은 <strong>전투 → 성장 → 보스 전투</strong>입니다. 메인 화면에서 세이브 데이터 유무에 따라 이어하기·새로하기로 나뉘고, 캐릭터를 고른 뒤 스테이지와 보스 러시로 이어지는 흐름을 정리했습니다.</p>
+<h4>문서 흐름</h4>
+<div class="tw">
+<table>
+<thead><tr><th>시기</th><th>문서, 작업</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">07.29</span></td><td>시스템 기획서 Ver.01</td><td>팀원 데모 초안</td></tr>
+<tr><td><span class="mono">07 - 09</span></td><td>절차적 생성 R&amp;D, 맵 툴</td><td>랜덤 맵 시도 → 프리팹 방식 전환, 맵 툴을 프리팹 제작 도구로</td></tr>
+<tr><td><span class="mono">08.12</span></td><td>시스템 기획서 Ver.02</td><td>초안을 이어받아 수정, 확장</td></tr>
+<tr><td><span class="mono">08.27 - 09.03</span></td><td>출시 후 사후 관리</td><td>피드백 반영, 2~8스테이지 보스러시</td></tr>
+<tr><td><span class="mono">09.02</span></td><td>시스템 기획서 Ver.03</td><td>업데이트</td></tr>
+</tbody></table></div>
+<h2><span class="mono">02</span> 시스템 기획서</h2>
+<p class="dmeta2 mono">Ver.01 2026.07.29 팀원 초안 → Ver.02 08.12 수정, 확장 → Ver.03 09.02</p>
+<h3 class="docsec">팀원 초안을 이어받아 5인이 같은 기준으로 구현하는 문서로 확장</h3>
+
+<h4>유저 행동은 전투 → 성장 → 보스 전투</h4>
+<ul><li>메인 화면에서 세이브 유무에 따라 이어하기, 새로하기 분기</li><li>캐릭터 선택 → 스테이지 → 보스 러시</li></ul>
 <figure class="dfig"><img src="docs/sy-04.jpg" alt="시스템 흐름도" loading="lazy"><figcaption>시스템 흐름도</figcaption></figure>
-<h4>메카닉스</h4>
-<ul>
-<li><strong>전투</strong>: 몬스터와의 전투, 보스는 패턴 기반</li>
-<li><strong>증강</strong>: 보스를 클리어하면 3가지 선택지가 나오고, 선택으로 강화</li>
-<li><strong>성장</strong>: 몬스터 처치로 경험치를 얻고, 강화 포인트로 장비와 스킬을 강화</li></ul>
-<h4>스테이지와 세이브</h4>
-<ul>
-<li>일반 스테이지 후 보스 러시로 진행하고, 왼쪽에서 오른쪽으로 나아갑니다. 총 9스테이지이며 모든 보스를 잡으면 엔딩 영상이 나옵니다.</li>
-<li>일반 스테이지는 엘리트를 모두 잡으면 다음 포탈이 생기고, 보스를 잡으면 체력 50%를 회복한 뒤 다음 보스 스테이지 포탈이 생깁니다.</li>
-<li>타일은 땅(통과 불가, 주 이동 공간), 벽(통과 불가, 경로 제한), 플랫폼(통과 가능, 패턴 회피와 이동 확장) 세 종류입니다.</li>
-<li>스테이지에 들어갈 때 데이터를 기록해 다음 실행에서 이어할 수 있고, 새로하기를 누르면 초기화 확인 팝업이 뜹니다.</li></ul>
-<h4>캐릭터</h4>
-<ul>
-<li><strong>플레이어 1</strong>: 근거리, 기생충 장착, 다양한 스킬 조합</li>
-<li><strong>플레이어 2</strong>: 원거리, 탄창·재장전, 정해진 스킬 사용</li>
-<li>공통 속성(HP, 공격력, 공격 속도, 이동 속도, 경험치, 레벨, 점프, 스킬)과 공통 행동(대기, 공격, 이동, 점프, 대쉬, 사망). 스킬은 4칸이며 각 키로 사용합니다.</li>
-<li>공통 조작: 기본 공격(Z), 대쉬(Shift, 좌우만), 훅 공격(X)</li></ul>
+<h4>메카닉 3종</h4>
+<ul><li><strong>전투</strong><br>몬스터 전투, 보스는 패턴 기반</li><li><strong>증강</strong><br>보스 클리어 시 3가지 선택지로 강화</li><li><strong>성장</strong><br>몬스터 처치로 경험치, 강화 포인트로 장비와 스킬 강화</li></ul>
+<h4>9스테이지, 모든 보스 처치 시 엔딩</h4>
+<ul><li>일반 스테이지 후 보스 러시, 왼쪽에서 오른쪽으로 진행</li><li>일반 스테이지는 엘리트 전멸 시 다음 포탈, 보스 처치 시 체력 50% 회복 후 다음 포탈</li><li>스테이지 진입 시 데이터 기록 → 다음 실행에서 이어하기, 새로하기는 초기화 확인 팝업</li></ul>
+<div class="tw">
+<table>
+<thead><tr><th>타일</th><th>통과</th><th>역할</th></tr></thead>
+<tbody>
+<tr><td>땅</td><td>불가</td><td>주 이동 공간</td></tr>
+<tr><td>벽</td><td>불가</td><td>경로 제한</td></tr>
+<tr><td>플랫폼</td><td>가능</td><td>패턴 회피와 이동 확장</td></tr>
+</tbody></table></div>
+<h4>캐릭터 2종으로 플레이 방식 분리</h4>
+<ul><li><strong>플레이어 1</strong><br>근거리, 기생충 장착, 다양한 스킬 조합</li><li><strong>플레이어 2</strong><br>원거리, 탄창과 재장전, 정해진 스킬 사용</li><li><strong>공통</strong><br>HP, 공격력, 공격 속도, 이동 속도, 경험치, 레벨, 점프, 스킬 4칸 / 조작: 기본 공격 Z, 대쉬 Shift(좌우만), 훅 공격 X</li></ul>
 <figure class="dfig"><img src="docs/sy-08.jpg" alt="플레이어블 캐릭터" loading="lazy"><figcaption>플레이어블 캐릭터</figcaption></figure>
-<h4>레벨·스킬·기생충</h4>
-<ul>
-<li>레벨은 최대 20이고, 2레벨마다 선택지로 특성을 강화합니다. 플레이어 1은 2레벨마다 기생충을 얻습니다.</li>
-<li>엘리트·보스를 잡으면 포인트를 얻어 기생충 스킬을 강화합니다. 강화는 기능 강화(투사체 +1)와 수치 강화(데미지, 지속 시간)로 나뉩니다.</li>
-<li>기생충은 장비 4칸에 끼우는 방식으로, 각 기생충에 스킬이 붙어 있고 공격력이 플레이어에게 더해집니다.</li></ul>
+<h4>레벨, 스킬, 기생충</h4>
+<ul><li>레벨 최대 20, 2레벨마다 선택지로 특성 강화, 플레이어 1은 2레벨마다 기생충 획득</li><li>엘리트, 보스 처치 포인트로 기생충 스킬 강화: 기능 강화(투사체 +1), 수치 강화(데미지, 지속 시간)</li><li>기생충은 장비 4칸에 장착, 기생충마다 스킬 보유, 공격력이 플레이어에게 합산</li></ul>
 <figure class="dfig"><img src="docs/sy-12.jpg" alt="기생충 시스템" loading="lazy"><figcaption>기생충 시스템</figcaption></figure>
-<h4>몬스터</h4>
-<ul>
-<li>일반(기본 공격만), 엘리트(기본 공격 + 패턴 1종), 보스(기본 공격 + 패턴 2~9종)</li>
-<li>FSM: 정찰 → 플레이어 인식 시 추적 → 공격 사거리 안이면 공격, HP가 0 이하면 사망</li>
-<li>보스러시: 보스 전투 → 보상 선택 → 다음 보스 전투</li></ul>
+<h4>몬스터는 등급별 패턴 수로 구분</h4>
+<div class="tw">
+<table>
+<thead><tr><th>등급</th><th>패턴</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td>기본 공격만</td></tr>
+<tr><td>엘리트</td><td>기본 공격 + 패턴 1종</td></tr>
+<tr><td>보스</td><td>기본 공격 + 패턴 2~9종</td></tr>
+</tbody></table></div>
+<ul><li>FSM: 정찰 → 플레이어 인식 시 추적 → 사거리 안이면 공격, HP 0 이하면 사망</li><li>보스러시: 보스 전투 → 보상 선택 → 다음 보스 전투</li></ul>
 <h4>예외 처리</h4>
-<ul>
-<li>아래 입력 시 밑에 땅이나 플랫폼이 없으면 하강 불가</li>
-<li>벽 너머로는 투사체와 공격 판정이 통과하지 않음</li>
-<li>4번째 보스(슬라임)에게 다른 캐릭터로 사망하면 슬라임 캐릭터로 강제 변경(3번째 보스부터 플레이 가능)</li>
-<li>플레이어 2는 기생충 장비를 쓰지 않고 정해진 스킬만 사용</li></ul>
-<p>부록에 2026.09.02 기준 데이터 스키마를 정리했습니다.</p>
-<div class="result"><span class="mono">이 문서로 정해진 것</span><ul><li>전투 → 성장 → 보스 전투 흐름, 9스테이지와 엔딩 조건</li><li>근거리(기생충 장착)·원거리(탄창·재장전) 캐릭터 2종의 차별화</li><li>레벨 20, 2레벨마다 특성 선택, 기생충 4칸 장비 구조</li><li>몬스터 등급별 패턴 수와 FSM, 하강·벽 판정 등 예외 처리 규칙</li></ul></div>
-<h2>구현하며 바꾼 것</h2>
-<h3 class="docsec">2. 절차적 생성 구현 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">2026.07 - 09</span></h3>
-<p><strong>왜 썼나</strong> 기본 시스템을 일정보다 먼저 끝내 5일의 여유가 생겼고, 로그라이크답게 회차마다 다른 스테이지를 주려고 다음 작업이던 절차적 생성 R&amp;D를 앞당겼습니다.</p>
-<h4>상황</h4>
-<ul>
-<li>기본 시스템(이동, 공격, 스킬, 적 생성)을 일정보다 먼저 구현해 <strong>5일의 버퍼</strong>가 생겼습니다.</li>
-<li>회차마다 반복되지 않는 스테이지를 목표로, 다음 작업인 절차적 생성 R&amp;D를 미리 진행했습니다.</li></ul>
-<h4>과제</h4>
-<ul>
-<li>버퍼 5일 동안 절차적 생성으로 일반 스테이지 맵 생성과 레벨 디자인을 만드는 것</li>
-<li>1스테이지 목표: 일반 방 3개, 엘리트 방 1개, 보스 방 1개</li>
-<li>몬스터마다 전투력을 매기고, 스테이지 총 전투력(±2)에 맞춰 몬스터를 생성</li></ul>
-<h4>행동</h4>
-<p><strong>1. 생성 규칙과 규격을 정하고 QA로 규칙을 강화했습니다.</strong></p>
-<ul>
-<li>시작과 끝은 반드시 연결</li>
-<li>메인 경로와 서브 경로 배치 (서브 경로는 최대 2갈래, 다시 메인 경로로 합류)</li>
-<li>낙사 방지용 바닥 생성, 몬스터는 이동으로 떨어지는 위치를 지나가지 못하게 설정</li>
-<li>플레이어 키의 1.3배 높이로 경계, 층은 최대 5개</li>
-<li>플레이어가 갈 수 없는 공간은 생성하지 않음</li></ul>
-<p><strong>2. 규칙만으로는 레벨 디자인 경험을 주기 어렵다고 판단했습니다.</strong> 플랫폼이 겹치거나, 몬스터가 플랫폼에 겹쳐 생성되거나, 비슷한 맵 양식이 반복됐습니다.</p>
-<p><strong>3. 청크 단위 생성을 섞었습니다.</strong> 청크 크기를 정하고 소형·중형·대형·엘리트 방·보스 방·시작·출구 태그로 분류해 규칙을 설계했습니다(예: 시작과 출구는 양 끝, 출구 앞에는 엘리트 방). 레벨 디자인 편의를 위해 맵 툴도 만들었습니다.</p>
-<h4>결과</h4>
-<ul>
-<li>버퍼 5일을 모두 R&amp;D와 적용에 썼고, <strong>오류의 약 70%가 절차적 생성의 맵 꼬임</strong>에서 나왔습니다.</li>
-<li>랜덤 스폰은 유저 경험을 유도하기 어렵고, 청크에 고정하면 다양한 경험을 주기 어려웠습니다.</li>
-<li>그래서 <strong>절차적 생성을 폐기하고 프리팹을 불러오는 방식</strong>으로 바꿨습니다. 레벨 디자이너가 일반·보스 스테이지를 직접 제작했습니다.</li></ul>
-<h4>배운 점</h4>
-<ul>
-<li>절차적 생성은 목표치를 위한 기준(제한 사항, 생성 규칙)을 세우기 어렵습니다.</li>
-<li>개발 목표 단위와 버퍼 시간 배분이 중요합니다. 앞선 작업의 데모를 먼저 완성해 R&amp;D 시간을 확보할 수 있었습니다.</li>
-<li>시행착오를 통해 시스템 예외 처리의 중요성을 깨달았습니다.</li></ul>
-<h3 class="docsec">3. 맵 툴 개발 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">2026.07 - 09</span></h3>
-<p><strong>왜 썼나</strong> 랜덤 맵 대신 청크와 프리팹을 조합하는 방식으로 바뀌면서, 레벨 디자인을 맡은 기획자가 직접 맵을 그릴 도구가 필요해졌습니다.</p>
-<h4>상황</h4>
-<ul>
-<li>로그라이크 특성을 살리려던 절차적 생성 랜덤 맵이 의미 있는 플레이 경험을 만들기 어려워, 청크와 프리팹을 조합하는 방식으로 바꿨습니다.</li></ul>
-<h4>과제</h4>
-<ul>
-<li>레벨 디자인을 맡은 기획자가 쓰기 쉬운 맵 툴을 개발하는 것</li>
-<li>필수 기능: 구조물 생성, 몹 배치, 시작·출구 위치, 엘리트 생성</li></ul>
-<h4>행동</h4>
-<ul>
-<li>바닥, 벽, 플랫폼 기본 기능을 만든 뒤 직접 배치하며 불편함을 찾았습니다.</li>
-<li>그림 그리듯 칠하는 <strong>브러시 기능</strong>과 스테이지를 나누는 기능을 추가했습니다.</li>
-<li>몬스터 타입과 스테이지 타입을 분리해 스테이지별로 맞는 맵을 불러오게 했습니다.</li>
-<li>생성 규칙 검사를 넣었고, enum 구조라 확장이 안 되던 문제를 <strong>Map/Prefab 폴더를 인식</strong>하는 방식으로 바꿨습니다.</li>
-<li>청크를 눈으로 볼 수 있게 하고, 프리팹 추가 버튼과 스케일 고정 버그를 고쳤습니다.</li></ul>
-<h4>결과</h4>
-<ul>
-<li>절차적 생성을 폐기하면서 맵 툴은 <strong>프리팹 제작 도구</strong>로 재편했습니다.</li>
-<li>보스 방은 stage/boss 프리팹을 참고해 보스 전용 맵으로 제작했습니다.</li></ul>
-<h4>배운 점</h4>
-<ul>
-<li><strong>기능이 많다고 좋은 게 아닙니다.</strong> 브러시, 맵 생성, 불러오기, 검사 등 기능이 많아 인수인계에 약 40분이 걸렸고 "이거 어디 있어요?" 같은 질문이 이어졌습니다.</li>
-<li><strong>시각적 피드백이 중요합니다.</strong> 맵 크기나 청크 수를 불러오기 전까지 알 수 없어 편의 도구로서 즉각적인 피드백이 부족했습니다.</li></ul>
-<h3 class="docsec">4. 출시 후 사후 관리 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">2026.08.27 - 09.03</span></h3>
-<p><strong>왜 썼나</strong> 출시 직후 일주일은 업데이트 로그로 유입을 만들 수 있는 시기라, 피드백을 빠르게 받아 구조를 고치는 데 집중했습니다.</p>
-<h4>상황</h4>
-<ul>
-<li>itch.io에 1.00 버전을 출시한 뒤 7일간(2026.08.27 - 09.03) 사후 관리를 진행했습니다. 팀은 업데이트 2명, 마케팅 2명, QA 1명이었습니다.</li>
-<li>담당: 빌드 시스템 안정화, .exe 빌드 관리, 버그 수정</li></ul>
-<h4>과제</h4>
-<ul>
-<li>꾸준한 업데이트 로그로 유저 유입을 늘리고, 업데이트를 안정화하는 것</li></ul>
-<h4>행동</h4>
-<ul>
-<li>기획반과 지인 피드백을 모았습니다: "보스가 재밌다", "반복되는 일반 스테이지가 늘어진다"</li>
-<li>1스테이지는 학습 구간으로 남기고, 2~8스테이지는 <strong>보스러시</strong>로 바꿔 일반 스테이지를 줄이고 보스를 늘렸습니다.</li></ul>
-<div class="result"><span class="mono">결과</span><ul><li>1스테이지는 학습 구간으로 남기고 2~8스테이지를 보스러시로 바꿔, 플레이어가 재밌다고 한 보스 비중을 늘리고 늘어지던 일반 스테이지를 줄임</li></ul></div>
-<h2>관련 문서</h2>
-<p>폴리싱 단계에서 팀이 함께 쓴 AI 스킬은 AI 활용 경험 폴더의 「심비온 팀 공용 AI 스킬」에 있습니다.</p>
+<ul><li>아래 입력 시 밑에 땅이나 플랫폼이 없으면 하강 불가</li><li>벽 너머로는 투사체와 공격 판정 미통과</li><li>4번째 보스(슬라임)에게 다른 캐릭터로 사망 시 슬라임 캐릭터로 강제 변경 (3번째 보스부터 플레이 가능)</li><li>플레이어 2는 기생충 장비 미사용</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>전투 → 성장 → 보스 전투 흐름, 9스테이지와 엔딩 조건</li><li>근거리, 원거리 캐릭터 2종 차별화</li><li>레벨 20, 2레벨마다 특성 선택, 기생충 4칸 장비</li><li>등급별 패턴 수와 FSM, 예외 처리 규칙, 데이터 스키마 (부록)</li></ul></div>
+<h2><span class="mono">03</span> 절차적 생성 구현</h2>
+<p class="dmeta2 mono">2026.07 - 09</p>
+<h3 class="docsec">버퍼 5일로 랜덤 맵을 시도했으나 경험 설계가 어려워 프리팹으로 전환</h3>
+
+<h4>목표</h4>
+<ul><li>회차마다 반복되지 않는 스테이지</li><li>1스테이지: 일반 방 3, 엘리트 방 1, 보스 방 1</li><li>몬스터별 전투력, 스테이지 총 전투력(±2)에 맞춰 생성</li></ul>
+<h4>생성 규칙을 정하고 QA로 보강</h4>
+<ul><li>시작과 끝은 반드시 연결, 서브 경로는 최대 2갈래로 메인 경로에 합류</li><li>낙사 방지 바닥 생성, 몬스터는 떨어지는 위치 통과 불가</li><li>플레이어 키 1.3배 높이로 경계, 층 최대 5개, 갈 수 없는 공간 생성 금지</li></ul>
+<h4>규칙만으로는 레벨 디자인 경험이 나오지 않음</h4>
+<ul><li>플랫폼 겹침, 몬스터가 플랫폼에 겹쳐 생성, 비슷한 맵 양식 반복</li><li>청크 단위 생성 추가: 소형, 중형, 대형, 엘리트 방, 보스 방, 시작, 출구 태그 (시작과 출구는 양 끝, 출구 앞에는 엘리트 방)</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>버퍼 5일 전부 R&amp;D와 적용에 사용, 오류의 약 70%가 맵 꼬임</li><li>랜덤 스폰은 경험 유도가 어렵고, 청크 고정은 다양성이 부족</li><li>절차적 생성 폐기 → 레벨 디자이너가 일반, 보스 스테이지를 프리팹으로 직접 제작</li></ul></div>
+<h2><span class="mono">04</span> 맵 툴 개발</h2>
+<p class="dmeta2 mono">2026.07 - 09</p>
+<h3 class="docsec">레벨 디자이너가 직접 프리팹 맵을 만들 수 있는 도구 제공</h3>
+
+<h4>필수 기능</h4>
+<ul><li>구조물 생성, 몹 배치, 시작과 출구 위치, 엘리트 생성</li></ul>
+<h4>직접 배치하며 불편함을 찾아 개선</h4>
+<ul><li>바닥, 벽, 플랫폼 기본 기능 → 그림 그리듯 칠하는 브러시, 스테이지 나누기 추가</li><li>몬스터 타입과 스테이지 타입 분리 → 스테이지별 맞는 맵 불러오기</li><li>enum 구조라 확장 불가 → Map/Prefab 폴더 인식 방식으로 변경, 생성 규칙 검사 추가</li><li>청크 시각화, 프리팹 추가 버튼, 스케일 고정 버그 수정</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>절차적 생성 폐기와 함께 맵 툴을 프리팹 제작 도구로 재편</li><li>보스 방은 stage/boss 프리팹을 참고해 보스 전용 맵으로 제작</li></ul></div>
+<h2><span class="mono">05</span> 출시 후 사후 관리</h2>
+<p class="dmeta2 mono">2026.08.27 - 09.03</p>
+<h3 class="docsec">출시 직후 피드백을 받아 일반 스테이지를 줄이고 보스러시로 개편</h3>
+
+<ul><li><strong>팀</strong><br>업데이트 2, 마케팅 2, QA 1</li><li><strong>담당</strong><br>빌드 시스템 안정화, .exe 빌드 관리, 버그 수정</li><li><strong>목표</strong><br>꾸준한 업데이트 로그로 유저 유입 증가, 업데이트 안정화</li></ul>
+<h4>피드백</h4>
+<ul><li>기획반과 지인: "보스가 재밌다", "반복되는 일반 스테이지가 늘어진다"</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>1스테이지는 학습 구간으로 유지</li><li>2~8스테이지를 보스러시로 변경해 일반 스테이지 축소, 보스 비중 확대</li></ul></div>
+<h2><span class="mono">06</span> 회고</h2>
+
+<div class="tw">
+<table>
+<thead><tr><th>구분</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>Keep</td><td>앞선 작업의 데모를 먼저 완성해 R&amp;D 시간 확보</td></tr>
+<tr><td>Keep</td><td>출시 후 피드백을 바로 스테이지 구조 변경으로 연결</td></tr>
+<tr><td>Problem</td><td>절차적 생성은 목표치를 위한 기준(제한 사항, 생성 규칙)을 세우기 어려워 오류의 약 70%가 맵 꼬임</td></tr>
+<tr><td>Problem</td><td>맵 툴 기능이 많아 인수인계에 약 40분, "이거 어디 있어요?" 질문 반복</td></tr>
+<tr><td>Problem</td><td>맵 크기, 청크 수를 불러오기 전까지 알 수 없어 즉각적인 시각 피드백 부족</td></tr>
+<tr><td>Next Rule</td><td>랜덤 생성은 원하는 플레이 경험과 제한 기준을 먼저 정의한 뒤 착수</td></tr>
+<tr><td>Next Rule</td><td>툴은 기능 수보다 찾기 쉬운 배치와 즉시 보이는 결과 우선</td></tr>
+<tr><td>Next Rule</td><td>시스템 예외 처리를 기획 단계에서 함께 작성</td></tr>
+</tbody></table></div>
+<p>폴리싱 단계에서 팀이 함께 쓴 AI 스킬은 AI 활용 경험 폴더의 「심비온 팀 공용 AI 스킬」에 정리</p>
 `
 },
 {
   folder: '체스 랜덤 디펜스', type: '경험 문서', date: '2026.07',
   title: '체스 랜덤 디펜스 프로젝트 정리',
-  sum: '2인 팀 캐주얼 타워 디펜스. 팀장으로 쓴 컨셉 기획서와, AI로 에셋을 만들 때 기준이 된 비주얼 가이드를 한 문서로 정리했습니다.',
+  sum: '2인 팀 캐주얼 타워 디펜스. 팀장으로 작성한 컨셉 기획서와 AI 에셋 제작 기준인 비주얼 가이드를 한 문서로 묶음',
   link: '',
   sources: [
     { title: '컨셉 기획서', date: '2026.07.19', link: '' },
     { title: '비주얼 가이드', date: '2026.07.19', link: '' }
   ],
   body: `
-<p class="lead">체스 기물을 뽑아 침략해 오는 흑 기물을 막는 캐주얼 타워 디펜스입니다. 웹·itch.io에서 한 판 3분을 목표로 했습니다.</p>
-<p>2인 팀(유비소프트)에서 팀장으로 UI 제작, 문서 작성, 리소스를 맡았고 팀원 김지수 님이 시스템 구현을 맡았습니다. 두 사람이 바로 손을 맞출 수 있게 "무엇을 만드는지"는 컨셉 기획서로, "어떻게 보이는지"는 비주얼 가이드로 나눠 썼습니다.</p>
-<h2>한눈에 보기</h2>
+<p class="lead">체스 기물을 뽑아 침략해 오는 흑 기물을 막는 캐주얼 타워 디펜스, 웹과 itch.io에서 한 판 3분 목표</p>
+<ol class="dtoc"><li><span class="mono">01</span> 핵심 요약</li><li><span class="mono">02</span> 컨셉 기획서</li><li><span class="mono">03</span> 비주얼 가이드</li></ol>
+<h2><span class="mono">01</span> 핵심 요약</h2>
+
 <div class="tw">
 <table>
 <tbody>
 <tr><th>기간</th><td>2026.06 - 2026.07</td></tr>
-<tr><th>팀</th><td>2명 · 팀장(본인), 팀원 1명이 시스템 구현</td></tr>
+<tr><th>팀</th><td>2명 (유비소프트), 팀장 본인 + 시스템 구현 팀원 1명</td></tr>
 <tr><th>담당</th><td>UI 제작, 문서 작성, 리소스</td></tr>
 <tr><th>키워드</th><td>타격감, 운빨, 전략</td></tr>
-<tr><th>목표</th><td>웹·itch.io, 한 판 3분</td></tr>
 </tbody></table></div>
-<h2>작성한 기획서</h2>
-<h3 class="docsec">1. 컨셉 기획서 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">Ver.a1 2026.07.02 원페이지 → Ver05 07.16 등급·승급·강화 추가</span></h3>
-<p><strong>왜 썼나</strong> 구현 담당이 한 명뿐이라, 처음부터 큰 문서를 주기보다 원페이지로 방향(뽑기 → 디펜스 → 성장)을 먼저 맞추고, 구현이 진행되는 만큼 기물 체계를 버전마다 늘려 갔습니다.</p>
-<h4>원페이지</h4>
-<p>캐주얼 타워 디펜스로 웹·itch.io에서 한 판 3분을 목표로 했습니다. 핵심 키워드는 <strong>타격감, 운빨, 전략</strong>입니다. 세계관은 "침략해 오는 흑 기물을 막아라"이고, 그래픽은 체스 기본 컨셉에 충실한 미니멀·캐주얼로 잡았습니다.</p>
+<h4>기여와 결과</h4>
+<div class="tw">
+<table>
+<thead><tr><th>Before</th><th>Action</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>2인 팀, 시스템 구현 담당 1명</td><td>원페이지로 방향을 먼저 맞추고 버전마다 기물 체계 추가</td><td>Ver.a1 원페이지 → Ver05 등급, 승급, 강화까지 단계적 확장</td></tr>
+<tr><td>에셋을 AI로 생성</td><td>에셋 종류, 사용처, 색과 실루엣 규칙을 비주얼 가이드로 기록</td><td>백, 흑, 승급 기물과 UI를 같은 기준으로 제작</td></tr>
+</tbody></table></div>
+<h2><span class="mono">02</span> 컨셉 기획서</h2>
+<p class="dmeta2 mono">Ver.a1 2026.07.02 원페이지 → Ver05 07.16 등급, 승급, 강화 추가</p>
+<h3 class="docsec">원페이지로 루프를 먼저 맞추고 기물 체계를 버전마다 확장</h3>
+
+<h4>뽑기 → 디펜스 → 성장</h4>
+<ul><li>캐주얼 타워 디펜스, 웹과 itch.io, 한 판 3분</li><li>세계관: 침략해 오는 흑 기물을 막아라</li><li>그래픽: 체스 기본 컨셉에 충실한 미니멀, 캐주얼</li></ul>
 <figure class="dfig"><img src="docs/crd-b-09.jpg" alt="주요 컨셉: 뽑기 → 디펜스 → 성장" loading="lazy"><figcaption>주요 컨셉: 뽑기 → 디펜스 → 성장</figcaption></figure>
 <h4>진행 방식</h4>
-<ul>
-<li>스테이지형으로 진행하며, 흑 기물이 보드를 2바퀴 돌면 생명이 1 줄어듭니다.</li>
-<li>적을 잡아 골드를 얻고, 그 골드로 기물을 뽑거나 강화합니다.</li></ul>
+<ul><li>스테이지형 진행, 흑 기물이 보드를 2바퀴 돌면 생명 -1</li><li>적 처치로 골드 획득 → 기물 뽑기 또는 강화</li></ul>
 <figure class="dfig"><img src="docs/crd-b-06.jpg" alt="플로우차트" loading="lazy"><figcaption>플로우차트</figcaption></figure>
-<h4>기물</h4>
-<ul>
-<li><strong>기본 기물</strong>(비숍·나이트·룩): 가장 흔하게 얻고, 등급과 강화로 강해집니다. 비숍은 X자 투사체, 나이트·룩은 강한 단일 공격.</li>
-<li><strong>특수 기물</strong>(퀸·폰·킹): 특수 효과를 가지고 합계 20%의 낮은 확률로 나옵니다. 퀸은 다중 투사체, 폰은 4턴 후 승급, 킹은 적군 디버프.</li>
-<li><strong>승급 기물</strong>: 폰이 승급해 유니콘·페가수스·드래곤·체크메이트·샷건킹·마법사가 됩니다.</li>
-<li><strong>등급</strong>: 뽑을 때 Tier 1~5 중 하나로 나오며, 높을수록 강하지만 확률이 낮습니다.</li>
-<li><strong>강화</strong>: 기본 기물 중 하나를 골라 공격력·공격 속도를 올리고, 강화 비용은 점점 오릅니다.</li></ul>
+<h4>기물은 기본, 특수, 승급 3계층</h4>
+<div class="tw">
+<table>
+<thead><tr><th>구분</th><th>기물</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td>기본</td><td>비숍, 나이트, 룩</td><td>가장 흔함, 등급과 강화로 성장 / 비숍 X자 투사체, 나이트와 룩 강한 단일 공격</td></tr>
+<tr><td>특수</td><td>퀸, 폰, 킹</td><td>합계 20% 확률 / 퀸 다중 투사체, 폰 4턴 후 승급, 킹 적군 디버프</td></tr>
+<tr><td>승급</td><td>유니콘, 페가수스, 드래곤, 체크메이트, 샷건킹, 마법사</td><td>폰이 승급해 변화</td></tr>
+</tbody></table></div>
+<ul><li><strong>등급</strong><br>뽑을 때 Tier 1~5 중 하나, 높을수록 강하지만 확률 낮음</li><li><strong>강화</strong><br>기본 기물 하나를 골라 공격력, 공격 속도 증가, 비용 점진 상승</li></ul>
 <figure class="dfig"><img src="docs/crd-b-14.jpg" alt="기물 특성 비교" loading="lazy"><figcaption>기물 특성 비교</figcaption></figure>
-<h4>UI</h4>
-<p>와이어프레임에 대기 시간, 웨이브·남은 목숨, 골드, 보드판, 강화, 뽑기, 기물 정보 등 7개 UI를 정의했습니다.</p>
-<div class="result"><span class="mono">이 문서로 정해진 것</span><ul><li>뽑기 → 디펜스 → 성장 루프와 "흑 기물이 2바퀴 돌면 생명 -1" 규칙</li><li>기물을 기본(흔함)·특수(합계 20%)·승급(폰이 변화)으로 나눈 체계</li><li>뽑기 등급 Tier 1~5와 비용이 오르는 강화</li><li>와이어프레임 7개 UI 정의 → 본인이 맡은 UI 제작의 기준</li></ul></div>
-<h3 class="docsec">2. 비주얼 가이드 <span class="mono" style="font-weight:500;font-size:13px;color:var(--muted)">2026.07.19</span></h3>
-<p><strong>왜 썼나</strong> 에셋은 AI로 뽑아서 만들었기 때문에, 뽑을 때마다 톤이 흔들리지 않도록 기준이 필요했습니다. 어떤 에셋을 어디에 쓰는지, 색과 실루엣 규칙을 기록했습니다.</p>
-<h4>배경</h4>
-<p>캐주얼한 디펜스 느낌을 살려 너무 무겁지 않은 분위기로 잡았습니다. 체스 기물을 모티브로 단순하고 귀엽게, 흰색(아군)과 검은색(적)으로 진영을 나눴습니다.</p>
+<h4>UI 7종 정의</h4>
+<ul><li>와이어프레임: 대기 시간, 웨이브와 남은 목숨, 골드, 보드판, 강화, 뽑기, 기물 정보</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>뽑기 → 디펜스 → 성장 루프, 2바퀴 생명 규칙</li><li>기본, 특수(20%), 승급 기물 체계</li><li>Tier 1~5 등급과 비용이 오르는 강화</li><li>UI 7종 → 본인 담당 UI 제작 기준</li></ul></div>
+<h2><span class="mono">03</span> 비주얼 가이드</h2>
+<p class="dmeta2 mono">2026.07.19</p>
+<h3 class="docsec">AI 에셋 생성 기준이 되도록 에셋과 사용처, 색 규칙을 기록</h3>
+
+<h4>배경은 무겁지 않은 캐주얼 톤</h4>
+<ul><li>체스 기물 모티브를 단순하고 귀엽게</li><li>흰색(아군)과 검은색(적)으로 진영 구분</li></ul>
 <figure class="dfig"><img src="docs/crd-a-4.jpg" alt="배경 디자인" loading="lazy"><figcaption>배경 디자인</figcaption></figure>
-<h4>기물</h4>
-<ul>
-<li>체스 기물 디자인에 표정을 넣어 캐주얼하고 귀엽게 표현</li>
-<li>크기가 작아도 명확하게 구별되는 실루엣</li>
-<li>승급 기물은 체스 기물 원형을 유지하며 변형, 흑 기물은 백 기물과 같은 비주얼에 색만 바꾸고 바리에이션으로 적 종류를 늘림</li></ul>
+<h4>작아도 구별되는 기물 실루엣</h4>
+<ul><li>체스 기물에 표정을 넣어 캐주얼하게</li><li>승급 기물은 체스 기물 원형을 유지하며 변형</li><li>흑 기물은 백 기물과 같은 디자인에 색만 변경, 바리에이션으로 적 종류 확장</li></ul>
 <figure class="dfig"><img src="docs/crd-a-5.jpg" alt="백 기물과 승급 기물" loading="lazy"><figcaption>백 기물과 승급 기물</figcaption></figure>
 <h4>UI</h4>
-<p>GUI PRO Kit - Fantasy RPG 에셋을 쓰고, 흰색 계열로 백 진영 UI를 만들고 외곽선은 어두운 색으로 흰 배경을 강조했습니다.</p>
-<div class="result"><span class="mono">이 문서로 정해진 것</span><ul><li>흰색(아군)·검은색(적)으로 진영 구분, 무겁지 않은 캐주얼 톤</li><li>작아도 구별되는 실루엣과 표정 있는 기물, 승급 기물은 원형 유지</li><li>흑 기물은 백 기물과 같은 디자인에 색만 바꾸고 바리에이션으로 적 종류 확장</li><li>UI는 GUI PRO Kit 기반, 흰색 계열 + 어두운 외곽선</li></ul></div>
+<ul><li>GUI PRO Kit - Fantasy RPG 에셋 사용</li><li>흰색 계열로 백 진영 UI, 어두운 외곽선으로 흰 배경 강조</li></ul>
+<div class="decide"><span class="mono">확정 사항</span><ul><li>흰색/검은색 진영 색 규칙</li><li>표정 있는 기물, 원형을 유지하는 승급 기물</li><li>흑 기물은 색 변경과 바리에이션으로 확장</li></ul></div>
 `
 },
 {
