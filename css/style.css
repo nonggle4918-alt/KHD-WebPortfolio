@@ -615,3 +615,7 @@ footer{margin-top:0;background:#0e1016;border-top:1px solid rgba(255,255,255,.06
 #games::before{top:-150px!important;background:linear-gradient(180deg,rgba(236,239,244,0) 0,#2a3140 90px,#12151c 150px)!important}
 #docs{padding-bottom:170px!important}
 #latest::before{border-top:0}
+/* 섹션 머리: 큰 흐린 숫자 대신 작은 모노 라벨 (어워드 수상 포트폴리오들의 에디토리얼 메타 표기 방식) */
+.sec>.head::after{content:none!important}
+.head .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--accent)}
+.head .eyebrow::before{content:"";width:24px;height:1px;background:currentColor;opacity:.6}
