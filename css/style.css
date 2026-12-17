@@ -623,3 +623,10 @@ footer{margin-top:0;background:#0e1016;border-top:1px solid rgba(255,255,255,.06
 /* 작은 프로젝트 카드: 이미지 속 글자와 카드 글자가 겹쳐 읽히지 않던 문제, 하단 오버레이를 더 넓게 */
 .thumb:not(.big):not(.pfold)::after{background:linear-gradient(rgba(12,14,20,.15) 0,rgba(12,14,20,.55) 30%,rgba(12,14,20,.96) 62%)}
 .head h2{letter-spacing:-.03em}
+/* 경계 v2: 긴 회색 그라데이션 대신, 히어로 카드가 어두운 면과 밝은 면에 걸치게 (경계를 의도된 디자인으로) */
+.herobg2{padding-bottom:40px;background:radial-gradient(60% 70% at 75% 30%,rgba(79,124,255,.22),transparent 70%),radial-gradient(40% 50% at 15% 40%,rgba(163,92,255,.14),transparent 70%),linear-gradient(180deg,#12151c 0,#12151c calc(100% - 230px),#eceff4 calc(100% - 230px))}
+.herobg2 .feat{box-shadow:0 30px 60px rgba(18,21,28,.28)}
+#latest{padding-top:72px!important}
+#games::before{top:0!important;background:#12151c!important}
+#docs{padding-bottom:112px!important}
+@media (max-width:600px){#latest{padding-top:36px!important}}
