@@ -620,3 +620,6 @@ footer{margin-top:0;background:#0e1016;border-top:1px solid rgba(255,255,255,.06
 .head .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;color:#2c4fc4}
 #games .head .eyebrow,#contact .head .eyebrow{color:#8aa4ff}
 .head .eyebrow::before{content:"";width:24px;height:1px;background:currentColor;opacity:.6}
+/* 작은 프로젝트 카드: 이미지 속 글자와 카드 글자가 겹쳐 읽히지 않던 문제, 하단 오버레이를 더 넓게 */
+.thumb:not(.big):not(.pfold)::after{background:linear-gradient(rgba(12,14,20,.15) 0,rgba(12,14,20,.55) 30%,rgba(12,14,20,.96) 62%)}
+.head h2{letter-spacing:-.03em}
