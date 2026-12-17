@@ -1,7 +1,7 @@
 let lastFocus=null;
 function openCS(k){const p=document.getElementById('panel-'+k);if(!p)return;if(!document.querySelector('.cs-panel:not([hidden])'))lastFocus=document.activeElement;p.hidden=false;p.scrollTop=0;document.body.style.overflow='hidden';p.querySelector('[data-close]').focus()}
 function closeCS(p){(p?[p]:[...document.querySelectorAll('.cs-panel:not([hidden])')].slice(-1)).forEach(x=>x.hidden=true);if(!document.querySelector('.cs-panel:not([hidden])')){document.body.style.overflow='';lastFocus?.focus()}}
-document.addEventListener('click',e=>{const o=e.target.closest('[data-cs]');if(o){openCS(o.dataset.cs);return}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-cs]');if(o){openCS(o.dataset.cs);return}const pd=e.target.closest('[data-pdoc]');if(pd){openDocIdx(+pd.dataset.pdoc);return}
  if(e.target.closest('[data-close]')){closeCS(e.target.closest('.cs-panel'));return}
  const a=e.target.closest('[data-anchor]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCS()});
@@ -34,6 +34,7 @@ P.forEach((x,i)=>{if(x.cs)return;x.cs='g'+i;const d=document.createElement('div'
 <span class="mono" style="color:var(--muted)">${x.p} / ${x.team||''}</span><h1>${x.t}</h1><p>${x.d}</p>
 <div class="result" id="${x.cs}-result"><span class="mono">RESULT</span><ul><li><strong>${x.key}</strong></li></ul></div>
 <h2 id="${x.cs}-over">개요</h2><dl class="facts" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"><div><dt>기간</dt><dd>${x.p}</dd></div><div><dt>팀</dt><dd>${x.team||'-'}</dd></div><div><dt>담당</dt><dd>${x.role}</dd></div></dl>
+${(k=>k>=0?`<p><button type="button" class="pill blue" data-pdoc="${k}">프로젝트 정리 문서 읽기 →</button></p>`:'')(DOCS.findIndex(d=>d.folder===x.t&&d.title.endsWith('프로젝트 정리')))}
 ${x.img?`<img src="${x.img}" alt="${x.t} 화면" style="width:100%;border-radius:12px;border:1px solid var(--line);margin-top:24px">`:''}</article></div>`;
  document.body.append(d)});
 
