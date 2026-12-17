@@ -607,3 +607,11 @@ footer{margin-top:0;background:#0e1016;border-top:1px solid rgba(255,255,255,.06
 .folders>.dcard.loose .dtype{grid-area:t}.folders>.dcard.loose h3{grid-area:h}.folders>.dcard.loose p{grid-area:p;-webkit-line-clamp:1}.folders>.dcard.loose .dmeta{grid-area:m;margin:0;flex-direction:column;align-items:flex-end;gap:4px}}
 @media (min-width:861px){.latest{grid-auto-rows:184px}}
 .trole{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* 다크 ↔ 라이트 전환 완화: 밝은 면을 남색 기운의 연회색으로, 경계는 그라데이션으로 이어 줌 */
+:root{--bg:#eceff4;--bg-2:#e4e8ef;--tile:#fbfcfd;--tile-2:#f1f3f7;--line:#d6dbe4}
+.herobg2{padding-bottom:150px;background:radial-gradient(60% 80% at 75% 40%,rgba(79,124,255,.22),transparent 70%),radial-gradient(40% 60% at 15% 60%,rgba(163,92,255,.14),transparent 70%),linear-gradient(180deg,#12151c 0,#12151c calc(100% - 210px),#2a3140 calc(100% - 120px),#eceff4 100%)}
+#latest{padding-top:24px!important}
+#games::before,#contact::before{background:var(--bg)!important}
+#games::before{top:-150px!important;background:linear-gradient(180deg,rgba(236,239,244,0) 0,#2a3140 90px,#12151c 150px)!important}
+#docs{padding-bottom:170px!important}
+#latest::before{border-top:0}
