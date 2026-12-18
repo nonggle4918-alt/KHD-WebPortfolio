@@ -710,7 +710,6 @@ footer{background:#0b0d11}
 .pfold{border:1px dashed #2A2E37!important;background:#14161B!important}
 .pfold .ptab{background:#262A33}.pfold .ttxt h3{color:#A0A4AB}.pfold .ttxt .mono{color:#A0A4AB}
 /* 히어로 소개문: 밝은 키아트 위 가독성 (그라데이션 대신 반투명 패널) */
-.htxt{background:rgba(15,17,21,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:24px 28px;border-radius:16px;border:1px solid rgba(255,255,255,.06)}
 .htxt p{color:#E6E8EB}
 .htxt .tick,.htxt .ticks>*{border-color:#3A3F4A}
 /* 작은 모노 글자 최소 13px (접근성 검수 지적) */
@@ -732,3 +731,16 @@ footer{border-top:1px solid #1C1F26}
 /* 툴 칩: 평소엔 무채색, 마우스/키보드로 가리키면 포인트 컬러 테두리 (툴팁이 열리는 순간만 강조) */
 #tools .tool{transition:border-color .2s,box-shadow .2s,transform .2s}
 #tools .tool:hover,#tools .tool:focus-visible{border-color:#9A5B13;box-shadow:0 0 0 1px #9A5B13 inset;transform:translateY(-1px)}
+
+/* 히어로 v2: 소개문 박스 대신 왼쪽 그라데이션, 소개 영역 폭 축소, 역할 태그는 프로젝트 정보 위로 */
+.htxt .hchips{display:none}
+.finfo .hchips{justify-content:flex-end;margin-bottom:8px}
+.finfo .hchips span{text-shadow:none}
+@media (min-width:1101px){
+  .feat .htxt{max-width:500px;padding:0 48px}
+  .fshade{background:linear-gradient(90deg,rgba(15,17,21,.92) 0,rgba(15,17,21,.78) 26%,rgba(15,17,21,.3) 46%,transparent 60%),radial-gradient(55% 75% at 100% 100%,rgba(15,17,21,.8),transparent 75%)}
+  .feat.vert .htxt{justify-content:flex-start;padding-top:44px}
+  .feat.vert .finfo{left:48px;right:auto;align-items:flex-start;text-align:left;max-width:calc(100% - 460px)}
+  .feat.vert .finfo .hchips{justify-content:flex-start}
+}
+@media (max-width:1100px){.finfo .hchips{justify-content:flex-start}}
