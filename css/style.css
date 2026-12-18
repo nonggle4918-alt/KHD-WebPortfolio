@@ -755,3 +755,9 @@ footer{border-top:1px solid #1C1F26}
  .finfo b{font-size:22px}
  .fmedia::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,rgba(15,17,21,.85),transparent);pointer-events:none;z-index:1}
 }
+/* 세로 영상 슬라이드도 제목을 오른쪽 아래로 통일: 휴대폰 목업은 제목 위로 */
+@media (min-width:1101px){
+ .feat.vert .finfo{left:auto!important;right:28px!important;bottom:84px!important;align-items:flex-end;text-align:right;max-width:44%!important}
+ .feat.vert .fmedia .vph{top:20px!important;right:28px!important;left:auto!important;transform:none!important;height:calc(100% - 210px)!important;bottom:auto!important}
+ .feat.vert .htxt{justify-content:center;padding-top:0}
+}
