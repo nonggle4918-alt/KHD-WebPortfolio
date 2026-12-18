@@ -718,7 +718,7 @@ footer{background:#0b0d11}
 /* ===== 강점 혼합 (시안 A, B, C에서 가져온 요소) ===== */
 /* A: 고정 장식까지 강조색 계열로 묶는 통일감 → 대표 문서철(프로젝트) 탭만 앰버 */
 .front::before{background:var(--ftab,var(--fc))}
-.folder[aria-label^="프로젝트 문서철"]{--ftab:#F2A65A}
+/* 문서철: 차분한 저채도 분류색 (분류 기능이 있을 때만 보조색 허용, 조사 원칙) */
 /* C: 보조 정보(날짜, 칩)는 강조색 대신 차가운 중간 회색 → 강조색은 행동(버튼)과 성과 문구에만 */
 .cvl .mono{color:#5B6472}
 .ttxt .mono,.tl3 .mono{color:#A9B0BC}
