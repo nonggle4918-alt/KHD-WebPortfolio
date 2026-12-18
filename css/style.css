@@ -770,12 +770,3 @@ footer{border-top:1px solid #1C1F26}
  .feat.vert .fmedia{aspect-ratio:auto;height:min(110vw,480px)}
  .feat .tl3{grid-row:3}
 }
-/* 히어로 v4.1: 미디어를 카드 전체에 깔고, 정보 패널은 반투명 + 블러 + 오른쪽으로 갈수록 사라지는 그라데이션 */
-@media (min-width:961px){
- .fmedia{grid-column:1/-1;border-left:0}
- .fmedia>video:not(.vph),.fmedia>img{object-position:right center}
- .fmedia .vph,.feat.vert .fmedia .vph{right:23.8%!important}
- .fmedia::after{left:auto;right:14px}
- .finfo,.feat.vert .finfo{z-index:2;background:none!important;isolation:isolate}
- .finfo::before{content:"";position:absolute;inset:0 -22% 0 0;z-index:-1;background:linear-gradient(90deg,rgba(15,17,21,.9) 0,rgba(15,17,21,.82) 62%,rgba(15,17,21,.45) 82%,rgba(15,17,21,0) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(90deg,#000 66%,transparent 100%);mask-image:linear-gradient(90deg,#000 66%,transparent 100%);pointer-events:none}
-}
