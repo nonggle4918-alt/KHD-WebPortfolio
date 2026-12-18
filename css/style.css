@@ -732,41 +732,15 @@ footer{border-top:1px solid #1C1F26}
 #tools .tool{transition:border-color .2s,box-shadow .2s,transform .2s}
 #tools .tool:hover,#tools .tool:focus-visible{border-color:#9A5B13;box-shadow:0 0 0 1px #9A5B13 inset;transform:translateY(-1px)}
 
-/* 히어로 v4: 문구 우선(왼쪽 정보 패널), 영상은 증빙(오른쪽) */
-:root{--hero-inset:40px}
-.hero3{padding-top:32px}
-.stage>.htxt{grid-column:2;grid-row:1;display:flex;flex-direction:row;align-items:flex-end;gap:40px;padding:0 var(--hero-inset) 22px;max-width:none}
-.stage>.htxt h1{font-size:clamp(44px,4.6vw,60px);margin:0;line-height:1}
-.stage>.htxt p{font-size:16px;line-height:1.6;max-width:54ch;color:#A0A4AB;margin:0 0 4px;padding-left:40px;border-left:1px solid #2a2f3a}
-.stage>.peek,.stage>.feat{grid-row:2}
-.feat{height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto;background:#14161B}
-.fshade{display:none!important}
-.finfo,.feat.vert .finfo{grid-column:1;grid-row:1;position:relative!important;inset:auto!important;max-width:none!important;margin:0!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;text-align:left;padding:36px var(--hero-inset)!important;background:#14161B;text-shadow:none;min-height:clamp(380px,32vw,440px)}
-.finfo .mono{display:block;color:#A9B0BC;font-size:13px;word-break:keep-all}
-.finfo b{font-size:clamp(28px,2.8vw,36px);line-height:1.15;margin:8px 0 14px;color:#fff}
-.finfo .fdesc{font-size:16px;line-height:1.65;color:#D3D6DB;margin:0 0 20px;max-width:46ch;word-break:keep-all;text-shadow:none}
-.finfo .fdl{display:grid;gap:10px;margin:0 0 24px;width:100%}
-.finfo .fdl>div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline}
-.finfo dt{font-size:13px;font-weight:700;color:#A9B0BC}
-.finfo dd{margin:0;font-size:15px;line-height:1.55;color:#E6E8EB;word-break:keep-all}
-.finfo dd.fkey{color:var(--accent);font-weight:700}
-.finfo .fbtns{display:flex;gap:8px;flex-wrap:wrap}
-.fmedia{grid-column:2;grid-row:1;position:relative!important;inset:auto!important;height:auto;min-height:100%;overflow:hidden;background:#0c0d10;border-left:1px solid #2a2f3a}
-.fmedia>video:not(.vph),.fmedia>img,.fmedia .vis{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fmedia .vph,.feat.vert .fmedia .vph{right:50%!important;left:auto;transform:translateX(50%);top:20px!important;bottom:20px;height:calc(100% - 40px)!important}
-.fmedia::after{content:attr(data-cap);position:absolute;left:14px;top:14px;z-index:3;font-size:12px;font-weight:700;color:#E6E8EB;background:rgba(12,13,16,.78);border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
-.feat .tl3{grid-column:1/-1;grid-row:2;background:#0c0d10;border-top:1px solid rgba(255,255,255,.08);backdrop-filter:none}
-#finfo>*{animation:finfoIn .35s ease both}
-@keyframes finfoIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#finfo>*{animation:none}}
-@media (max-width:960px){
- :root{--hero-inset:20px}
- .stage>.htxt{grid-column:1/-1;flex-direction:column;align-items:flex-start;gap:12px;padding:4px 20px 18px}
- .stage>.htxt h1{font-size:40px}
- .stage>.htxt p{padding-left:0;border-left:0;font-size:15px}
- .feat{grid-template-columns:1fr;grid-template-rows:auto auto auto}
- .finfo,.feat.vert .finfo{grid-column:1;grid-row:1;min-height:0;padding:24px 20px!important}
- .fmedia{grid-column:1;grid-row:2;border-left:0;border-top:1px solid #2a2f3a;min-height:0;aspect-ratio:16/9}
- .feat.vert .fmedia{aspect-ratio:auto;height:min(110vw,480px)}
- .feat .tl3{grid-row:3}
+/* 히어로 v2: 소개문 박스 대신 왼쪽 그라데이션, 소개 영역 폭 축소, 역할 태그는 프로젝트 정보 위로 */
+.htxt .hchips{display:none}
+.finfo .hchips{justify-content:flex-end;margin-bottom:8px}
+.finfo .hchips span{text-shadow:none}
+@media (min-width:1101px){
+  .feat .htxt{max-width:500px;padding:0 48px}
+  .fshade{background:linear-gradient(90deg,rgba(15,17,21,.92) 0,rgba(15,17,21,.78) 26%,rgba(15,17,21,.3) 46%,transparent 60%),radial-gradient(55% 75% at 100% 100%,rgba(15,17,21,.8),transparent 75%)}
+  .feat.vert .htxt{justify-content:flex-start;padding-top:44px}
+  .feat.vert .finfo{left:48px;right:auto;align-items:flex-start;text-align:left;max-width:calc(100% - 460px)}
+  .feat.vert .finfo .hchips{justify-content:flex-start}
 }
+@media (max-width:1100px){.finfo .hchips{justify-content:flex-start}}
