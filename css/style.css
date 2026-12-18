@@ -729,3 +729,6 @@ footer{background:#0b0d11}
 #contact::before{border-top:1px solid #262A33!important}
 footer{border-top:1px solid #1C1F26}
 #tools .cvl .mono{color:#5B6472}
+/* 툴 칩: 평소엔 무채색, 마우스/키보드로 가리키면 포인트 컬러 테두리 (툴팁이 열리는 순간만 강조) */
+#tools .tool{transition:border-color .2s,box-shadow .2s,transform .2s}
+#tools .tool:hover,#tools .tool:focus-visible{border-color:#9A5B13;box-shadow:0 0 0 1px #9A5B13 inset;transform:translateY(-1px)}
