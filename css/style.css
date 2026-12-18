@@ -733,7 +733,8 @@ footer{border-top:1px solid #1C1F26}
 #tools .tool:hover,#tools .tool:focus-visible{border-color:#9A5B13;box-shadow:0 0 0 1px #9A5B13 inset;transform:translateY(-1px)}
 
 /* 히어로 v2: 소개문 박스 대신 왼쪽 그라데이션, 소개 영역 폭 축소, 역할 태그는 프로젝트 정보 위로 */
-.htxt .hchips{display:none}
+.htxt .hchips{align-items:center}
+.hchips .hlab{font-style:normal;font-size:13px;font-weight:700;color:#A9B0BC;margin-right:4px}
 .finfo .hchips{justify-content:flex-end;margin:8px 0 6px}
 .finfo .hchips span{text-shadow:none}
 @media (min-width:1101px){
