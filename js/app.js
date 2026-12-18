@@ -96,7 +96,7 @@ const cls={orb:'orb',cube:'cube',cone:'cone'};
  const L=P.filter(x=>!x.sub&&!['쯔꾸르 공포게임','보드게임 프로젝트'].includes(x.t)).flatMap(x=>x.t!=='MoreMustMush'?[x]:[{...x,t:'MoreMustMush / Web',mob:0,hvid:ASSET['vid/mmm_web.mp4'],hpo:ASSET['vid/mmm_web.jpg'],img:ASSET['vid/mmm_web.jpg'],fit:'cover',pos:'center',bgc:'#000'},{...x,t:'MoreMustMush / Mobile',pc:0,vid:ASSET['vid/mmm_mob.mp4'],vpo:ASSET['vid/mmm_mob.jpg'],p:'2026.10 - 2026.11',team:'4명 팀 / 브랜치별 협업',role:'방치형 전환 기획, 밸런스, 최적화, 기능 구현',key:'메인 기획, 밸런스 설계',d:'PC 웹판을 안드로이드 방치형으로 옮긴 버전, 같은 버섯 세계를 다른 관점의 게임으로 재설계'}]),N=L.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,SYP='assets/img/symbion-hero.jpg';
  const $=id=>document.getElementById(id),st=$('stage'),tl=$('tl3');
  const bg=x=>x.t==='심비온'?`#000 center/cover no-repeat url(${SYP})`:x.img?`#000 ${x.pos||'center'}/${x.fit||'cover'} no-repeat url(${x.img})`:x.bg;
- tl.innerHTML=L.map((x,i)=>`<button type="button" role="tab" data-i="${i}"><span class="mono">${x.p.split(' - ')[0]}</span><b>${x.t}</b></button>`).join('');
+ tl.innerHTML=L.map((x,i)=>`<button type="button" role="tab" data-i="${i}" title="${x.t}" aria-label="${x.t}"><span class="mono">${x.p.split(' - ')[0]}</span><b>${x.t.replace('MoreMustMush / ','MMM ')}</b></button>`).join('');
  let cur=0,ready=document.readyState==='complete',vis=true;
  // 첫 화면은 포스터 이미지만, 영상은 페이지 로드가 끝난 뒤 재생 (초기 전송량 절감)
  addEventListener('load',()=>setTimeout(()=>{ready=true;const v=$('fmedia').querySelector('video');if(v&&!reduce&&vis){v.preload='auto';v.play().catch(()=>{})}},300));
