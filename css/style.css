@@ -676,3 +676,42 @@ footer{background:#0b0b0c}
 .links{background:rgba(255,255,255,.05)}
 .tip{background:#f1f1f3;color:#141416}.tip::after{border-top-color:#f1f1f3}
 .cs-panel{--accent:#c2410c;--accent-fill:#c2410c}.cs-panel .blue{color:#fff}
+
+/* ===== 최종 테마 (시안 D 채택, 평가 3인 채점 1위) + 아트 디렉터, 채용 담당자 수정 제안 반영 ===== */
+:root{--bg:#0F1115;--bg-2:#14161B;--tile:#1C1F26;--tile-2:#262A33;--line:#2a2f3a;--text:#E6E8EB;--muted:#A0A4AB;--accent:#F2A65A;--accent-fill:#F2A65A;color-scheme:dark}
+header,.herobg2,#games,#contact,footer{--bg:#0F1115;--bg-2:#14161B;--tile:#1C1F26;--tile-2:#262A33;--line:#2a2f3a;--text:#E6E8EB;--muted:#A0A4AB;--accent:#F2A65A;--accent-fill:#F2A65A;color-scheme:dark;color:var(--text)}
+header{background:#0F1115e0}
+.herobg2{background:radial-gradient(55% 60% at 70% 30%,#F2A65A1a,transparent 70%),#0F1115}
+.sec:nth-of-type(even)::before{background:#14161B}
+#games::before,#contact::before{background:#0F1115!important}
+footer{background:#0b0d11}
+.blue{color:#111318}.blue:hover{background:#f7c48f}
+.head .eyebrow,.cvl .mono{color:#f7c48f}
+.tool.ai{color:#f7c48f}
+.fsub,.tkey{color:#f7c48f!important}
+.pbar .a,.plegend .a{background:#F2A65A}.pbar .b,.plegend .b{background:#f7c48f}.pbar .c,.plegend .c{background:#A0A4AB}
+.cs-panel{--accent:#9A5B13;--accent-fill:#9A5B13}.cs-panel .blue{color:#fff}
+#latest,#tools,#docs{--bg:#F4F5F7;--bg-2:#ECEEF2;--tile:#ffffff;--tile-2:#F0F2F5;--line:#DDE1E7;--text:#111318;--muted:#4B5260;--accent:#9A5B13;--accent-fill:#9A5B13;color-scheme:light;color:var(--text)}
+#latest::before,#tools::before,#docs::before{background:#F4F5F7!important;border-top:0!important}
+#tools::before{background:#ECEEF2!important}
+#latest .eyebrow,#tools .eyebrow,#docs .eyebrow,#tools .cvl .mono{color:#9A5B13}
+#tools .tool{color:#2a2f3a}#tools .tool.ai{color:#9A5B13}
+#latest .blue,#tools .blue,#docs .blue{color:#fff}
+.herobg2{padding-bottom:64px}#latest{padding-top:72px!important}
+.pfold{border-color:#c4c8d0!important;background:linear-gradient(160deg,#fff,#eef0f3)!important}.pfold .ttxt h3{color:#4B5260}.pfold .ptab{background:#DDE1E7}
+.dcard{box-shadow:0 1px 2px rgba(17,19,24,.06),0 8px 20px rgba(17,19,24,.08)}
+/* 강조색 1계열(앰버) 통일: 케이스 스터디 RESULT, 배지, 패널 제목 */
+.cs-panel .result{background:#FFF6EA;border-color:#EBCFA6}
+.cs-panel .result .mono,.cs-panel .cs h3{color:#9A5B13}
+.dcard .dtype.r,.dcard .dtype.a{background:#F6E9D7;color:#9A5B13}
+/* 라이트 구간 안의 다크 카드는 다크 토큰 유지 (성과 문구 대비) */
+.thumb:not(.pfold){--accent:#F2A65A;--accent-fill:#F2A65A}
+/* 빈 '세부 프로젝트' 카드: 그리드 표면과 맞춤 */
+.pfold{border:1px dashed #2A2E37!important;background:#14161B!important}
+.pfold .ptab{background:#262A33}.pfold .ttxt h3{color:#A0A4AB}.pfold .ttxt .mono{color:#A0A4AB}
+/* 히어로 소개문: 밝은 키아트 위 가독성 (그라데이션 대신 반투명 패널) */
+.htxt{background:rgba(15,17,21,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:24px 28px;border-radius:16px;border:1px solid rgba(255,255,255,.06)}
+.htxt p{color:#E6E8EB}
+.htxt .tick,.htxt .ticks>*{border-color:#3A3F4A}
+/* 작은 모노 글자 최소 13px (접근성 검수 지적) */
+.ttxt .mono,.tl3 .mono,.cvl .mono,.head .eyebrow,#tools .tlabel,#tools .tsl{font-size:13px}
