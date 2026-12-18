@@ -732,15 +732,36 @@ footer{border-top:1px solid #1C1F26}
 #tools .tool{transition:border-color .2s,box-shadow .2s,transform .2s}
 #tools .tool:hover,#tools .tool:focus-visible{border-color:#9A5B13;box-shadow:0 0 0 1px #9A5B13 inset;transform:translateY(-1px)}
 
-/* 히어로 v2: 소개문 박스 대신 왼쪽 그라데이션, 소개 영역 폭 축소, 역할 태그는 프로젝트 정보 위로 */
-.htxt .hchips{display:none}
-.finfo .hchips{justify-content:flex-end;margin-bottom:8px}
-.finfo .hchips span{text-shadow:none}
-@media (min-width:1101px){
-  .feat .htxt{max-width:500px;padding:0 48px}
-  .fshade{background:linear-gradient(90deg,rgba(15,17,21,.92) 0,rgba(15,17,21,.78) 26%,rgba(15,17,21,.3) 46%,transparent 60%),radial-gradient(55% 75% at 100% 100%,rgba(15,17,21,.8),transparent 75%)}
-  .feat.vert .htxt{justify-content:flex-start;padding-top:44px}
-  .feat.vert .finfo{left:48px;right:auto;align-items:flex-start;text-align:left;max-width:calc(100% - 460px)}
-  .feat.vert .finfo .hchips{justify-content:flex-start}
+/* 히어로 v3: 소개는 카드 위 띠, 카드 = 미디어 + 하단 단색 정보 영역 + 타임라인 */
+:root{--hero-inset:32px}
+.stage>.htxt{grid-column:2;grid-row:1;display:flex;flex-direction:row;align-items:flex-end;gap:40px;padding:0 var(--hero-inset) 22px;max-width:none}
+.stage>.htxt h1{font-size:clamp(44px,4.6vw,60px);margin:0;line-height:1}
+.stage>.htxt p{font-size:16px;line-height:1.6;max-width:54ch;color:#A0A4AB;margin:0 0 4px;padding-left:40px;border-left:1px solid #2a2f3a}
+.stage>.peek,.stage>.feat{grid-row:2}
+.feat{height:auto!important;min-height:0!important}
+.fmedia{position:relative!important;inset:auto;flex:none;height:clamp(380px,31vw,430px);overflow:hidden}
+.fmedia img,.fmedia video:not(.vph),.fmedia .vis{object-position:center 35%}
+.fshade{display:none!important}
+.fmedia .vph,.feat.vert .fmedia .vph{right:50%!important;left:auto;transform:translateX(50%);top:16px!important;bottom:16px;height:calc(100% - 32px)!important}
+.finfo,.feat.vert .finfo{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none!important;margin:0!important;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;row-gap:4px;align-items:center;text-align:left;padding:18px var(--hero-inset) 20px!important;background:#14161B;text-shadow:none}
+.finfo .mono{grid-column:1;color:#A9B0BC;font-size:13px}
+.finfo .fmeta{font-style:normal;color:#A9B0BC;font-family:inherit}
+.finfo b{grid-column:1;font-size:clamp(24px,2.4vw,30px);line-height:1.2}
+.finfo em{grid-column:1}
+.finfo .fbtns{grid-column:2;grid-row:1/4;align-self:center}
+.feat .tl3{background:#0c0d10;border-top:1px solid rgba(255,255,255,.08);backdrop-filter:none}
+#finfo>*{animation:finfoIn .35s ease both}
+@keyframes finfoIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#finfo>*{animation:none}}
+@media (max-width:960px){
+ :root{--hero-inset:20px}
+ .stage>.htxt{grid-column:1/-1;flex-direction:column;align-items:flex-start;gap:12px;padding:4px 20px 18px}
+ .stage>.htxt h1{font-size:40px}
+ .stage>.htxt p{padding-left:0;border-left:0;font-size:15px}
+ .fmedia{height:auto;aspect-ratio:16/9}
+ .feat.vert .fmedia{aspect-ratio:auto;height:min(118vw,520px)}
+ .finfo,.feat.vert .finfo{grid-template-columns:1fr}
+ .finfo .fbtns{grid-column:1;grid-row:auto;margin-top:10px}
 }
-@media (max-width:1100px){.finfo .hchips{justify-content:flex-start}}
+.finfo .mono{display:block}.finfo .fmeta{display:inline!important;margin:0;padding:0}
+.finfo .mono{word-break:keep-all}.hero3{padding-top:32px}
