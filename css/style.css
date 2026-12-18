@@ -761,3 +761,16 @@ footer{border-top:1px solid #1C1F26}
  .feat.vert .fmedia .vph{top:20px!important;right:28px!important;left:auto!important;transform:none!important;height:calc(100% - 210px)!important;bottom:auto!important}
  .feat.vert .htxt{justify-content:center;padding-top:0}
 }
+/* 폰트 위계 재정리 + 세로 영상 확대 */
+@media (min-width:1101px){
+ .feat{height:clamp(500px,44vw,600px)}
+ .hlog{font-size:16px;margin-bottom:-10px}
+ .feat .htxt h1,.feat.vert .htxt h1{font-size:clamp(52px,5.2vw,72px)}
+ .feat .htxt{gap:16px}
+ .htxt p{font-size:16px;line-height:1.65}
+ .hkey{font-size:15px}
+ .finfo .mono{font-size:13px}
+ .finfo b{font-size:clamp(28px,2.6vw,34px)}
+ .finfo,.feat.vert .finfo{bottom:78px!important}
+ .feat.vert .fmedia .vph{top:18px!important;height:calc(100% - 190px)!important}
+}
