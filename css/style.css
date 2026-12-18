@@ -715,3 +715,17 @@ footer{background:#0b0d11}
 .htxt .tick,.htxt .ticks>*{border-color:#3A3F4A}
 /* 작은 모노 글자 최소 13px (접근성 검수 지적) */
 .ttxt .mono,.tl3 .mono,.cvl .mono,.head .eyebrow,#tools .tlabel,#tools .tsl{font-size:13px}
+/* ===== 강점 혼합 (시안 A, B, C에서 가져온 요소) ===== */
+/* A: 고정 장식까지 강조색 계열로 묶는 통일감 → 대표 문서철(프로젝트) 탭만 앰버 */
+.front::before{background:var(--ftab,var(--fc))}
+.folder[aria-label^="프로젝트 문서철"]{--ftab:#F2A65A}
+/* C: 보조 정보(날짜, 칩)는 강조색 대신 차가운 중간 회색 → 강조색은 행동(버튼)과 성과 문구에만 */
+.cvl .mono{color:#5B6472}
+.ttxt .mono,.tl3 .mono{color:#A9B0BC}
+#tools .tool{color:#2a2f3a}#tools .tool.ai{color:#2a2f3a}
+/* C: 썸네일 위 성과 문구를 아트와 분리 */
+.ttxt h3,.ttxt .tkey,.ttxt p{text-shadow:0 1px 2px rgba(0,0,0,.55)}
+/* B: 다크 구간끼리 이어질 때 표면 단계가 모니터에 따라 안 보이는 문제 → 1px 경계선으로 보강 */
+#contact::before{border-top:1px solid #262A33!important}
+footer{border-top:1px solid #1C1F26}
+#tools .cvl .mono{color:#5B6472}
