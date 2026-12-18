@@ -56,7 +56,7 @@ document.addEventListener('click',e=>{
   document.getElementById('panel-doc').scrollTop=0}});
 (()=>{
  // 문서철: 대분류(이력서 / 프로젝트 / AI 활용) → 프로젝트는 프로젝트별 폴더 → 문서
- const FC={'이력서':'#4b5563','프로젝트':'#2b4fa8','AI 활용 경험':'#8a3fa8','학습 문서':'#5b6b3a','포트폴리오':'#96482f','언리얼프로젝트A':'#0e7490','MoreMustMush':'#7a4a8f','체스 랜덤 디펜스':'#1f4f7a','심비온':'#3f4fc9','SurvivalBreak':'#2f7d63','PoodTool':'#b9792b'};
+ const FC={'이력서':'#3a3a42','프로젝트':'#c2552c','AI 활용 경험':'#34343b','학습 문서':'#2c2c32','포트폴리오':'#3f3f47','언리얼프로젝트A':'#34343b','MoreMustMush':'#3f3f47','체스 랜덤 디펜스':'#2c2c32','심비온':'#3a3a42','SurvivalBreak':'#34343b','PoodTool':'#3f3f47'};
  const TOP=['이력서','통합 경험 문서','포트폴리오','학습 문서','AI 활용 경험'], grp=d=>TOP.includes(d.folder)?d.folder:'프로젝트';
  const tops=['프로젝트','포트폴리오','학습 문서','AI 활용 경험'].filter(n=>DOCS.some(d=>grp(d)===n));
  const LOOSE=DOCS.map((rd,ri)=>rd.folder==='이력서'?`<button type="button" class="dcard loose" data-doc="${ri}"><span class="dtype r">${rd.type}</span><h3>${rd.title}</h3><p>${rd.sum}</p><span class="dmeta"><span>${rd.date}</span><span>읽기 →</span></span></button>`:'').join('');
