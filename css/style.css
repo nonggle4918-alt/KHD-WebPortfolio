@@ -734,11 +734,11 @@ footer{border-top:1px solid #1C1F26}
 
 /* 히어로 v2: 소개문 박스 대신 왼쪽 그라데이션, 소개 영역 폭 축소, 역할 태그는 프로젝트 정보 위로 */
 .htxt .hchips{display:none}
-.finfo .hchips{justify-content:flex-end;margin-bottom:8px}
+.finfo .hchips{justify-content:flex-end;margin:8px 0 6px}
 .finfo .hchips span{text-shadow:none}
 @media (min-width:1101px){
   .feat .htxt{max-width:500px;padding:0 48px}
-  .fshade{background:linear-gradient(90deg,rgba(15,17,21,.92) 0,rgba(15,17,21,.78) 26%,rgba(15,17,21,.3) 46%,transparent 60%),radial-gradient(55% 75% at 100% 100%,rgba(15,17,21,.8),transparent 75%)}
+  .fshade{background:linear-gradient(90deg,rgba(15,17,21,.94) 0,rgba(15,17,21,.9) 40%,rgba(15,17,21,.7) 50%,rgba(15,17,21,.25) 62%,transparent 72%),radial-gradient(55% 75% at 100% 100%,rgba(15,17,21,.8),transparent 75%)}
   .feat.vert .htxt{justify-content:flex-start;padding-top:44px}
   .feat.vert .finfo{left:48px;right:auto;align-items:flex-start;text-align:left;max-width:calc(100% - 460px)}
   .feat.vert .finfo .hchips{justify-content:flex-start}
