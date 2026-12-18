@@ -777,3 +777,9 @@ footer{border-top:1px solid #25211D}
 /* 밝은 섹션 배경: 프로젝트·문서 웜샌드, 간단 이력서 진한 모래 */
 #latest,#tools,#docs{--bg:#ECE7DF;--bg-2:#E2DCD1;--tile:#F7F4EF;--tile-2:#F0ECE5;--line:#D6CEC2;--muted:#434956;--accent:#7E4A0F;--accent-fill:#7E4A0F}
 #latest::before,#tools::before,#docs::before{background:#ECE7DF!important}#tools{--bg:#DDD4C5;--bg-2:#D3C9B8;--tile:#ECE6DC;--tile-2:#E4DCCF;--line:#C9BEAB;--muted:#3E3A33;--accent:#6E400C;--accent-fill:#6E400C}#tools::before{background:#DDD4C5!important}
+/* 상단 메뉴: 모래색 캡슐 */
+header{background:rgba(22,20,18,.9)!important;border-bottom:1px solid rgba(236,231,223,.06)!important}
+header nav.links{background:#ECE7DF!important;border-color:#ECE7DF!important}
+header nav.links a{color:#3B352E!important;font-weight:600}
+header nav.links a:hover{color:#1B1814!important;background:rgba(27,24,20,.06);border-radius:999px}
+header .logo img{box-shadow:0 0 0 2px #161412,0 0 0 3px #D6CEC2}
