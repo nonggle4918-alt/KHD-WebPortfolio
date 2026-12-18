@@ -748,3 +748,10 @@ footer{border-top:1px solid #1C1F26}
 .hkey{display:flex;align-items:baseline;gap:4px;font-size:15px;font-weight:700;color:var(--accent);word-break:keep-all}.hkey:empty{display:none}.htxt .hlab{flex:none;width:32px}
 .htxt .hlab{font-style:normal;font-size:13px;font-weight:700;color:#A9B0BC}
 @media (min-width:1101px){.feat.vert .htxt{padding-top:32px;gap:14px}.feat.vert .htxt h1{font-size:clamp(40px,4.6vw,64px)}.feat.vert .finfo{bottom:76px}}
+.hlog{font-size:clamp(15px,1.4vw,18px);font-weight:800;color:var(--accent);letter-spacing:.02em;margin-bottom:-12px}
+/* 모바일: 프로젝트 기간·제목을 미디어 오른쪽 아래에 고정 */
+@media (max-width:960px){
+ .finfo,.feat.vert .finfo{position:relative!important;height:0;min-height:0;padding:0 16px!important;margin:0!important;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end!important;text-align:right!important;transform:translateY(-14px);z-index:3;text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 12px rgba(0,0,0,.85);overflow:visible}
+ .finfo b{font-size:22px}
+ .fmedia::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,rgba(15,17,21,.85),transparent);pointer-events:none;z-index:1}
+}
