@@ -745,3 +745,6 @@ footer{border-top:1px solid #1C1F26}
   .feat.vert .finfo .hchips{justify-content:flex-start}
 }
 @media (max-width:1100px){.finfo .hchips{justify-content:flex-start}}
+.hkey{display:flex;align-items:baseline;gap:4px;font-size:15px;font-weight:700;color:var(--accent);word-break:keep-all}.hkey:empty{display:none}.htxt .hlab{flex:none;width:32px}
+.htxt .hlab{font-style:normal;font-size:13px;font-weight:700;color:#A9B0BC}
+@media (min-width:1101px){.feat.vert .htxt{padding-top:32px;gap:14px}.feat.vert .htxt h1{font-size:clamp(40px,4.6vw,64px)}.feat.vert .finfo{bottom:76px}}
