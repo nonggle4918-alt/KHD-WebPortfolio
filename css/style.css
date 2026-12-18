@@ -783,3 +783,8 @@ header nav.links{background:#ECE7DF!important;border-color:#ECE7DF!important}
 header nav.links a{color:#3B352E!important;font-weight:600}
 header nav.links a:hover{color:#1B1814!important;background:rgba(27,24,20,.06);border-radius:999px}
 header .logo img{box-shadow:0 0 0 2px #161412,0 0 0 3px #D6CEC2}
+/* 색 온도 정리: 게임 막대 따뜻한 회색, 이력서 카드 크림, 닫기 버튼 포커스 한 겹 */
+#games .pbar .d,#games .plegend .d{background:#4A443C!important}
+#docs .dcard.loose{background:#F3EEE6!important;border-color:#DDD4C5!important}
+.cs-panel .pill:focus-visible,.cs-panel .pill:focus{outline:2px solid var(--accent);outline-offset:2px;box-shadow:none}
+#docs .dcard::after{background:linear-gradient(225deg,transparent 50%,#DDD4C5 50%)}
