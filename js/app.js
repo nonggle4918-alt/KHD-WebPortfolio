@@ -107,7 +107,7 @@ const cls={orb:'orb',cube:'cube',cone:'cone'};
   $('finfo').innerHTML=`<span class="mono">${x.p}</span><b>${x.t}</b>
    <span class="fbtns">${x.yt?`<a class="pill" href="${x.yt}" target="_blank" rel="noopener">▶ 플레이 영상 ↗</a>`:''}</span>`;
   $('hkey').innerHTML=x.key?`<i class="hlab">성과</i><span>${x.key}</span>`:'';$('hchips').innerHTML='<i class="hlab">작업</i>'+(x.role||'').replace(/\s*\(([^)]*)\)/,', $1').split(/,\s*/).map(r=>`<span>${r}</span>`).join('');
-  $('fmedia').classList.remove('in');void $('fmedia').offsetWidth;$('fmedia').classList.add('in');
+  {const v=$('fmedia').querySelector('video.vph');if(v&&x.t==='MoreMustMush / Mobile'){v.defaultPlaybackRate=v.playbackRate=.5;v.addEventListener('loadedmetadata',()=>{v.playbackRate=.5})}}$('fmedia').classList.remove('in');void $('fmedia').offsetWidth;$('fmedia').classList.add('in');
   st.querySelector('.prev .pimg').style.background=bg(L[(cur-1+N)%N]);st.querySelector('.next .pimg').style.background=bg(L[(cur+1)%N]);st.querySelector('.prev').dataset.t=L[(cur-1+N)%N].t;st.querySelector('.next').dataset.t=L[(cur+1)%N].t;
   [...tl.children].forEach((d,k)=>d.setAttribute('aria-selected',k===cur));
   const v=$('fmedia').querySelector('video[data-hl]');if(v){const[a,b2]=v.dataset.hl.split(',').map(Number);v.addEventListener('timeupdate',()=>{if(v.currentTime>=b2||v.currentTime<a-0.5)v.currentTime=a})}}
