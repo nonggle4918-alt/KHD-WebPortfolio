@@ -774,3 +774,6 @@ footer{border-top:1px solid #1C1F26}
  .finfo,.feat.vert .finfo{bottom:78px!important}
  .feat.vert .fmedia .vph{top:18px!important;height:calc(100% - 190px)!important}
 }
+/* 밝은 섹션 배경: 프로젝트·문서 웜샌드, 간단 이력서 진한 모래 */
+#latest,#tools,#docs{--bg:#E4DED4;--bg-2:#D9D2C6;--tile:#F2EEE7;--tile-2:#EAE5DC;--line:#CCC3B5;--muted:#434956;--accent:#7E4A0F;--accent-fill:#7E4A0F}
+#latest::before,#tools::before,#docs::before{background:#E4DED4!important}#tools{--bg:#D3C8B6;--bg-2:#C9BDA9;--tile:#E6DED1;--tile-2:#DDD3C3;--line:#BFB29D;--muted:#3E3A33;--accent:#6E400C;--accent-fill:#6E400C}#tools::before{background:#D3C8B6!important}
