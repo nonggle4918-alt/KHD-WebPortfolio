@@ -789,3 +789,7 @@ header .logo img{box-shadow:0 0 0 2px #161412,0 0 0 3px #D6CEC2}
 .cs-panel .pill:focus-visible,.cs-panel .pill:focus{outline:2px solid var(--accent);outline-offset:2px;box-shadow:none}
 #docs .dcard::after{background:linear-gradient(225deg,transparent 50%,#DDD4C5 50%)}
 @media (max-width:960px){.hero3{padding-bottom:28px}}
+/* 로그라인 위계: 본문과 구분되는 태그라인 */
+.hlog{display:inline-flex;align-items:center;gap:12px;font-size:clamp(20px,1.9vw,26px)!important;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--accent);margin-bottom:-6px!important}
+.hlog::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px;flex:none}
+@media (max-width:960px){.hlog{font-size:19px!important}}
