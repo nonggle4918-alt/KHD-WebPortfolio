@@ -810,3 +810,4 @@ header .logo img{box-shadow:0 0 0 2px #161412,0 0 0 3px #D6CEC2}
 @media (max-width:700px){.rcover{padding:24px 20px}.rcover h3{font-size:18px}.rcover p{font-size:15px}.ract{justify-content:flex-start}}
 .ract .pill.blue{color:#fff;background:#6E400C}.ract .pill{height:40px;font-size:14px}
 #tools .tools2{margin-top:0!important}
+.cs-top .itch-link{margin-left:auto;margin-right:8px}
