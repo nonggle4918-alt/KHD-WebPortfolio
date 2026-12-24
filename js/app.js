@@ -1,15 +1,18 @@
 let lastFocus=null;
-function openCS(k){const p=document.getElementById('panel-'+k);if(!p)return;if(!document.querySelector('.cs-panel:not([hidden])'))lastFocus=document.activeElement;p.hidden=false;p.scrollTop=0;document.body.style.overflow='hidden';p.querySelector('[data-close]').focus()}
+function openCS(k){const p=document.getElementById('panel-'+k);if(!p)return;if(!document.querySelector('.cs-panel:not([hidden])'))lastFocus=document.activeElement;if(p.hidden)history.pushState({cs:k},'');p.hidden=false;p.scrollTop=0;p.querySelectorAll('.tw,pre').forEach(x=>{if(x.scrollWidth>x.clientWidth)x.tabIndex=0});document.body.style.overflow='hidden';p.querySelector('[data-close]').focus()}
 // 열린 패널 중 맨 위(z-index가 큰 것)
 const topCS=()=>[...document.querySelectorAll('.cs-panel:not([hidden])')].sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0))[0];
-function closeCS(p){p=p||topCS();if(p){p.hidden=true;p.querySelectorAll('video').forEach(v=>v.pause())}if(!document.querySelector('.cs-panel:not([hidden])')){document.body.style.overflow='';lastFocus?.focus()}}
+// 휴대폰 뒤로 버튼으로도 창 닫기: 열 때 기록 추가, 버튼으로 닫으면 그 기록 회수
+let backSkip=0;
+addEventListener('popstate',()=>{if(backSkip){backSkip--;return}if(topCS())closeCS(null,true)});
+function closeCS(p,byBack){p=p||topCS();if(p){if(!byBack&&history.state?.cs){backSkip++;history.back()}p.hidden=true;p.querySelectorAll('video').forEach(v=>v.pause())}if(!document.querySelector('.cs-panel:not([hidden])')){document.body.style.overflow='';lastFocus?.focus()}}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-cs]');if(o){openCS(o.dataset.cs);return}const pd=e.target.closest('[data-pdoc]');if(pd){openDocIdx(+pd.dataset.pdoc);return}
  if(e.target.closest('[data-close]')){closeCS(e.target.closest('.cs-panel'));return}
  const a=e.target.closest('[data-anchor]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCS();
  // 열린 창 안에서만 Tab 이동
  if(e.key!=='Tab')return;const m=document.querySelector('.cmodal:not([hidden])')||topCS();if(!m)return;
- const f=[...m.querySelectorAll('a[href],button,video[controls]')].filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],c=document.activeElement;
+ const f=[...m.querySelectorAll('a[href],button,video[controls],[tabindex="0"]')].filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],c=document.activeElement;
  if(!m.contains(c)||c===(e.shiftKey?a:z)){e.preventDefault();(e.shiftKey?z:a).focus()}});
 const EMAIL='gusejr2845@naver.com', PHONE='010-5594-2845';
 document.getElementById('mail').textContent=EMAIL;
