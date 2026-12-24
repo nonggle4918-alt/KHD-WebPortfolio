@@ -772,3 +772,11 @@ header .logo img{box-shadow:0 0 0 2px #161412,0 0 0 3px #D6CEC2}
 .cs-top .pill{flex:none;white-space:nowrap}.cs-top .mono{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:12px}
 .cs li,.cs dd,.trole,.tkey,.cvl span{word-break:keep-all;overflow-wrap:break-word}
 @media (max-width:760px){.facts>div:last-child:nth-child(odd){grid-column:1/-1}.cs-top .pill{padding:0 14px;font-size:13px}}
+/* 프로젝트 카드: 높이를 늘리고 위쪽 이미지를 밝게 */
+@media (min-width:861px){.latest{grid-auto-rows:200px}}
+@media (min-width:861px) and (min-height:770px){.latest{grid-auto-rows:216px}}
+.thumb:not(.big):not(.pfold)::after{background:linear-gradient(rgba(12,14,20,.05) 0,rgba(12,14,20,.3) 16%,rgba(12,14,20,.86) 32%,rgba(12,14,20,.96) 56%)}
+.thumb:not(.big) .ttxt .mono{letter-spacing:0;white-space:nowrap;color:#D6CFC4}
+/* 히어로: 작업 태그 줄바꿈 정렬, 플레이 영상 버튼이 있는 슬라이드의 휴대폰 겹침 방지 */
+.htxt .hchips{position:relative;padding-left:36px}.htxt .hchips .hlab{position:absolute;left:0;top:5px;margin:0}
+@media (min-width:1101px){.htxt .hchips{margin-right:-72px}.feat.vert:has(.fbtns .pill) .fmedia .vph{height:calc(100% - 232px)!important}}
