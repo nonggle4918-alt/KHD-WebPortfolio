@@ -1,15 +1,3 @@
-(()=>{const hd=document.querySelector('header'),secs=[...document.querySelectorAll('[data-guide]')];let busy=0;
- const tops=()=>secs.map((s,i)=>i?Math.round(s.getBoundingClientRect().top+scrollY-hd.offsetHeight):0);
- const go=y=>{busy=1;scrollTo({top:y,behavior:'smooth'});setTimeout(()=>busy=0,700)};
- addEventListener('wheel',e=>{if(document.body.style.overflow==='hidden'||e.ctrlKey||e.target.closest('.cs-panel,[role=dialog],.finline'))return;
-  if(busy){e.preventDefault();return}
-  const T=tops(),y=scrollY,c=T.findLastIndex(t=>t<=y+4),vh=innerHeight-hd.offsetHeight;
-  if(e.deltaY>0){const n=T[c+1];if(n!=null&&n-y<=vh){e.preventDefault();go(n)}}
-  else if(e.deltaY<0&&y>4){const t=T[c];if(y-t<4){if(c>0){e.preventDefault();go(T[c-1])}}else if(y-t<=vh){e.preventDefault();go(t)}}
- },{passive:false});
- // ponytail: 휠만 단계 스냅, 화면보다 긴 섹션은 내부 자유 스크롤 후 다음 단계로
-})();
-
 document.querySelectorAll("[data-asset]").forEach(e=>{e.src=ASSET[e.dataset.asset]});
 
 // 스크롤 등장: 섹션 머리, 카드, 이력서 줄, 문서철을 화면에 들어올 때 순차 표시

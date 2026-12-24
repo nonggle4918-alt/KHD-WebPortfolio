@@ -1,12 +1,14 @@
 let lastFocus=null;
 function openCS(k){const p=document.getElementById('panel-'+k);if(!p)return;if(!document.querySelector('.cs-panel:not([hidden])'))lastFocus=document.activeElement;p.hidden=false;p.scrollTop=0;document.body.style.overflow='hidden';p.querySelector('[data-close]').focus()}
-function closeCS(p){(p?[p]:[...document.querySelectorAll('.cs-panel:not([hidden])')].slice(-1)).forEach(x=>x.hidden=true);if(!document.querySelector('.cs-panel:not([hidden])')){document.body.style.overflow='';lastFocus?.focus()}}
+// 열린 패널 중 맨 위(z-index가 큰 것)
+const topCS=()=>[...document.querySelectorAll('.cs-panel:not([hidden])')].sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0))[0];
+function closeCS(p){p=p||topCS();if(p){p.hidden=true;p.querySelectorAll('video').forEach(v=>v.pause())}if(!document.querySelector('.cs-panel:not([hidden])')){document.body.style.overflow='';lastFocus?.focus()}}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-cs]');if(o){openCS(o.dataset.cs);return}const pd=e.target.closest('[data-pdoc]');if(pd){openDocIdx(+pd.dataset.pdoc);return}
  if(e.target.closest('[data-close]')){closeCS(e.target.closest('.cs-panel'));return}
  const a=e.target.closest('[data-anchor]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCS();
  // 열린 창 안에서만 Tab 이동
- if(e.key!=='Tab')return;const m=document.querySelector('.cmodal:not([hidden])')||[...document.querySelectorAll('.cs-panel:not([hidden])')].sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0))[0];if(!m)return;
+ if(e.key!=='Tab')return;const m=document.querySelector('.cmodal:not([hidden])')||topCS();if(!m)return;
  const f=[...m.querySelectorAll('a[href],button,video[controls]')].filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],c=document.activeElement;
  if(!m.contains(c)||c===(e.shiftKey?a:z)){e.preventDefault();(e.shiftKey?z:a).focus()}});
 const EMAIL='gusejr2845@naver.com', PHONE='010-5594-2845';
@@ -119,6 +121,9 @@ const badge=x=>`<span class="tbadge">${[x.eng,x.pc&&'pc',x.mob&&'android'].filte
  <div class="ttxt"><span class="mono">${x.p}</span><h3>${x.t}</h3>${i?'':`<p>${x.d}</p>`}<span class="trole">${x.role}</span><em class="tkey">${x.key}</em></div></${x.cs?'button':'div'}>`,M=P.filter(x=>!x.sub),S=P.filter(x=>x.sub),g=document.getElementById('latestGrid');
 g.innerHTML=M.map(card).join('')+(S.length?`<button type="button" class="thumb pfold" aria-expanded="false"><span class="ptab" aria-hidden="true"></span><b class="pplus" aria-hidden="true">+</b><span class="ttxt"><span class="mono">세부 프로젝트 ${S.length}</span><h3>${S.map(x=>x.t).join(' / ')}</h3></span></button>`:'')+S.map((x,k)=>card(x,k+1)).join('');
 g.querySelector('.pfold')?.addEventListener('click',e=>{const b=e.currentTarget,o=g.classList.toggle('showsub');b.setAttribute('aria-expanded',o);b.querySelector('.pplus').textContent=o?'−':'+';if(o)g.querySelector('.subp')?.scrollIntoView({behavior:'smooth',block:'nearest'})});})();
+
+// 상세 패널의 문서 버튼: 제목으로 문서 번호 연결
+document.querySelectorAll("[data-pdoc-title]").forEach(b=>{b.dataset.pdoc=DOCS.findIndex(d=>d.title===b.dataset.pdocTitle)});
 
 // itch.io 플레이 링크
 P.forEach(x=>{if(!x.itch)return;const p=document.getElementById('panel-'+x.cs);const c=p&&p.querySelector('.cs-top [data-close]');if(c&&!p.querySelector('.itch-link'))c.insertAdjacentHTML('beforebegin',`<a class="pill itch-link" href="${x.itch}" target="_blank" rel="noopener">itch.io에서 플레이 ↗</a>`)});
