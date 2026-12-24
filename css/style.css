@@ -780,3 +780,14 @@ header .logo img{box-shadow:0 0 0 2px #161412,0 0 0 3px #D6CEC2}
 /* 히어로: 작업 태그 줄바꿈 정렬, 플레이 영상 버튼이 있는 슬라이드의 휴대폰 겹침 방지 */
 .htxt .hchips{position:relative;padding-left:36px}.htxt .hchips .hlab{position:absolute;left:0;top:5px;margin:0}
 @media (min-width:1101px){.htxt .hchips{margin-right:-72px}.feat.vert:has(.fbtns .pill) .fmedia .vph{height:calc(100% - 232px)!important}}
+/* 히어로 직무명 */
+.htxt h1 .hrole{display:inline-block;font-size:.36em;font-weight:700;letter-spacing:0;color:#D6CFC4;margin-left:.3em;white-space:nowrap}
+/* 좁은 휴대폰(360px) 정리 */
+@media (max-width:420px){
+ .htxt p{font-size:15px}
+ .clist>div{grid-template-columns:minmax(0,1fr)!important;flex-direction:column;align-items:stretch;gap:4px}
+ .clist dd{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+ .clist dd a{white-space:nowrap}
+ .fmeta{font-family:var(--font)}
+ .fword{font-size:10.8vw}
+}
