@@ -44,6 +44,5 @@ const ASSET={
   "docs/woo-06.jpg": "assets/docs/woo-06.jpg",
   "docs/woo-13.jpg": "assets/docs/woo-13.jpg",
   "docs/woo-21.jpg": "assets/docs/woo-21.jpg",
-  "docs/woo-25.jpg": "assets/docs/woo-25.jpg",
-  "docs/resume.png": "assets/docs/resume.png"
+  "docs/woo-25.jpg": "assets/docs/woo-25.jpg"
 };

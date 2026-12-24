@@ -4,11 +4,11 @@ function closeCS(p){(p?[p]:[...document.querySelectorAll('.cs-panel:not([hidden]
 document.addEventListener('click',e=>{const o=e.target.closest('[data-cs]');if(o){openCS(o.dataset.cs);return}const pd=e.target.closest('[data-pdoc]');if(pd){openDocIdx(+pd.dataset.pdoc);return}
  if(e.target.closest('[data-close]')){closeCS(e.target.closest('.cs-panel'));return}
  const a=e.target.closest('[data-anchor]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCS()});
-document.querySelectorAll('.ptabs [role=tab]').forEach(t=>t.addEventListener('click',()=>{
-  document.querySelectorAll('.ptabs [role=tab]').forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
-  if(t.id!=='tab-video')document.querySelector('#pv-video video')?.pause();
-}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCS();
+ // 열린 창 안에서만 Tab 이동
+ if(e.key!=='Tab')return;const m=document.querySelector('.cmodal:not([hidden])')||[...document.querySelectorAll('.cs-panel:not([hidden])')].sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0))[0];if(!m)return;
+ const f=[...m.querySelectorAll('a[href],button,video[controls]')].filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],c=document.activeElement;
+ if(!m.contains(c)||c===(e.shiftKey?a:z)){e.preventDefault();(e.shiftKey?z:a).focus()}});
 const EMAIL='gusejr2845@naver.com', PHONE='010-5594-2845';
 document.getElementById('mail').textContent=EMAIL;
 (()=>{const m=document.getElementById('contactModal');let back=null;
@@ -20,11 +20,6 @@ document.getElementById('mail').textContent=EMAIL;
 })();
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
 document.querySelectorAll('[data-copy],a[href="#contact"].pill:not(.blue)').forEach(b=>b.addEventListener('click',e=>{if(b.getAttribute('href')==='#contact')e.preventDefault();navigator.clipboard?.writeText(EMAIL).then(()=>toast('이메일을 복사했습니다'),()=>toast(EMAIL))}));
-
-// 보드
-
-
-
 
 // 프로젝트는 항상 최신순 (기간 시작일 내림차순)
 P.sort((a,b)=>b.p.localeCompare(a.p));
@@ -83,10 +78,7 @@ document.addEventListener('click',e=>{
   if(b.classList.contains('on')){closeF();return}
   box.querySelectorAll(':scope>.folder').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});
   showTop(b.dataset.folder);box.classList.add('open')});
- grid.addEventListener('click',e=>{const c=e.target.closest('[data-doc]');if(!c)return;const d=DOCS[+c.dataset.doc];
-  document.getElementById('docTop').textContent=d.folder+' / '+d.type;
-  document.getElementById('docBody').innerHTML=`<span class="mono" style="color:var(--muted)">${d.folder} / ${d.type} / ${d.date}</span><h1>${d.title}</h1>${d.body.replace(/docs\/[\w.-]+/g,m=>ASSET[m]||m)}`;
-  openCS('doc')});
+ grid.addEventListener('click',e=>{const c=e.target.closest('[data-doc]');if(!c)return;openDocIdx(+c.dataset.doc)});
 })();
 
 
