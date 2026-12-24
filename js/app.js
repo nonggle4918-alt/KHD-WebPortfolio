@@ -127,3 +127,6 @@ const badge=x=>`<span class="tbadge">${[x.eng,x.pc&&'pc',x.mob&&'android'].filte
  <div class="ttxt"><span class="mono">${x.p}</span><h3>${x.t}</h3>${i?'':`<p>${x.d}</p>`}<span class="trole">${x.role}</span><em class="tkey">${x.key}</em></div></${x.cs?'button':'div'}>`,M=P.filter(x=>!x.sub),S=P.filter(x=>x.sub),g=document.getElementById('latestGrid');
 g.innerHTML=M.map(card).join('')+(S.length?`<button type="button" class="thumb pfold" aria-expanded="false"><span class="ptab" aria-hidden="true"></span><b class="pplus" aria-hidden="true">+</b><span class="ttxt"><span class="mono">세부 프로젝트 ${S.length}</span><h3>${S.map(x=>x.t).join(' / ')}</h3></span></button>`:'')+S.map((x,k)=>card(x,k+1)).join('');
 g.querySelector('.pfold')?.addEventListener('click',e=>{const b=e.currentTarget,o=g.classList.toggle('showsub');b.setAttribute('aria-expanded',o);b.querySelector('.pplus').textContent=o?'−':'+';if(o)g.querySelector('.subp')?.scrollIntoView({behavior:'smooth',block:'nearest'})});})();
+
+// itch.io 플레이 링크
+P.forEach(x=>{if(!x.itch)return;const p=document.getElementById('panel-'+x.cs);const c=p&&p.querySelector('.cs-top [data-close]');if(c&&!p.querySelector('.itch-link'))c.insertAdjacentHTML('beforebegin',`<a class="pill itch-link" href="${x.itch}" target="_blank" rel="noopener">itch.io에서 플레이 ↗</a>`)});
