@@ -44,7 +44,7 @@
    <div class="fmedia" id="fmedia"></div><div class="fshade" aria-hidden="true"></div>
    <div class="htxt">
     <span class="hlog">프로젝트의 기둥</span>
-    <h1><em>김현덕</em></h1>
+    <h1><em>김현덕</em> <span class="hrole">게임 기획자</span></h1>
     <p>플레이 테스트로 기획을 검증합니다.<br>Steam 279개 게임, 9,100시간 플레이.</p>
     <div class="hkey" id="hkey"></div>
     <div class="hchips" id="hchips"></div>
@@ -124,7 +124,7 @@
 <section class="w sec" id="games" data-guide="games">
   <div class="head" data-n="04"><span class="eyebrow mono">04 / PLAY HISTORY</span><h2>게임 경험</h2><p>Steam 게임 279개 보유, 9,128시간 플레이 (2026.12.25 기준)</p></div>
   <div class="pstats">
- <dl class="pnum"><div><dt>Steam 라이브러리</dt><dd>279<small>개</small></dd></div><div><dt>총 플레이</dt><dd>9,128<small>시간</small></dd></div><div><dt>엔딩률</dt><dd>45<small>%</small></dd></div></dl>
+ <dl class="pnum"><div><dt>Steam 라이브러리</dt><dd>279<small>개</small></dd></div><div><dt>총 플레이</dt><dd>9,128<small>시간</small></dd></div></dl>
  <div class="pbar" role="img" aria-label="총 플레이 시간 9,128시간 중 토탈 워: 워해머 3 1,111시간, Limbus Company 817시간, 소울라이크 5종 310시간, 그 밖의 게임 6,890시간">
   <i style="flex:1111" class="a"></i><i style="flex:817" class="b"></i><i style="flex:310" class="c"></i><i style="flex:6890" class="d"></i>
  </div>
@@ -135,7 +135,7 @@
 
 <section class="w sec" id="contact" data-guide="contact">
  <div class="contact2">
-  <div class="head" data-n="05" style="text-align:left;align-items:flex-start"><span class="eyebrow mono">05 / CONTACT</span><h2>함께 만들 게임을 기다립니다</h2><p>궁금한 점이 있으면 편하게 연락해 주세요.</p></div>
+  <div class="head" data-n="05" style="text-align:left;align-items:flex-start"><span class="eyebrow mono">05 / CONTACT</span><h2>연락처</h2><p>이메일, 전화로 연락할 수 있습니다.</p></div>
   <div class="cta">
     <button class="blue" type="button" data-contact>연락하기<small id="mail"></small></button>
     <a href="https://www.notion.so/331adb65209280dbae1cd11ee60d4cf2" target="_blank" rel="noopener">노션 포트폴리오<small>새 탭에서 열기</small></a>
@@ -184,6 +184,21 @@
 <h2 id="sb-retro">회고</h2>
 <p>설계와 실제 플레이 경험의 차이를 테스트로 확인하며 로그라이크 구조 설계 경험 축적, 프로그래머와 협업해 밸런스를 개선하며 문제 해결 역량 강화</p>
 <p><a class="pill" href="https://www.notion.so/331adb652092802394c2f5daec9341a3" target="_blank" rel="noopener">노션 원문 (플레이 영상, 스크린샷) ↗</a></p>
+</article></div></div>
+<div class="cs-panel" id="panel-mmm" role="dialog" aria-modal="true" aria-label="MoreMustMush 케이스 스터디" hidden>
+<div class="cs-top"><div class="w"><span class="mono" style="color:var(--muted)">CASE STUDY / MoreMustMush</span><button class="pill" data-close>닫기 ✕</button></div></div>
+<div class="w cs-body"><nav class="toc" aria-label="목차"><a href="#mmm-result" data-anchor>결과</a><a href="#mmm-over" data-anchor>개요</a><a href="#mmm-ep1" data-anchor>보스 병목</a><a href="#mmm-ep2" data-anchor>로그 정제</a><a href="#mmm-ep3" data-anchor>Excel DB</a></nav><article class="cs" id="cs-mmm">
+<span class="mono" style="color:var(--muted)">2026.09 - 2026.11 / 5명, 기획 5</span>
+<h1>MoreMustMush</h1>
+<p>수확기를 튕겨 버섯을 부수고 강화하는 핀볼 인크리멘탈, itch.io 웹과 exe로 출시</p>
+<div class="result" id="mmm-result"><span class="mono">RESULT</span><ul><li>유저 300명 이상에게서 <strong>로그 1만 2천여 건</strong> 수집</li><li>첫 보스를 10스테이지에서 14스테이지로 옮긴 뒤 <strong>클리어율 31%(51명 중 16명) → 100%(11명 중 11명)</strong>, 변경 후 표본이 작아 참고용</li><li>업그레이드 데이터를 <strong>Excel 게임 DB</strong>로 설계해 Unity에 연동</li></ul></div>
+<video data-asset="vid/mmm_web.mp4" controls muted playsinline preload="none" poster="assets/video/vid_mmm_web.jpg" style="width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#000" aria-label="MoreMustMush 플레이 영상"></video>
+<h2 id="mmm-over">개요</h2><dl class="facts"><div><dt>장르</dt><dd>캐주얼 인크리멘탈</dd></div><div><dt>플랫폼</dt><dd>PC 웹, exe</dd></div><div><dt>팀</dt><dd>5명 / 기획 5</dd></div><div><dt>기간</dt><dd>2026.09 - 2026.11</dd></div><div><dt>담당</dt><dd>시스템, 데이터 기획, 구현</dd></div><div><dt>데이터</dt><dd>Excel DB 연동, 로그 수집</dd></div><div><dt>세션 목표</dt><dd>10분 이내</dd></div><div><dt>엔딩 목표</dt><dd>약 2시간 (초안)</dd></div></dl>
+<p><button type="button" class="pill blue" data-pdoc-title="MoreMustMush 프로젝트 정리">프로젝트 정리 문서 읽기 →</button></p>
+<h2 id="mmm-ep1">경험 1 / 첫 보스 병목 확인과 수정</h2><h3>상황</h3><ul><li>출시 후 스테이지 종료 로그 집계, 첫 보스(10스테이지)에 도전한 51명 중 <strong>16명만 클리어(31%)</strong></li><li>튜토리얼 4단계 이탈과 후반 보스 실패율도 함께 확인</li></ul><h3>과제</h3><ul><li>성장 목표가 되는 보스는 유지하면서 첫 보스에서 막히는 구간 완화</li><li>보스 실패가 일반 스테이지보다 이득이 되지 않는 구조 유지 (실패 시 스테이지 골드 -20%)</li></ul><h3>행동</h3><ul><li>스테이지 종료 로그를 별도 표(stage_end)로 분리해 도전 유저와 클리어 유저 집계</li><li>보스 등장 위치 변경: 10, 20, 30 → <strong>14, 24, 34스테이지</strong></li><li>변경 전후 빌드의 로그를 나눠 클리어율 비교</li></ul><h3>결과</h3><ul><li>첫 보스 클리어율 <strong>31%(16/51명) → 100%(11/11명)</strong></li><li>변경 후 표본이 11명이라 효과는 단정하지 않고 참고용으로 기록</li></ul><h3>배운 점</h3><ul><li>지표에는 표본 수를 함께 기록</li></ul>
+<h2 id="mmm-ep2">경험 2 / 왜곡된 로그 정제</h2><h3>상황</h3><ul><li>유저 평균 잔액이 1e25로 집계, 보스 위치가 10/20/30과 14/24/34로 섞임</li><li>크래시율 15%로 집계</li></ul><h3>행동</h3><ul><li>평균 잔액은 <strong>유저 1명(1e27)</strong>이 만든 값으로 확인해 분석에서 제외</li><li>버전 문자열을 올리지 않아 신구 빌드가 섞인 것을 확인, 플레이 시각과 첫 접속 버전으로 그룹 분리</li><li>크래시율에는 웹 탭 종료가 포함된 것을 확인해 과대 집계로 표시</li><li>개발자 모드의 로그 전송 차단</li></ul><h3>결과</h3><ul><li>재방문 조회 1회당 읽기 <strong>30만 행 → 약 1만 행</strong>, 무료 요금제 한도 안에서 운영</li></ul><h3>배운 점</h3><ul><li>튜토리얼 5단계 0명은 이탈이 아닌 로그 누락, 새 로그는 빌드 직후 수신 여부 확인</li><li>버전 문자열은 빌드마다 변경</li></ul>
+<p><button type="button" class="pill" data-pdoc-title="Cloudflare 로그 서버 연결">로그 서버 문서 읽기 →</button></p>
+<h2 id="mmm-ep3">경험 3 / Excel 게임 DB 설계</h2><h3>과제</h3><ul><li>업그레이드 3개 트리(재화, 스킬, 수치)와 수확기 4종의 데이터를 직접 편집할 수 있는 구조로 관리</li></ul><h3>행동</h3><ul><li>MMM_DB.xlsx 설계, <strong>ID 앞자리 규칙</strong>으로 종류 구분 (1nnn 공격, 2nnn 스킬, 3nnn 재화)</li><li>수확기 4종(기본, 골드, 데미지, 치명타)에 장단점을 나눠 빌드 방향 분리</li></ul><h3>결과</h3><ul><li>Excel에서 편집한 데이터를 Unity에 연동</li></ul>
 </article></div></div>
 <div class="cs-panel" id="panel-sy" role="dialog" aria-modal="true" aria-label="심비온 케이스 스터디" hidden>
 <div class="cs-top"><div class="w"><span class="mono" style="color:var(--muted)">CASE STUDY / 심비온</span><button class="pill" data-close>닫기 ✕</button></div></div>
