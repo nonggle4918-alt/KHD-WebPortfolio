@@ -14,7 +14,7 @@ html = read('index.html')
 # CSS·JS 파일 내용을 태그 안에 그대로 넣는다 (</script> 문자열이 끊기지 않게 처리)
 html = re.sub(r'<link rel="stylesheet" href="(css/[^"]+)">',
               lambda m: '<style>\n' + read(m.group(1)) + '\n</style>', html)
-html = re.sub(r'<script src="(js/[^"]+)"></script>',
+html = re.sub(r'<script src="(js/[^"]+)"(?: defer)?></script>',
               lambda m: '<script>\n' + read(m.group(1)).replace('</script', '<\\/script') + '\n</script>', html)
 
 # assets/ 경로를 data URI로 바꾼다. 실제 있는 파일만 바꾸고, 없는 경로는 경고한다.
