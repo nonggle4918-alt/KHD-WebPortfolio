@@ -791,3 +791,13 @@ header .logo img{box-shadow:0 0 0 2px #161412,0 0 0 3px #D6CEC2}
  .fmeta{font-family:var(--font)}
  .fword{font-size:10.8vw}
 }
+/* 검수 반영: 플레이 테스트 표 대비, 표·코드·구분선, 터치 영역 */
+.cs .flow{background:var(--tile)}
+.cs pre code{font-size:13px}
+.cs hr{width:100%;border:0;border-top:1px solid var(--line);margin:32px 0}
+body:has(.cmodal:not([hidden])){overflow:hidden}
+.thumb.big .ttxt .mono{color:#fff;text-shadow:0 1px 4px #000}
+.ccopy,.cx,.fbtns .pill{min-height:40px}.cx{min-width:40px}
+.nmore,.frow a{display:inline-block;padding-block:9px}
+@media (max-width:860px){.nav{justify-content:space-between}.cs .tw table{width:max-content;min-width:100%}.cs .tw :is(th,td){min-width:88px;max-width:240px}}
+@media (max-width:340px){.tl3 button{padding-inline:8px}.tl3 b{font-size:12px}.clist>div{padding-inline:12px}.clist dd a{font-size:14px}.rtabs [role=tab]{padding-inline:12px}}
