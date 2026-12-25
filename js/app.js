@@ -16,7 +16,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!closeContact)close
  const f=[...m.querySelectorAll('a[href],button,video[controls],[tabindex="0"]')].filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],c=document.activeElement;
  if(!m.contains(c)||c===(e.shiftKey?a:z)){e.preventDefault();(e.shiftKey?z:a).focus()}});
 const EMAIL='gusejr2845@naver.com', PHONE='010-5594-2845';
-document.getElementById('mail').textContent=EMAIL;
+document.getElementById('mail').innerHTML=EMAIL+'<br>'+PHONE;
 (()=>{const m=document.getElementById('contactModal');let back=null;
  const close=byBack=>{if(m.hidden)return;if(byBack!==true){backSkip++;history.back()}m.hidden=true;closeContact=null;back?.focus()};
  const open=()=>{back=document.activeElement;m.hidden=false;history.pushState({contact:1},'');closeContact=close;m.querySelector('[data-cclose]').focus()};
@@ -68,18 +68,17 @@ document.addEventListener('click',e=>{
   document.getElementById('panel-doc').scrollTop=0}});
 function buildFolders(){
  // 문서철: 대분류(이력서 / 프로젝트 / AI 활용) → 프로젝트는 프로젝트별 폴더 → 문서
- const FC={'프로젝트':'#7A3E00','전투 기획서':'#8A3B2A','학습 문서':'#5F5A22','AI 활용 경험':'#5A4636'};
  const TOP=['이력서','통합 경험 문서','전투 기획서','학습 문서','AI 활용 경험'], grp=d=>TOP.includes(d.folder)?d.folder:'프로젝트';
  const tops=['프로젝트','전투 기획서','학습 문서','AI 활용 경험'].filter(n=>DOCS.some(d=>grp(d)===n));
  const LOOSE=DOCS.map((rd,ri)=>rd.folder==='이력서'?`<button type="button" class="dcard loose" data-doc="${ri}"><span class="dtype r">${rd.type}</span><h3>${rd.title}</h3><p>${rd.sum}</p><span class="dmeta"><span>${rd.date}</span><span>읽기 →</span></span></button>`:'').join('');
 
  const subs=[...new Set(DOCS.filter(d=>grp(d)==='프로젝트').map(d=>d.folder))];
  const box=document.getElementById('folders');
- const fold=(n,ds,attr,meta,list)=>`<button type="button" class="folder" ${attr}="${n}" style="--fc:${FC[n]||FC['프로젝트']}" aria-label="${n} 문서철, ${meta.replace(/<.*?>/g,'')}">
-   ${ds.slice(0,3).map((t,k)=>`<span class="sheet" style="--k:${k}" aria-hidden="true"></span>`).join('')}
-   <span class="front"><b>${n}</b><span class="flist">${list.join(', ')}</span><span class="fmeta">${meta}</span></span></button>`;
+ const fold=(n,ds,attr,meta,list)=>`<button type="button" class="folder" ${attr}="${n}" aria-label="${n} 문서철, ${meta.replace(/<.*?>/g,'')}">
+   ${ds.slice(0,3).map((d,k,a)=>`<span class="sheet" style="--k:${k}" aria-hidden="true">${k===a.length-1?`<i>${ds[0].title}</i>`:''}</span>`).join('')}
+   <span class="front"><b>${n}</b><span class="flist">${list.join(', ')}</span><span class="fmeta"><span>${meta}</span><span>${[...new Set(ds.map(d=>d.type))].filter(t=>!n.startsWith(t)).join(', ')}</span></span></span></button>`;
  box.innerHTML=LOOSE+tops.map(n=>{const ds=DOCS.filter(d=>grp(d)===n);
-  return n==='프로젝트'?fold(n,ds,'data-folder',`<span class="fp">프로젝트 ${subs.length+2}개 / </span>문서 ${ds.length+DOCS.filter(d=>d.folder==='통합 경험 문서').length}개`,[...subs,'SurvivalBreak','PoodTool']):fold(n,ds,'data-folder',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join('')
+  return n==='프로젝트'?fold(n,[...DOCS.filter(d=>d.folder==='통합 경험 문서'),...ds],'data-folder',`<span class="fp">프로젝트 ${subs.length+2}개 / </span>문서 ${ds.length+DOCS.filter(d=>d.folder==='통합 경험 문서').length}개`,[...subs,'SurvivalBreak','PoodTool']):fold(n,ds,'data-folder',`문서 ${ds.length}개`,ds.map(d=>d.title))}).join('')
   +'<div class="finline" id="folderDocs"><div class="fhead"><button type="button" class="pill" id="folderBack">← 전체 문서철</button></div><div class="fgrid" id="folderGrid"></div></div>';
  const card=(d,i)=>`<button type="button" class="dcard" data-doc="${i}"><span class="dtype ${d.type==='AI 활용'?'a':'r'}">${d.type}</span><h3>${d.title}</h3><p>${d.sum}</p><span class="dmeta"><span>${d.date}</span><span>읽기 →</span></span></button>`;
  const grid=document.getElementById('folderGrid'),back=document.getElementById('folderBack');let sub=null;
@@ -135,15 +134,19 @@ const cls={orb:'orb',cube:'cube',cone:'cone'};
  new IntersectionObserver(([e])=>{vis=e.isIntersecting;const v=$('fmedia').querySelector('video');if(!v||stop||!ready)return;vis?v.play().catch(()=>{}):v.pause()}).observe(st);
 })();
 
-const ICO={unity:['Unity',`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg>`],unreal:['Unreal',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 7.5v6.2a3 3 0 0 0 6 0V7.5"/><path d="M15 16.5l1.8 1.2"/></svg>`],ios:['iOS',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg>`],pc:['PC',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>`],android:['Android(모바일)',`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 17.5a8 8 0 0 1 16 0z"/><path d="M7.2 9.6 5.6 7.2M16.8 9.6l1.6-2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="14.2" r="1" fill="#18181d"/><circle cx="15" cy="14.2" r="1" fill="#18181d"/></svg>`]};
-const badge=x=>`<span class="tbadge">${[x.eng,x.pc&&'pc',x.mob&&'android',x.ios&&'ios'].filter(Boolean).map(k=>`<i role="img" title="${ICO[k][0]}" aria-label="${ICO[k][0]}">${ICO[k][1]}</i>`).join('')}</span>`;
-(()=>{const card=(x,i)=>`<${x.cs?'button':'div'} class="thumb${i?'':' big'}${x.sub?' subp':''}" ${x.cs?`data-cs="${x.cs}" type="button" aria-label="${x.t} 상세 열기"`:''}>
- ${x.img?`<div class="img" data-bg="${`${x.bgc||'#000'} ${x.pos||'center'}/${x.fit||'cover'} no-repeat url(${x.img})`}"></div>`:''}
-
- <div class="ttxt"><span class="trow"><span class="mono">${x.p}</span>${badge(x)}</span><h3>${x.t}</h3>${i?'':`<p>${x.d}</p>`}<span class="trole">${x.role}</span><em class="tkey">${x.key}</em>${x.cs?'<span class="tmore">자세히 →</span>':''}</div></${x.cs?'button':'div'}>`,M=P.filter(x=>!x.sub).sort((a,b)=>(b.cs==='mmm')-(a.cs==='mmm')),S=P.filter(x=>x.sub),g=document.getElementById('latestGrid');
-g.innerHTML=M.map(card).join('')+(S.length?`<button type="button" class="thumb pfold" aria-expanded="false"><b class="pplus" aria-hidden="true">+</b><span class="ttxt"><h3>세부 프로젝트 ${S.length}개</h3><span class="mono">${S.map(x=>x.t).join(', ')}</span></span></button><div class="subs">${S.map((x,k)=>card(x,k+1)).join('')}</div>`:'');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.background=e.target.dataset.bg;io.unobserve(e.target)}}),{rootMargin:'400px'});g.querySelectorAll('[data-bg]').forEach(x=>io.observe(x));
-g.querySelector('.pfold')?.addEventListener('click',e=>{const b=e.currentTarget,o=g.classList.toggle('showsub');b.setAttribute('aria-expanded',o);b.querySelector('.pplus').textContent=o?'−':'+';if(o)g.querySelector('.subp')?.scrollIntoView({behavior:'smooth',block:'nearest'})});})();
+// 프로젝트 카드: 그림은 작은 표지, 작업과 성과가 본문. g는 장르, sub는 마지막 칸에 묶어 보여 줌
+(()=>{const nb=v=>v.replace(/[^\s,]+·[^,]+|[^\s,]*\([^)]{1,6}\)/g,'<span class="nb">$&</span>'); // 짧은 묶음은 줄 끝에서 쪼개지 않기
+ const ln=(k,v,c='')=>v?`<span class="tln ${c}"><i>${k}</i><span>${nb(v)}</span></span>`:'';
+ const pf=x=>[{unity:'Unity',unreal:'Unreal'}[x.eng],x.pc&&'PC',x.web&&'Web',x.ios&&'iOS',x.mob&&'Android'].filter(Boolean).join(', ');
+ const card=(x,i)=>`<button class="thumb${i?'':' big'}" data-cs="${x.cs}" type="button" aria-label="${x.t} 상세 열기">
+ <div class="img" data-bg="${x.bgc||'#000'} ${x.pos||'center'}/${x.fit||'cover'} no-repeat url(${x.img})"></div>
+ <div class="thd"><span class="trow"><span class="mono">${x.p}</span><span class="tmore">자세히 →</span></span><h3>${x.t}</h3><span class="tgen">${x.g}<i> / </i><span>${pf(x)}</span></span></div>
+ <div class="tbd">${ln('작업',x.role)}${ln(x.kl?'':'성과',x.key,'tkey')}${ln('',x.key2,'tkey')}</div></button>`,
+ M=P.filter(x=>!x.sub).sort((a,b)=>(b.cs==='mmm')-(a.cs==='mmm')),S=P.filter(x=>x.sub),g=document.getElementById('latestGrid');
+ g.innerHTML=M.map(card).join('')+`<div class="thumb tsubs2">${S.map(x=>`<div><span class="trow"><h3>${x.t}</h3><span class="mono">${x.p}</span></span>${ln('작업',`${x.role}, ${x.key}`)}</div>`).join('')}</div>`;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.background=e.target.dataset.bg;io.unobserve(e.target)}}),{rootMargin:'400px'});g.querySelectorAll('[data-bg]').forEach(x=>io.observe(x))})();
+// 상세 창 첫 상자에 한 일을 결과와 함께
+P.forEach(x=>document.querySelector(`#panel-${x.cs} .result`)?.insertAdjacentHTML('afterbegin',`<span class="mono">작업</span><p>${x.role}</p>`));
 
 // itch.io 플레이 링크
 P.forEach(x=>{if(!x.itch)return;const p=document.getElementById('panel-'+x.cs);const c=p&&p.querySelector('.cs-top [data-close]');if(c&&!p.querySelector('.itch-link'))c.insertAdjacentHTML('beforebegin',`<a class="pill itch-link" href="${x.itch}" target="_blank" rel="noopener">itch.io에서 플레이 ↗</a>`)});
