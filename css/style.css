@@ -824,3 +824,14 @@ body:has(.cmodal:not([hidden])){overflow:hidden}
 .ggrid p{font-size:13px;line-height:1.55;color:#CFC8BD;word-break:keep-all}
 @media (max-width:1000px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.ggrid{gap:8px}.ggrid li{padding:13px 14px}.gn{font-size:23px}.gt small{display:block;margin:4px 0 0}}
+/* 이력서 탭 글자: 날짜를 본문 글꼴로, 크기와 굵기, 색 단계 조정 */
+#tools .head p{color:#2B2722;font-weight:500}
+#tools .cvk,#tools .tools2::before{font-size:17px;color:#7A3E00}
+#tools .cvl{gap:9px}
+#tools .cvl .mono{font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;color:#7A3E00}
+#tools .cvl b{font-size:17px;font-weight:800;color:#0F0D0B}
+#tools .cvl li>span:last-child:not(.mono){font-size:15px;font-weight:500;color:#2B2722}
+#tools .tlabel,#tools .tsl{font-family:var(--font);font-size:14px;letter-spacing:0;color:#2B2722}
+#tools .tool{font-size:15px}
+#tools .rtabs [role=tab]{font-size:15px}
+#tools .rtabs [role=tab][aria-selected=false]{color:#2B2722}
