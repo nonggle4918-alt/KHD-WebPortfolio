@@ -1,10 +1,11 @@
 document.querySelectorAll("[data-asset]").forEach(e=>{e.src=ASSET[e.dataset.asset]});
 
-// 지금 보고 있는 섹션을 상단 메뉴에 표시
-(()=>{const L=[...document.querySelectorAll('#secnav a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
- const set=()=>{const y=innerHeight*.35;let k=-1;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i});if(k>=0&&innerHeight+scrollY>=document.documentElement.scrollHeight-40)k=S.length-1;
-  L.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
- let w=0;addEventListener('scroll',()=>{if(!w)w=requestAnimationFrame(()=>{w=0;set()})},{passive:true});set()})();
+// 스크롤 등장: 섹션 머리, 카드, 이력서 줄, 문서철을 화면에 들어올 때 순차 표시
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ const tag=()=>document.querySelectorAll('.sec .head,#latestGrid>.thumb,.cvrow,#tools .tools2,.folders>.folder,.folders>.dcard,.contact2,#games .head~*').forEach((el,i,all)=>{if(el.classList.contains('rv'))return;el.classList.add('rv');const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,6));io.observe(el)});
+ tag();setTimeout(tag,800);
+})();
 
 // 이력서 탭
 (function(){const tabs=[...document.querySelectorAll('.rtabs [role=tab]')];if(!tabs.length)return;
