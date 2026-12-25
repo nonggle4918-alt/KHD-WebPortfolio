@@ -840,3 +840,10 @@ body:has(.cmodal:not([hidden])){overflow:hidden}
 #tools .tool{font-size:15px}
 #tools .rtabs [role=tab]{font-size:15px}
 #tools .rtabs [role=tab][aria-selected=false]{color:#2B2722}
+
+/* 연락처: 게임 경험, 바닥글과 구분되는 모래색 구역 */
+#contact{--bg:#DDD4C5;--bg-2:#ECE6DC;--tile:#F7F4EF;--tile-2:#E4DCCF;--line:#B9AC95;--text:#1A1815;--muted:#3E3A33;--accent:#7A3E00;color-scheme:light;color:var(--text)}
+#contact::before{background:#DDD4C5!important;border-top:0!important}
+#contact::after{content:none}
+#contact .head .eyebrow{color:#7A3E00}
+#contact .cta>.blue small{color:#1B1712}
