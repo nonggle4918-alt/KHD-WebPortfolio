@@ -600,7 +600,7 @@ footer{margin-top:0;background:#131110;border-top:1px solid rgba(255,255,255,.06
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 /* 4: 바닥글 대형 워드마크 */
 footer{padding-block:56px 32px}
-.fword{margin:0 0 20px;font-size:clamp(44px,10.5vw,150px);font-weight:900;letter-spacing:-.045em;line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);white-space:nowrap;overflow:hidden}
+.fword{margin:0 0 20px;font-size:clamp(44px,10.5vw,135px);font-weight:900;letter-spacing:-.045em;line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);white-space:nowrap;overflow:hidden}
 .frow{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:13px}
 .frow a{text-decoration:none}.frow a:hover{color:var(--text)}
 /* 5: 카드 호버 들림 */
@@ -835,3 +835,73 @@ body:has(.cmodal:not([hidden])){overflow:hidden}
 #tools .tool{font-size:15px}
 #tools .rtabs [role=tab]{font-size:15px}
 #tools .rtabs [role=tab][aria-selected=false]{color:#2B2722}
+/* 전체 검토 반영: 대비, 휴대폰 메뉴, 카드, 상세, 인쇄 */
+.toast{z-index:90}
+#latest .eyebrow,#tools .eyebrow,#docs .eyebrow{color:#7A3E00}
+#games .head .eyebrow,#contact .head .eyebrow{color:#F7C48F}
+.fmeta{color:#fff}
+.finfo .fdate{display:inline-block;padding:2px 9px;border-radius:6px;background:rgba(22,20,18,.74);color:#fff;text-shadow:none}
+.fpause{position:absolute;top:14px;right:14px;z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(22,20,18,.66);color:#fff;font-size:13px;line-height:1}
+.fpause:hover{background:rgba(22,20,18,.9)}
+.sec{scroll-margin-top:24px}
+.nav .pill{height:44px;font-size:14px}.mbtn{display:none}
+.links a{padding:9px 14px;font-size:14px}
+.rpdf{margin-top:8px;height:44px;background:#1C1916;color:#FCFAF6;border-color:#1C1916}.rpdf:hover{background:#3A342D}
+@media (max-width:860px){
+ .nav{position:relative}.mbtn{display:inline-flex;margin-left:auto;background:#ECE7DF;border-color:#ECE7DF;color:#1B1814}
+ .nav .links.open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);right:20px;min-width:190px;padding:8px;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.4);backdrop-filter:none}
+ .links.open a{padding:12px 16px;font-size:16px;border-radius:9px!important}
+}
+/* 작은 프로젝트 카드: 그림과 글자 영역 분리 */
+.latest{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));grid-auto-rows:auto}
+.thumb.big{min-height:560px}
+.thumb:not(.big):not(.pfold){flex-direction:column;justify-content:flex-start;background:#1C1916;text-align:left}
+.thumb:not(.big):not(.pfold)::after{content:none}
+.thumb:not(.big):not(.pfold) .img{position:relative;inset:auto;width:100%;height:116px;flex:none}
+.thumb:not(.big):not(.pfold) .ttxt{position:static;padding:12px 16px 14px;flex:1;display:flex;flex-direction:column;gap:4px;width:100%;box-sizing:border-box}
+.thumb:not(.big) .ttxt h3{font-size:17px}.trole,.tkey{font-size:14px}.ttxt h3,.ttxt .tkey,.ttxt p{text-shadow:none}
+.thumb.big .ttxt :is(h3,p,.tkey){text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.trole,.tkey{-webkit-line-clamp:3}
+.tmore{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:#fff}
+.thumb:hover .tmore{text-decoration:underline;text-underline-offset:3px}
+div.thumb:hover{transform:none;box-shadow:none}div.thumb{cursor:default}
+@media (max-width:1000px){.latest{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb.big{grid-column:1/-1;grid-row:auto;min-height:420px}}
+@media (max-width:480px){.latest{grid-template-columns:minmax(0,1fr)}.thumb:not(.big):not(.pfold){flex-direction:row;min-height:150px}.thumb:not(.big):not(.pfold) .img{width:112px;height:auto}.thumb.pfold{min-height:120px}}
+/* 휴대폰 이력서 탭 한 줄 */
+@media (max-width:720px){.rtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#tools .rtabs [role=tab]{padding:11px 4px;font-size:14px;white-space:nowrap}}
+/* 상세, 문서 */
+.who{margin:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.who>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.who dt{font-weight:800;color:var(--accent)}.who dd{margin:0}
+.pact{display:flex;gap:10px;flex-wrap:wrap}
+.pv{display:block;width:100%;max-width:300px;max-height:560px;margin:0 auto;border-radius:12px;border:1px solid var(--line);background:#000}
+.cap{margin-top:-8px;font-size:14px;color:var(--muted);text-align:center}
+.dfig a{display:block;cursor:zoom-in}.dfig figcaption{font-size:14px}
+.cs h2{font-size:26px;margin-top:40px}.cs h3{font-size:17px}.cs h3.docsec{font-size:20px}.cs h2 .mono{font-size:17px}
+.cs h2.proj{border-top:2px solid var(--accent);padding-top:18px}
+.cs .dtoc a{display:block;padding:5px 0;text-decoration:none}.cs .dtoc a:hover{text-decoration:underline;text-underline-offset:3px}
+.fhead~.fgrid .fmeta{font-size:13px}.ggrid p,.poff,.gt small{font-size:14px}
+@media (max-width:860px){.cs .tw :is(th,td){min-width:64px}}
+@media (max-width:480px){.cs h2{font-size:23px}.sheet i{visibility:hidden}}
+@media print{header,.fpause,.cs-top,.peek{display:none!important}.rv{opacity:1!important;transform:none!important}body:has(.cs-panel:not([hidden])) :is(footer,main>:not(#panel-doc)){display:none!important}.cs-panel:not([hidden]){position:static!important;overflow:visible!important}.cs .tw{overflow:visible}}
+.cs h3.sub4{font-size:16px;font-weight:800;margin:6px 0 0;color:var(--text)}
+@media (max-width:480px){.pfold .pplus{left:auto!important;right:18px!important;transform:translateY(-50%)!important}.pfold .ttxt{padding-right:84px!important}}
+#tools .cvrow:nth-child(3) .cvl{display:flex;flex-flow:row wrap;gap:6px 22px}#tools .cvrow:nth-child(3) .cvl b{font-size:16px;font-weight:700}
+/* 재채점 반영 */
+.mbtn:hover,.mbtn:focus,.mbtn[aria-expanded=true]{background:#ECE7DF;color:#1B1814}
+.sec .head h2,.contact2 .head h2{font-size:clamp(26px,3vw,36px)!important}
+.facts dt,.cs th,.cs .result>.mono,.dtype,.dmeta,.fmeta,.pfold .mono,.finline .mono{font-family:var(--font)!important;letter-spacing:0!important}
+#tools .tool,#tools .tool span:not(.tip){color:#161412}
+#tools .cvrow:nth-child(3) .cvl li{display:block}
+.pv{width:auto;max-width:100%;height:min(560px,70vh)}
+.cs .win,.cs .flow{box-shadow:none}
+.ttxt p,.hchips span,.htxt .hlab,.pstats dt{font-size:14px}
+.thumb:not(.big) .tbadge{top:80px;left:10px}
+@media (min-width:1001px){.latest.showsub .thumb.big{grid-row:1/4}}
+.folder.on .fmeta>span:last-child{display:none}
+@media (max-width:480px){.cs .tw table:not(:has(th:nth-child(4))){width:100%}.thumb:not(.big) .tbadge{bottom:10px;top:auto;left:8px}}
+@media print{.stage{display:block!important}.cs-panel:not([hidden])~.cs-panel{display:none!important}body:has(#panel-doc:not([hidden])) .cs-panel:not(#panel-doc){display:none!important}}
+/* 첫 화면: 멈춤 버튼 위치, 휴대폰 슬라이드 높이 고정 */
+.feat.vert .fpause{right:calc(28px + min(20vw,300px))}
+@media (max-width:960px){.mwrap{position:relative}.fpause,.feat.vert .fpause{top:12px;right:12px}.feat .fmedia,.feat.vert .fmedia{aspect-ratio:auto!important;height:clamp(250px,74vw,440px)!important}}
+@media (max-width:480px){.feat .htxt{min-height:347px}.feat .fmedia .vph{right:auto!important;left:22px!important;transform:none!important}}
