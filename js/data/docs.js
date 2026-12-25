@@ -10,7 +10,7 @@ const DOCS=[
   sum: '이력서 한 장과 자기소개서를 이어서 읽을 수 있습니다.',
   body: `
 <p><a class="pill" href="assets/doc/khd_resume.pdf" download="김현덕_이력서자기소개서.pdf">PDF 내려받기</a></p>
-<img src="assets/img/resume.jpg" alt="김현덕 이력서" style="width:100%;max-width:760px;display:block;margin:0 auto;border-radius:10px;border:1px solid var(--line);background:#fff">
+<img src="assets/img/resume.jpg" alt="김현덕 이력서" style="width:100%;max-width:760px;display:block;margin:0 auto;border-radius:8px;background:#fff">
 <h2 style="margin-top:56px">자기소개서</h2>
 <h3>취미에서 설계로, 유저에서 기획자로</h3>
 <p>고등학교 시절, 벽에 붙은 직업반 안내문의 '게임 제작'이라는 네 글자가 제 진로를 바꿨습니다. 막연한 호기심으로 발을 들였지만, 게임의 규칙과 재미의 구조를 직접 설계하는 역할에 매력을 느껴 기획자의 길을 택했습니다. 처음에는 좋은 아이디어만 있으면 재미있는 게임이 나온다고 믿었으나, 실제 개발을 겪으며 기획자의 진짜 역할은 명확한 의도를 세우고 팀원 간의 소통으로 이를 완성하는 데 있다는 것을 깨달았습니다. 이후 기획의 본질을 체계적으로 다지기 위해 게임제작과에 진학하며 실무 역량을 쌓았습니다.</p>
