@@ -43,8 +43,7 @@ main{overflow-x:clip}
 /* 머리글 */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding-block:12px;background:rgba(22,20,18,.94)}
 .nav{display:flex;align-items:center;gap:12px;position:relative}
-.logo{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;text-decoration:none}
-.avatar{width:44px;height:44px;flex:none}
+.logo{display:flex;align-items:center;min-height:44px;letter-spacing:-.02em;font-size:22px;font-weight:800;text-decoration:none}
 .links{display:flex;gap:2px;margin-left:auto;padding:4px;border-radius:999px;background:var(--sand)}
 .links a{padding:7px 15px;border-radius:999px;font-size:16px;font-weight:600;color:#3B352E;text-decoration:none}
 .links a:hover{background:rgba(27,24,20,.09);color:#1B1814}
