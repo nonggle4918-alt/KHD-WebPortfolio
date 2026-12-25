@@ -741,7 +741,7 @@ header nav.links a:hover{color:#1B1814!important;background:rgba(27,24,20,.06);b
 header .logo img{box-shadow:0 0 0 2px #161412,0 0 0 3px #D6CEC2}
 /* 색 온도 정리: 게임 막대 따뜻한 회색, 이력서 카드 크림, 닫기 버튼 포커스 한 겹 */
 #games .pbar .d,#games .plegend .d{background:#4A443C!important}
-#docs .dcard.loose{background:#F3EEE6!important;border-color:#DDD4C5!important}
+#docs .dcard.loose{background:#F2A65A!important;border-color:#F2A65A!important}
 .cs-panel .pill:focus-visible,.cs-panel .pill:focus{outline:2px solid var(--accent);outline-offset:2px;box-shadow:none}
 #docs .dcard::after{background:linear-gradient(225deg,transparent 50%,#DDD4C5 50%)}
 @media (max-width:960px){.hero3{padding-bottom:28px}}
@@ -801,3 +801,30 @@ body:has(.cmodal:not([hidden])){overflow:hidden}
 .nmore,.frow a{display:inline-block;padding-block:9px}
 @media (max-width:860px){.nav{justify-content:space-between}.cs .tw table{width:max-content;min-width:100%}.cs .tw :is(th,td){min-width:88px;max-width:240px}}
 @media (max-width:340px){.tl3 button{padding-inline:8px}.tl3 b{font-size:12px}.clist>div{padding-inline:12px}.clist dd a{font-size:14px}.rtabs [role=tab]{padding-inline:12px}}
+/* 문서 섹션 이력서 칸: 배경과 구분되는 주황 */
+#docs .dcard.loose:hover{background:#F7B26C!important}
+#docs .dcard.loose :is(h3,p,.dmeta,.dmeta span){color:#1B1712}
+#docs .dcard.loose .dtype{background:#1B1712;color:#F7C894}
+#docs .dcard.loose::after{background:linear-gradient(225deg,transparent 50%,#C97A2B 50%)}
+/* 이력서 탭: 밝은 판 위에 올리고 도구 아이콘은 어두운 타일로 */
+#rp-1{background:#FCFAF6;border:1px solid #C9BEAB;border-radius:18px;padding:10px 32px;box-shadow:0 8px 24px rgba(60,45,20,.1)}
+#rp-1 .cv>.cvrow:first-child{border-top:0}
+#tools #rp-1 .tools2{border-bottom:0}
+#tools .cvk,#tools .tools2::before{color:#6E400C;font-size:15px;font-weight:800}
+#tools .cvl b{color:#161412}#tools .cvl li>span:last-child:not(.mono){color:#3E3A33}
+#tools .cvl .mono{color:#6E400C}
+#tools .tlabel,#tools .tsl{color:#3E3A33;font-weight:700}
+#tools .tool{background:#fff;border-color:#D6CEC2;color:#161412;padding:6px 14px 6px 6px;gap:9px}
+#tools .tool>svg{box-sizing:border-box;width:30px;height:30px;padding:6px;border-radius:8px;background:#1C1916;color:#FCFAF6;flex:none}
+/* 게임 경험: 계열별 플레이 시간 */
+.gt{margin:14px 0 0;font-size:17px;font-weight:800}.gt small{font-size:13px;font-weight:500;color:var(--muted);margin-left:8px}
+.ggrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ggrid li{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gh b{font-size:15px}
+.gh span{font-size:22px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}.gh small{font-size:12px;font-weight:600;margin-left:2px;color:var(--muted)}
+.gb{height:8px;border-radius:4px;background:#4A443C;margin:10px 0 12px;overflow:hidden}.gb i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.ggrid p{font-size:13px;line-height:1.65;color:#CFC8BD;word-break:keep-all}.ggrid p{display:flex;flex-wrap:wrap;gap:3px 14px}.ggrid p span{white-space:nowrap}.ggrid p b{color:var(--accent);font-weight:700;margin-left:3px;font-variant-numeric:tabular-nums}
+.goff{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.goff b{font-size:14px;margin-right:6px}
+.goff span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--tile);border:1px solid var(--line)}.goff em{font-style:normal;color:var(--accent);margin-left:4px}
+@media (max-width:1000px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ggrid{grid-template-columns:minmax(0,1fr)}#rp-1{padding:6px 16px}.gt small{display:block;margin:4px 0 0}}
