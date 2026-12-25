@@ -28,6 +28,7 @@ const ASSET={
   "docs/mmm-tutorial-8.jpg": "assets/docs/mmm-tutorial-8.jpg",
   "docs/mmm-upgrade-5.jpg": "assets/docs/mmm-upgrade-5.jpg",
   "docs/mmm-upgrade-6.jpg": "assets/docs/mmm-upgrade-6.jpg",
+  "docs/pood-level.jpg": "assets/docs/pood-level.jpg",
   "docs/pac-04.jpg": "assets/docs/pac-04.jpg",
   "docs/pac-08.jpg": "assets/docs/pac-08.jpg",
   "docs/pac-09.jpg": "assets/docs/pac-09.jpg",
