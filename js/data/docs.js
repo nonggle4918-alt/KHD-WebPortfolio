@@ -397,57 +397,6 @@ UpdateSensors (0.2초): 사거리 안 여부, 거리별 비용만 갱신</code><
 `
 },
 {
-  folder: 'MoreMustMush', type: '데이터 분석', date: '2026.10 - 11',
-  title: 'Cloudflare 로그 서버 연결',
-  sum: '서버 경험 없이 로그 수집, 분석, 대시보드까지 진행하며 잘못 집계된 지표를 걸러 낸 기록',
-  body: `
-<p class="lead">itch.io에 올린 웹과 exe 게임의 분석용 로그를 Cloudflare 무료 요금제로 수집해 밸런스 판단에 활용</p>
-<ol class="dtoc"><li><span class="mono">01</span> 목표와 제약</li><li><span class="mono">02</span> 설계와 역할</li><li><span class="mono">03</span> 잘못된 지표 정제</li><li><span class="mono">04</span> 결과</li><li><span class="mono">05</span> 다음 규칙</li></ol>
-<h2><span class="mono">01</span> 목표와 제약</h2>
-<ul>
-<li><strong>목표</strong><br>초반 이탈, 재방문, 보스 밸런스, 경제 곡선 확인</li>
-<li><strong>무료 한도</strong><br>하루 쓰기 10만 행, 읽기 500만 행, 요청 10만 건</li>
-<li><strong>개인 정보</strong><br>IP는 저장하지 않고 무작위 ID로만 유저 구분, 저장 데이터는 유저 기기에만 보관</li>
-</ul>
-<h2><span class="mono">02</span> 설계와 역할</h2>
-<pre><code>게임 → 기기에 임시 저장 → 수집 서버 → 데이터베이스
-        이벤트 로그 / 스테이지 종료 기록 / 분석 제외 목록</code></pre>
-<div class="tw"><table><thead><tr><th>구분</th><th>담당</th></tr></thead><tbody>
-<tr><td>본인</td><td>이벤트와 표 구조 설계, 제외 기준 결정, 지표 해석, 서버 설정</td></tr>
-<tr><td>AI (Claude)</td><td>서버 코드, 쿼리, 대시보드 작성</td></tr>
-</tbody></table></div>
-<ul>
-<li>이벤트 10종: 접속, 스테이지 종료, 업그레이드, 의뢰, 튜토리얼 단계, 크래시 등</li>
-<li>로그마다 고유 번호를 붙여 중복 저장 방지</li>
-<li>형식과 범위를 벗어난 값은 저장하지 않고 제외 목록에 기록</li>
-</ul>
-<h2><span class="mono">03</span> 잘못된 지표 정제</h2>
-<div class="tw"><table><thead><tr><th>이상한 값</th><th>원인</th><th>처리</th></tr></thead><tbody>
-<tr><td>평균 잔액 1e25</td><td>유저 1명의 잔액 1e27이 평균을 왜곡</td><td>해당 유저 제외, 중앙값 함께 확인</td></tr>
-<tr><td>보스 위치가 10/20/30과 14/24/34로 섞임</td><td>버전 표기를 올리지 않아 신구 빌드 혼합</td><td>플레이 시각과 첫 접속 버전으로 그룹 분리</td></tr>
-<tr><td>크래시율 15%</td><td>웹 탭을 닫아도 크래시로 집계</td><td>과대 집계로 표시</td></tr>
-<tr><td>튜토리얼 5단계 0명</td><td>이탈이 아닌 로그 호출 누락</td><td>호출 추가 필요 항목으로 기록</td></tr>
-<tr><td>개발자 플레이가 지표에 포함</td><td>개발 중 로그도 전송</td><td>개발자 모드 전송 차단</td></tr>
-<tr><td>재방문 조회 1회에 30만 행 읽기</td><td>행마다 다시 조회하는 쿼리 구조</td><td>조인 방식으로 바꿔 약 1만 행</td></tr>
-</tbody></table></div>
-<h2><span class="mono">04</span> 결과</h2>
-<ul>
-<li>이벤트 로그 약 5,500건, 스테이지 종료 약 7,100건, 유저 300명 이상</li>
-<li>첫 보스(10스테이지)에 도전한 51명 중 16명만 클리어한 것을 확인하고 14스테이지로 이동</li>
-<li>변경 후 도전 11명 전원 클리어, 표본이 작고 도전 시점의 성장 상태가 달라 참고용</li>
-<li>튜토리얼 4단계 이탈과 후반 보스 실패율 확인</li>
-</ul>
-<h2><span class="mono">05</span> 다음 규칙</h2>
-<ul>
-<li>새 로그는 빌드 직후 5분 안에 실제 수신 확인</li>
-<li>버전 표기는 빌드마다 변경</li>
-<li>개발자와 테스트 로그는 처음부터 분리</li>
-<li>AI의 "된다"는 직접 확인하기 전까지 가설로 취급 (대시보드가 외부 주소를 부를 수 있다는 안내가 틀려 연결 방식을 변경)</li>
-<li>수집 종료는 백업, 차단, 삭제 순서로 미리 계획</li>
-</ul>
-`
-},
-{
   folder: '심비온', type: '경험 문서', date: '2026.07 - 09',
   title: '심비온 프로젝트 정리',
   sum: '5인 기획 팀이 만들어 itch.io에 출시한 2D 횡스크롤 액션 플랫포머. 시스템 기획서와 절차적 생성, 맵 툴, 출시 후 관리를 한 문서로 묶음',
@@ -586,7 +535,7 @@ UpdateSensors (0.2초): 사거리 안 여부, 거리별 비용만 갱신</code><
     { title: '비주얼 가이드', date: '2026.07.19', link: '' }
   ],
   body: `
-<p class="lead">체스 기물을 뽑아 침략해 오는 흑 기물을 막는 캐주얼 타워 디펜스, 웹과 itch.io에서 한 판 3분 목표</p>
+<p class="lead">체스 기물을 뽑아 침략해 오는 흑 기물을 막는 캐주얼 타워 디펜스, PC에서 한 판 3분 목표</p>
 <ol class="dtoc"><li><span class="mono">01</span> 핵심 요약</li><li><span class="mono">02</span> 컨셉 기획서</li><li><span class="mono">03</span> 비주얼 가이드</li></ol>
 <h2><span class="mono">01</span> 핵심 요약</h2>
 
@@ -613,7 +562,7 @@ UpdateSensors (0.2초): 사거리 안 여부, 거리별 비용만 갱신</code><
 <h3 class="docsec">원페이지로 루프를 먼저 맞추고 기물 체계를 버전마다 확장</h3>
 
 <h4>뽑기 → 디펜스 → 성장</h4>
-<ul><li>캐주얼 타워 디펜스, 웹과 itch.io, 한 판 3분</li><li>세계관: 침략해 오는 흑 기물을 막아라</li><li>그래픽: 체스 기본 컨셉에 충실한 미니멀, 캐주얼</li></ul>
+<ul><li>캐주얼 타워 디펜스, PC(exe), 한 판 3분</li><li>세계관: 침략해 오는 흑 기물을 막아라</li><li>그래픽: 체스 기본 컨셉에 충실한 미니멀, 캐주얼</li></ul>
 <figure class="dfig"><img src="docs/crd-b-09.jpg" alt="주요 컨셉: 뽑기 → 디펜스 → 성장" loading="lazy"><figcaption>주요 컨셉: 뽑기 → 디펜스 → 성장</figcaption></figure>
 <h4>진행 방식</h4>
 <ul><li>스테이지형 진행, 흑 기물이 보드를 2바퀴 돌면 생명 -1</li><li>적 처치로 골드 획득 → 기물 뽑기 또는 강화</li></ul>
@@ -644,6 +593,38 @@ UpdateSensors (0.2초): 사거리 안 여부, 거리별 비용만 갱신</code><
 <h4>UI</h4>
 <ul><li>GUI PRO Kit - Fantasy RPG 에셋 사용</li><li>흰색 계열로 백 진영 UI, 어두운 외곽선으로 흰 배경 강조</li></ul>
 <div class="decide"><span class="mono">확정 사항</span><ul><li>흰색/검은색 진영 색 규칙</li><li>표정 있는 기물, 원형을 유지하는 승급 기물</li><li>흑 기물은 색 변경과 바리에이션으로 확장</li></ul></div>
+`
+},
+{
+  folder: 'SurvivalBreak', type: '회고록', date: '2024.07',
+  title: 'SurvivalBreak 프로젝트 회고',
+  sum: '6차 빌드까지 밸런스 테스트를 하며 얻은 것, 설계와 실제 플레이 경험의 차이',
+  body: `
+<p class="lead">SurvivalBreak, 단독 기획 2D 로그라이크 서바이벌 회고</p>
+<h2>무엇을 했나</h2>
+<ul>
+<li>시스템 기획, 레벨 디자인(몬스터, 아이템, 밸런스 설계) 담당</li>
+<li>플레이 흐름 설계, 기획 문서 작성</li>
+<li>6차 빌드까지 플레이 테스트, 밸런스 조정</li></ul>
+<h2>배운 점</h2>
+<p>6차 빌드까지 밸런스 테스트를 반복하며 난이도와 성장 밸런스 개선, 로그라이크 구조 설계</p>
+<p>플레이 테스트로 설계와 실제 플레이 경험의 차이 확인, 프로그래머와 협업해 밸런스 개선</p>
+`
+},
+{
+  folder: 'PoodTool', type: '회고록', date: '2021.12',
+  title: 'PoodTool 프로젝트 회고',
+  sum: '맵 툴로 스테이지를 설계하고, 간트 차트로 팀 일정을 맞추며 배운 협업',
+  body: `
+<p class="lead">PoodTool, 기획 3, 프로그래머 2, 아트 1 팀의 모바일 퍼즐 게임 회고</p>
+<h2>무엇을 했나</h2>
+<ul>
+<li>아이디어 기획과 시장 조사</li>
+<li>DB 문서와 플로 차트 작성</li>
+<li>냉장고, 거실 스테이지 레벨 설계와 플레이 흐름 설계</li></ul>
+<h2>배운 점</h2>
+<p>담당 스테이지를 맵 툴로 제작하며 동선 설계, 장애물 배치, 아이템 수 설정 등 레벨 디자인과 플레이 흐름 설계 경험</p>
+<p>기획자 간 역할 분담과 아이디어 공유, 아트와 프로그래머와 협의해 간트 차트로 일정 관리, 회의로 의견 조율</p>
 `
 },
 {
@@ -758,7 +739,7 @@ UpdateSensors (0.2초): 사거리 안 여부, 거리별 비용만 갱신</code><
 `
 },
 {
-  folder: '전투 기획서', type: '전투 기획서', date: '2026.12.05',
+  folder: '포트폴리오', type: '전투 기획서', date: '2026.12.05',
   title: 'Wonders of O PC 전투 기획서',
   sum: 'P의 거짓 차기작(가칭)을 가정한 PC 전투 기획서, 전작 전투 문법은 유지하고 회피 강화와 가드 약화로 차별화, 보스 지혜의 허수아비와 보상 무기 지혜의 바늘',
   link: '',
@@ -902,6 +883,57 @@ UpdateSensors (0.2초): 사거리 안 여부, 거리별 비용만 갱신</code><
 <li>기능이 빨리 늘어 시뮬레이터가 새 보상을 반영하지 못함 → 게임 규칙을 바꿀 때 시뮬레이터도 함께 수정</li>
 <li>에디터 연결이 자주 끊겨 실기기 확인이 남음 → 사람이 확인할 목록을 처음부터 분리</li>
 <li>개발 중 실제 광고 ID 사용은 제재 위험 → 테스트 ID로 복구, 되돌리기 어려운 설정은 승인 후 변경</li>
+</ul>
+`
+},
+{
+  folder: 'AI 활용 경험', type: 'AI 활용', date: '2026.10 - 11',
+  title: 'Cloudflare 로그 서버 연결',
+  sum: '서버 경험 없이 로그 수집, 분석, 대시보드까지 진행하며 잘못 집계된 지표를 걸러 낸 기록',
+  body: `
+<p class="lead">itch.io에 올린 웹과 exe 게임의 분석용 로그를 Cloudflare 무료 요금제로 수집해 밸런스 판단에 활용</p>
+<ol class="dtoc"><li><span class="mono">01</span> 목표와 제약</li><li><span class="mono">02</span> 설계와 역할</li><li><span class="mono">03</span> 잘못된 지표 정제</li><li><span class="mono">04</span> 결과</li><li><span class="mono">05</span> 다음 규칙</li></ol>
+<h2><span class="mono">01</span> 목표와 제약</h2>
+<ul>
+<li><strong>목표</strong><br>초반 이탈, 재방문, 보스 밸런스, 경제 곡선 확인</li>
+<li><strong>무료 한도</strong><br>하루 쓰기 10만 행, 읽기 500만 행, 요청 10만 건</li>
+<li><strong>개인 정보</strong><br>IP는 저장하지 않고 무작위 ID로만 유저 구분, 저장 데이터는 유저 기기에만 보관</li>
+</ul>
+<h2><span class="mono">02</span> 설계와 역할</h2>
+<pre><code>게임 → 기기에 임시 저장 → 수집 서버 → 데이터베이스
+        이벤트 로그 / 스테이지 종료 기록 / 분석 제외 목록</code></pre>
+<div class="tw"><table><thead><tr><th>구분</th><th>담당</th></tr></thead><tbody>
+<tr><td>본인</td><td>이벤트와 표 구조 설계, 제외 기준 결정, 지표 해석, 서버 설정</td></tr>
+<tr><td>AI (Claude)</td><td>서버 코드, 쿼리, 대시보드 작성</td></tr>
+</tbody></table></div>
+<ul>
+<li>이벤트 10종: 접속, 스테이지 종료, 업그레이드, 의뢰, 튜토리얼 단계, 크래시 등</li>
+<li>로그마다 고유 번호를 붙여 중복 저장 방지</li>
+<li>형식과 범위를 벗어난 값은 저장하지 않고 제외 목록에 기록</li>
+</ul>
+<h2><span class="mono">03</span> 잘못된 지표 정제</h2>
+<div class="tw"><table><thead><tr><th>이상한 값</th><th>원인</th><th>처리</th></tr></thead><tbody>
+<tr><td>평균 잔액 1e25</td><td>유저 1명의 잔액 1e27이 평균을 왜곡</td><td>해당 유저 제외, 중앙값 함께 확인</td></tr>
+<tr><td>보스 위치가 10/20/30과 14/24/34로 섞임</td><td>버전 표기를 올리지 않아 신구 빌드 혼합</td><td>플레이 시각과 첫 접속 버전으로 그룹 분리</td></tr>
+<tr><td>크래시율 15%</td><td>웹 탭을 닫아도 크래시로 집계</td><td>과대 집계로 표시</td></tr>
+<tr><td>튜토리얼 5단계 0명</td><td>이탈이 아닌 로그 호출 누락</td><td>호출 추가 필요 항목으로 기록</td></tr>
+<tr><td>개발자 플레이가 지표에 포함</td><td>개발 중 로그도 전송</td><td>개발자 모드 전송 차단</td></tr>
+<tr><td>재방문 조회 1회에 30만 행 읽기</td><td>행마다 다시 조회하는 쿼리 구조</td><td>조인 방식으로 바꿔 약 1만 행</td></tr>
+</tbody></table></div>
+<h2><span class="mono">04</span> 결과</h2>
+<ul>
+<li>이벤트 로그 약 5,500건, 스테이지 종료 약 7,100건, 유저 300명 이상</li>
+<li>첫 보스(10스테이지)에 도전한 51명 중 16명만 클리어한 것을 확인하고 14스테이지로 이동</li>
+<li>변경 후 도전 11명 전원 클리어, 표본이 작고 도전 시점의 성장 상태가 달라 참고용</li>
+<li>튜토리얼 4단계 이탈과 후반 보스 실패율 확인</li>
+</ul>
+<h2><span class="mono">05</span> 다음 규칙</h2>
+<ul>
+<li>새 로그는 빌드 직후 5분 안에 실제 수신 확인</li>
+<li>버전 표기는 빌드마다 변경</li>
+<li>개발자와 테스트 로그는 처음부터 분리</li>
+<li>AI의 "된다"는 직접 확인하기 전까지 가설로 취급 (대시보드가 외부 주소를 부를 수 있다는 안내가 틀려 연결 방식을 변경)</li>
+<li>수집 종료는 백업, 차단, 삭제 순서로 미리 계획</li>
 </ul>
 `
 },
